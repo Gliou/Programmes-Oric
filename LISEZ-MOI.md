@@ -1,6 +1,11 @@
 # Programmes Oric (Atmos) testés dans Oricutron
 
 *Créé le 2026-11-21 by GliouCNR©70 — mis à jour le 2026-11-24 (une documentation par programme)*
+*Modifié le 2026-11-27 by GliouCNR©70 — devenu un dépôt à part entière*
+
+Ce dépôt (https://github.com/Gliou/Programmes-Oric) ne contient que les programmes.
+L'émulateur Oricutron pour Mac Apple Silicon, iPhone et iPad qui sert à les tester
+est dans un dépôt séparé : https://github.com/Gliou/Oricutron-1.2-macOS-Silicon
 
 Un dossier par programme, chacun avec sa propre documentation (`LISEZ-MOI.md`)
 et ses captures d'écran (`captures/`) :
