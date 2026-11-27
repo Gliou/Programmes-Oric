@@ -2,7 +2,8 @@
 ** Créé le 2026-11-26 by GliouCNR©70
 **
 ** Repris des tables du moteur de son du Serpent BASIC (../../son.s,
-** arrangements de la branche Musique-Oric), rangés en tableaux parallèles de
+** arrangements de ../../../musiques/, sur main depuis le 2026-11-27 by
+** GliouCNR©70), rangés en tableaux parallèles de
 ** moins de 256 cases : l'interruption les lit par simple indexation (sans
 ** pointeur, donc sans toucher à la page zéro du C).
 **   mélodie : période AY (1 MHz / 16 / fréquence ; 1 = silence) et durée en

@@ -567,7 +567,7 @@ tbah    .byt >pbas6, >pbasse, >jbasse
 ; centièmes, ~47 s en boucle - le thème et son point d'orgue, la phrase des
 ; violons, la montée « sol la si bémol si do » répétée, les arpèges et le
 ; tutti jusqu'à l'accord de fa. Copie de ../musiques/pastorale-beethoven-6.s
-; (branche Musique-Oric), qui explique comment les tables sont faites.
+; (sur main depuis le 2026-11-27), qui explique comment les tables sont faites.
 pastor  .byt 179,22,142,22,134,22,106,22,119,22,134,11,142,11,159,66,239,22,179,22
         .byt 159,22,142,22,134,11,142,11,159,132,1,22,142,22,134,22,106,22,119,22
         .byt 159,11,142,11,134,22,159,22,142,22,142,22,134,22,134,22,159,22,159,11
@@ -623,7 +623,7 @@ pbasse  .byt $38,2,60, $F6,2,60,  $38,2,60, $DD,1,60
 ; mi mi fa# ré | mi fa#-sol fa# ré | mi fa#-sol fa# mi | ré mi la fa# (en
 ; avance, la syncope de Beethoven) | fa# sol la | la sol fa# mi | ré ré mi fa#
 ; | mi. ré ré. Basse - ré, sol et la (blanches). Copie de
-; ../musiques/ode-a-la-joie.s (branche Musique-Oric).
+; ../musiques/ode-a-la-joie.s (sur main depuis le 2026-11-27).
 joie    .byt 84,30,84,30,80,30,71,30,71,30,80,30,84,30,95,30,106,30,106,30
         .byt 95,30,84,30,84,45,95,15,95,60,84,30,84,30,80,30,71,30,71,30
         .byt 80,30,84,30,95,30,106,30,106,30,95,30,84,30,95,45,106,15,106,60

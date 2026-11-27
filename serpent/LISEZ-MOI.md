@@ -153,8 +153,9 @@ du 24 au 26 novembre et la fanfare de victoire sont gardées pour d'autres
 projets dans [`../musiques/la-mineur-2-voix.s`](../musiques/la-mineur-2-voix.s),
 [`../musiques/comptine-serpent.s`](../musiques/comptine-serpent.s) et
 [`../musiques/fanfare-serpent.s`](../musiques/fanfare-serpent.s). L'Ode à la
-joie est rangée dans le projet Musique Oric (branche `Musique-Oric`,
-`musiques/ode-a-la-joie.s`) et recopiée dans `son.s`.
+joie est rangée dans [`../musiques/ode-a-la-joie.s`](../musiques/ode-a-la-joie.s)
+(projet Musique Oric, réuni sur `main` le 2026-11-27 by GliouCNR©70) et
+recopiée dans `son.s`.
 
 **La Pastorale** (2026-11-26 by GliouCNR©70) : Beethoven, Symphonie n° 6 en
 fa majeur, op. 68, 1er mouvement (« Éveil d'impressions joyeuses en arrivant à
@@ -162,9 +163,10 @@ la campagne »), arrangée pour 2 voix - les premiers violons à la mélodie, le
 violoncelles à la basse, ~47 s en boucle : le thème et son point d'orgue, la
 phrase des violons, la montée « sol la si♭ si do » répétée, les arpèges sur
 le bourdon de fa et le tutti jusqu'à l'accord de fa. Les tables sont faites
-dans le projet Musique Oric (branche `Musique-Oric`,
-`musiques/pastorale-beethoven-6.s` et `pastorale_tables.py`)
-et recopiées dans `son.s`. Pour qu'elle joue **dès « CHARGEMENT EN COURS »**,
+dans le projet Musique Oric
+([`../musiques/pastorale-beethoven-6.s`](../musiques/pastorale-beethoven-6.s) et
+`pastorale_tables.py`, réunis sur `main` le 2026-11-27 by GliouCNR©70) et
+recopiées dans `son.s`. Pour qu'elle joue **dès « CHARGEMENT EN COURS »**,
 le moteur n'est plus chargé par des lignes DATA : sur la disquette, le
 démarrage le lit directement en `$5000` (`oric_dsk.py --binaire`), et la ligne
 6 du programme le lance avant tout le reste ; sur la cassette, la ligne 7 le
