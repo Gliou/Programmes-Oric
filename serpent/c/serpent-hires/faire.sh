@@ -3,6 +3,8 @@
 # HIRES) avec cc65.
 # Créé le 2026-11-24 by GliouCNR©70 - modifié le 2026-11-24 : le jeu s'appelle
 # serpent-c.tap partout (dépôt et dossier tapes d'Oricutron).
+# Modifié le 2026-11-27 by GliouCNR©70 : dossier déplacé dans serpent/c/ (chemins
+# ../../ pour les images du Serpent BASIC, ../../../outils pour oric_dsk.py).
 #
 # 1. range les images HIRES titre et victoire du Serpent BASIC dans
 #    images_bin.h ;
@@ -21,9 +23,9 @@ RAMEND=9000
 python3 - <<'EOF'
 with open('images_bin.h', 'w', encoding='utf-8') as f:
     f.write('/* images_bin.h - FABRIQUÉ par faire.sh (ne pas modifier) : les images HIRES\n')
-    f.write('** ../../serpent/serpent-titre.hir et serpent-victoire.hir. by GliouCNR©70 */\n')
+    f.write('** ../../serpent-titre.hir et serpent-victoire.hir. by GliouCNR©70 */\n')
     for nom, fichier in (('titre_bin', 'serpent-titre.hir'), ('victoire_bin', 'serpent-victoire.hir')):
-        b = open('../../serpent/' + fichier, 'rb').read()
+        b = open('../../' + fichier, 'rb').read()
         if nom == 'titre_bin':           # pas dans la version de test (mémoire)
             f.write('#ifndef PILOTE\n')
         f.write('static const unsigned char %s[%d] = {\n' % (nom, len(b)))
@@ -64,13 +66,13 @@ fi
 # Disquette Microdisc (ajoutée le 2026-11-26 by GliouCNR©70) : le programme de
 # la cassette, mis tel quel sur la disquette par oric_dsk.py ; elle démarre
 # toute seule et le jeu y sauvegarde son Hall of Fame (piste 0, secteur 18).
-python3 ../../outils/oric_dsk.py $SORTIE.tap $SORTIE.dsk
+python3 ../../../outils/oric_dsk.py $SORTIE.tap $SORTIE.dsk
 
 # Copie dans le dossier des disquettes d'Oricutron, en gardant le Hall of Fame
 # déjà sauvegardé sur la copie précédente (secteur 18 de la piste 0).
 DISQUES="$HOME/Library/Application Support/Oricutron/disks"
 if [ "$SORTIE" = serpent-c ] && [ -d "$DISQUES" ]; then
-    PYTHONPATH=../../outils python3 - "$DISQUES/serpent-c.dsk" <<'PYEOF'
+    PYTHONPATH=../../../outils python3 - "$DISQUES/serpent-c.dsk" <<'PYEOF'
 import os, re, sys
 from oric_dsk import crc16
 cible = sys.argv[1]

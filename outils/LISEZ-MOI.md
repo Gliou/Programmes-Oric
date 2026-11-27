@@ -1,6 +1,6 @@
 # Outils — cassettes et disquettes pour l'Oric Atmos
 
-*Créé le 2026-11-24 by GliouCNR©70 (repris du LISEZ-MOI commun de `programmes-oric/`) — modifié le 2026-11-24 : programme lu directement en `$0501` ; le 2026-11-26 : options `--binaire` et `--sans-lignes` (disquettes), `--ajoute` (cassettes) ; programme `.tap` déjà compilé sur disquette (Serpent en C)*
+*Créé le 2026-11-24 by GliouCNR©70 (repris du LISEZ-MOI commun de `programmes-oric/`) — modifié le 2026-11-24 : programme lu directement en `$0501` ; le 2026-11-26 : options `--binaire` et `--sans-lignes` (disquettes), `--ajoute` (cassettes) ; programme `.tap` déjà compilé sur disquette (Serpent en C) ; modifié le 2026-11-27 by GliouCNR©70 : Serpent en C rangé dans `serpent/c/`*
 
 Outils communs à tous les programmes de `programmes-oric/`.
 
@@ -64,7 +64,7 @@ cc65, cible `atmos` : une ligne BASIC « CALL » suivie du code machine), son
 contenu est mis **tel quel** sur la disquette, sans tokenisation. Le même
 chargeur le lit en `$0501`, démarre le BASIC, qui exécute la ligne et lance le
 programme C. C'est ainsi qu'est faite la disquette du
-[Serpent en C](../c/serpent-hires/).
+[Serpent en C](../serpent/c/serpent-hires/).
 
 Il faut l'assembleur `xa` (Homebrew : `brew install xa`). Le programme est
 tokenisé et compacté (espaces retirés). Pour lancer la disquette, il faut la

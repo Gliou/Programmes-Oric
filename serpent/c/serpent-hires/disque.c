@@ -2,7 +2,7 @@
 ** Créé le 2026-11-26 by GliouCNR©70
 **
 ** Le contrôleur de disquette WD1793 du Microdisc est piloté directement, comme
-** le fait la routine 6502 du Serpent BASIC (../../serpent/hof_disque.s) :
+** le fait la routine 6502 du Serpent BASIC (../../hof_disque.s) :
 **   $0310 commande (en écriture) / état (en lecture, bit 0 = occupé)
 **   $0312 secteur    $0313 données    $0318 bit 7 à 0 = un octet est prêt
 ** Le secteur passe octet par octet toutes les 32 microsecondes : la boucle est

@@ -1,7 +1,7 @@
 /* images.h - écran titre et écran de victoire en HIRES.
 ** Créé le 2026-11-24 by GliouCNR©70
 **
-** Les deux images du Serpent BASIC (../../serpent/serpent-titre.hir et
+** Les deux images du Serpent BASIC (../../serpent-titre.hir et
 ** serpent-victoire.hir, 8 000 octets chacune) sont rangées dans images_bin.h
 ** par faire.sh, puis recopiées dans l'écran HIRES ($A000).
 */

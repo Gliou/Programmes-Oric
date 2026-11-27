@@ -2,7 +2,7 @@
 ** Créé le 2026-11-24 by GliouCNR©70 - réécrit en C le 2026-11-26 by
 ** GliouCNR©70 (il réutilisait jusque-là le moteur 6502 du Serpent BASIC).
 **
-** Même principe que le moteur 6502 (../../serpent/son.s) : une fonction C
+** Même principe que le moteur 6502 (../../son.s) : une fonction C
 ** branchée sur l'interruption de l'horloge de l'Oric (VIA, 100 fois par
 ** seconde, set_irq de cc65) fait baisser elle-même le volume des sons, au
 ** VOLUME choisi par le joueur (les sons de la ROM partent toujours de 15) :

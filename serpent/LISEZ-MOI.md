@@ -1,12 +1,15 @@
 # Serpent — jeu pour Oric Atmos
 
-*Créé le 2026-11-24 by GliouCNR©70 (repris du LISEZ-MOI commun de `programmes-oric/`, où le jeu était décrit depuis le 2026-11-21) — modifié le 2026-11-24 : la pomme dessinée remplace le `@` ; Hall of Fame livré en ORIC ; sons au volume réglable ; barre de statut sans pause, tête et taille du serpent en bas ; longueur au Hall of Fame ; fanfare seulement sur l'image de victoire ; « Version BASIC » sur l'image titre ; la Pastorale de Beethoven dès le chargement ; cassette avec images et musique ; l'Ode à la joie sur l'écran de victoire (2026-11-26) ; difficulté réglable et montrée au Hall of Fame (2026-11-27)*
+*Créé le 2026-11-24 by GliouCNR©70 (repris du LISEZ-MOI commun de `programmes-oric/`, où le jeu était décrit depuis le 2026-11-21) — modifié le 2026-11-24 : la pomme dessinée remplace le `@` ; Hall of Fame livré en ORIC ; sons au volume réglable ; barre de statut sans pause, tête et taille du serpent en bas ; longueur au Hall of Fame ; fanfare seulement sur l'image de victoire ; « Version BASIC » sur l'image titre ; la Pastorale de Beethoven dès le chargement ; cassette avec images et musique ; l'Ode à la joie sur l'écran de victoire (2026-11-26) ; difficulté réglable et montrée au Hall of Fame (2026-11-27) ; modifié le 2026-11-27 by GliouCNR©70 : la version en C est rangée dans `c/`*
 
 Petit jeu en BASIC : on dirige un serpent avec les flèches, il mange les pommes
 et grandit ; perdu s'il touche le bord, un mur ou sa queue. Espace pour jouer.
 **5 niveaux** reliés par des portes, **Hall of Fame** des 10 meilleurs scores
 (avec la longueur du serpent et le nombre de pommes mangées), écran titre et écran de victoire en HIRES
 sur la disquette, et un **robot** qui joue tout seul.
+
+Le même jeu refait en **C** et en HIRES est dans [`c/serpent-hires/`](c/serpent-hires/)
+(voir [`c/LISEZ-MOI.md`](c/LISEZ-MOI.md)).
 
 ![Serpent en couleurs](captures/serpent-couleurs.jpg)
 
@@ -151,7 +154,7 @@ projets dans [`../musiques/la-mineur-2-voix.s`](../musiques/la-mineur-2-voix.s),
 [`../musiques/comptine-serpent.s`](../musiques/comptine-serpent.s) et
 [`../musiques/fanfare-serpent.s`](../musiques/fanfare-serpent.s). L'Ode à la
 joie est rangée dans le projet Musique Oric (branche `Musique-Oric`,
-`programmes-oric/musiques/ode-a-la-joie.s`) et recopiée dans `son.s`.
+`musiques/ode-a-la-joie.s`) et recopiée dans `son.s`.
 
 **La Pastorale** (2026-11-26 by GliouCNR©70) : Beethoven, Symphonie n° 6 en
 fa majeur, op. 68, 1er mouvement (« Éveil d'impressions joyeuses en arrivant à
@@ -160,7 +163,7 @@ violoncelles à la basse, ~47 s en boucle : le thème et son point d'orgue, la
 phrase des violons, la montée « sol la si♭ si do » répétée, les arpèges sur
 le bourdon de fa et le tutti jusqu'à l'accord de fa. Les tables sont faites
 dans le projet Musique Oric (branche `Musique-Oric`,
-`programmes-oric/musiques/pastorale-beethoven-6.s` et `pastorale_tables.py`)
+`musiques/pastorale-beethoven-6.s` et `pastorale_tables.py`)
 et recopiées dans `son.s`. Pour qu'elle joue **dès « CHARGEMENT EN COURS »**,
 le moteur n'est plus chargé par des lignes DATA : sur la disquette, le
 démarrage le lit directement en `$5000` (`oric_dsk.py --binaire`), et la ligne

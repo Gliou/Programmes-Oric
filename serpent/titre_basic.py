@@ -12,7 +12,7 @@ Produit :
   captures/serpent-titre-basic.png   aperçu, tel que l'Oric l'affichera
 
 Pourquoi un fichier à part : la version en C reprend serpent-titre.hir et
-écrit elle-même « Version C » au même endroit (../c/serpent-hires/images.c).
+écrit elle-même « Version C » au même endroit (c/serpent-hires/images.c).
 Le texte est mis dans l'image une fois pour toutes : rien à dessiner pendant
 que le BASIC tourne, l'image titre s'affiche aussi vite qu'avant.
 

@@ -1,8 +1,8 @@
 # Serpent en C et en HIRES
 
-*Créé le 2026-11-24 by GliouCNR©70 — modifié le 2026-11-24 : écran titre et écran de victoire en HIRES, barres de statut centrées ; le jeu s'appelle `serpent-c.tap` partout — modifié le 2026-11-26 : **disquette** (Hall of Fame sauvegardé), moteur de son et musiques **en C**, Pastorale et Ode à la joie — modifié le 2026-11-27 by GliouCNR©70 : **difficulté** 1 à 5, difficulté de chaque record (colonne DIF), plus de PING au réglage du volume*
+*Créé le 2026-11-24 by GliouCNR©70 — modifié le 2026-11-24 : écran titre et écran de victoire en HIRES, barres de statut centrées ; le jeu s'appelle `serpent-c.tap` partout — modifié le 2026-11-26 : **disquette** (Hall of Fame sauvegardé), moteur de son et musiques **en C**, Pastorale et Ode à la joie — modifié le 2026-11-27 by GliouCNR©70 : **difficulté** 1 à 5, difficulté de chaque record (colonne DIF), plus de PING au réglage du volume — modifié le 2026-11-27 by GliouCNR©70 : dossier déplacé de `c/serpent-hires/` vers `serpent/c/serpent-hires/`*
 
-Le jeu du [Serpent BASIC](../../serpent/) refait en **C** (cc65) et dessiné en
+Le jeu du [Serpent BASIC](../../) refait en **C** (cc65) et dessiné en
 **HIRES** (240 x 200 points). Mêmes règles : on dirige le serpent avec les
 flèches ; chaque pomme vaut 10 points au niveau 1, 20 au niveau 2… 50 au
 niveau 5 ; après 5 pommes, une porte s'ouvre à droite vers le niveau suivant,
@@ -122,7 +122,7 @@ cassette et la disquette dans les dossiers d'Oricutron
 et le `serpent.dsk` du Serpent BASIC. La disquette copiée **garde le Hall of
 Fame** déjà sauvegardé sur la précédente (secteur 18 recopié).
 
-La disquette est faite par [`../../outils/oric_dsk.py`](../../outils/oric_dsk.py),
+La disquette est faite par [`../../../outils/oric_dsk.py`](../../../outils/oric_dsk.py),
 qui accepte une cassette `.tap` déjà compilée : le programme de cc65 est une
 ligne BASIC « CALL » suivie du code machine ; le chargeur Microdisc commun
 (les deux étapes de démarrage en 6502, partagées avec les programmes BASIC) le

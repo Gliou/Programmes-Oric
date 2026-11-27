@@ -1,6 +1,6 @@
 # Programmes Oric en C
 
-*Créé le 2026-11-24 by GliouCNR©70 — modifié le 2026-11-24*
+*Créé le 2026-11-24 by GliouCNR©70 — modifié le 2026-11-24 — modifié le 2026-11-27 by GliouCNR©70 : dossier rangé dans `serpent/c/` (c'est le Serpent en langage C)*
 
 Programmes pour Oric Atmos écrits en **C**, compilés sur le Mac avec
 **cc65** (compilateur C pour 6502, cible `atmos`).

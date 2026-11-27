@@ -1,7 +1,7 @@
 /* musiques.c - les trois morceaux du Serpent, à 2 voix (mélodie + basse).
 ** Créé le 2026-11-26 by GliouCNR©70
 **
-** Repris des tables du moteur de son du Serpent BASIC (../../serpent/son.s,
+** Repris des tables du moteur de son du Serpent BASIC (../../son.s,
 ** arrangements de la branche Musique-Oric), rangés en tableaux parallèles de
 ** moins de 256 cases : l'interruption les lit par simple indexation (sans
 ** pointeur, donc sans toucher à la page zéro du C).
