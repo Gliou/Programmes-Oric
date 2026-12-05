@@ -2,21 +2,22 @@
 
 *Créé le 2026-11-21 by GliouCNR©70 — mis à jour le 2026-11-24 (une documentation par programme)*
 *Modifié le 2026-11-27 by GliouCNR©70 — devenu un dépôt à part entière ; le Serpent en C rangé dans `serpent/c/`*
+*Modifié le 2026-12-05 by GliouCNR©70 — renommé de `LISEZ-MOI.md` en `README.md`, pour que GitHub l'affiche sous la liste des fichiers*
 
 Ce dépôt (https://github.com/Gliou/Programmes-Oric) ne contient que les programmes.
 L'émulateur Oricutron pour Mac Apple Silicon, iPhone et iPad qui sert à les tester
 est dans un dépôt séparé : https://github.com/Gliou/Oricutron-1.2-macOS-Silicon
 
-Un dossier par programme, chacun avec sa propre documentation (`LISEZ-MOI.md`)
+Un dossier par programme, chacun avec sa propre documentation (`README.md`)
 et ses captures d'écran (`captures/`) :
 
 | Dossier | Langage | Contenu | Documentation |
 |---|---|---|---|
-| `serpent/` | BASIC et C (cc65) | jeu du serpent : 5 niveaux, Hall of Fame, cassette et disquette, écrans titre et victoire en HIRES, robot joueur ; refait en C et en HIRES dans `serpent/c/serpent-hires/` | [serpent/LISEZ-MOI.md](serpent/LISEZ-MOI.md), [serpent/c/LISEZ-MOI.md](serpent/c/LISEZ-MOI.md) |
-| `demo-hires/` | BASIC | démo graphique HIRES : bandes de couleur, cercles, rayons, texte, son | [demo-hires/LISEZ-MOI.md](demo-hires/LISEZ-MOI.md) |
-| `titre/` | assembleur 6502 | écran titre animé : double hauteur, arc-en-ciel, texte défilant | [titre/LISEZ-MOI.md](titre/LISEZ-MOI.md) |
+| `serpent/` | BASIC et C (cc65) | jeu du serpent : 5 niveaux, Hall of Fame, cassette et disquette, écrans titre et victoire en HIRES, robot joueur ; refait en C et en HIRES dans `serpent/c/serpent-hires/` | [serpent/README.md](serpent/README.md), [serpent/c/README.md](serpent/c/README.md) |
+| `demo-hires/` | BASIC | démo graphique HIRES : bandes de couleur, cercles, rayons, texte, son | [demo-hires/README.md](demo-hires/README.md) |
+| `titre/` | assembleur 6502 | écran titre animé : double hauteur, arc-en-ciel, texte défilant | [titre/README.md](titre/README.md) |
 | `musiques/` | 6502 (tables) | musiques pour la puce son de l'Oric (format du moteur de son du serpent) | [la-mineur-2-voix.s](musiques/la-mineur-2-voix.s), [comptine-serpent.s](musiques/comptine-serpent.s), [fanfare-serpent.s](musiques/fanfare-serpent.s) (ajoutées le 2026-11-26 by GliouCNR©70) ; [pastorale-beethoven-6.s](musiques/pastorale-beethoven-6.s) - Beethoven, Symphonie n° 6 « Pastorale », 1er mouvement, à 2 voix, faite avec [pastorale_tables.py](musiques/pastorale_tables.py), et [ode-a-la-joie.s](musiques/ode-a-la-joie.s) - Beethoven, Symphonie n° 9, « Ode à la joie », à 2 voix (ajoutées le 2026-11-26 by GliouCNR©70, réunies sur `main` le 2026-11-27 by GliouCNR©70) |
-| `outils/` | Python, 6502 | outils communs : cassettes (`oric_tap.py`), disquettes (`oric_dsk.py`) et leur démarrage Microdisc | [outils/LISEZ-MOI.md](outils/LISEZ-MOI.md) |
+| `outils/` | Python, 6502 | outils communs : cassettes (`oric_tap.py`), disquettes (`oric_dsk.py`) et leur démarrage Microdisc | [outils/README.md](outils/README.md) |
 
 Chaque programme existe en cassette `.tap` prête à charger ; le serpent aussi en
 disquette `.dsk`. Les `.tap` et `.dsk` sont aussi copiés dans
@@ -58,10 +59,10 @@ programme.
 - **Cases couleur dans un jeu** : un attribut de couleur occupe une case et
   s'affiche comme une case vide ; un jeu qui teste les cases avec `SCRN` le
   prend pour du vide. Le serpent utilise plutôt la vidéo inverse (voir
-  [serpent/LISEZ-MOI.md](serpent/LISEZ-MOI.md)).
+  [serpent/README.md](serpent/README.md)).
 - **HIRES et la mémoire** : la commande `HIRES` déplace le jeu de caractères en
   `$9800-$9FFF` ; tout ce qui est rangé là (2e étape du démarrage, tampon du
   Hall of Fame) est écrasé. L'image est donc copiée par une routine en `$0460`,
   et le Hall of Fame n'est lu qu'après le retour en `TEXT`.
 - **Disquette Microdisc** et **assembleur xa** : voir
-  [outils/LISEZ-MOI.md](outils/LISEZ-MOI.md).
+  [outils/README.md](outils/README.md).

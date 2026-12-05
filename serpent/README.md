@@ -1,6 +1,7 @@
 # Serpent — jeu pour Oric Atmos
 
 *Créé le 2026-11-24 by GliouCNR©70 (repris du LISEZ-MOI commun de `programmes-oric/`, où le jeu était décrit depuis le 2026-11-21) — modifié le 2026-11-24 : la pomme dessinée remplace le `@` ; Hall of Fame livré en ORIC ; sons au volume réglable ; barre de statut sans pause, tête et taille du serpent en bas ; longueur au Hall of Fame ; fanfare seulement sur l'image de victoire ; « Version BASIC » sur l'image titre ; la Pastorale de Beethoven dès le chargement ; cassette avec images et musique ; l'Ode à la joie sur l'écran de victoire (2026-11-26) ; difficulté réglable et montrée au Hall of Fame (2026-11-27) ; modifié le 2026-11-27 by GliouCNR©70 : la version en C est rangée dans `c/`*
+*Modifié le 2026-12-05 by GliouCNR©70 — renommé de `LISEZ-MOI.md` en `README.md`, pour que GitHub l'affiche sous la liste des fichiers*
 
 Petit jeu en BASIC : on dirige un serpent avec les flèches, il mange les pommes
 et grandit ; perdu s'il touche le bord, un mur ou sa queue. Espace pour jouer.
@@ -9,7 +10,7 @@ et grandit ; perdu s'il touche le bord, un mur ou sa queue. Espace pour jouer.
 sur la disquette, et un **robot** qui joue tout seul.
 
 Le même jeu refait en **C** et en HIRES est dans [`c/serpent-hires/`](c/serpent-hires/)
-(voir [`c/LISEZ-MOI.md`](c/LISEZ-MOI.md)).
+(voir [`c/README.md`](c/README.md)).
 
 ![Serpent en couleurs](captures/serpent-couleurs.jpg)
 
@@ -318,7 +319,7 @@ python3 ../outils/oric_dsk.py serpent.bas serpent.dsk serpent-titre-basic.hir se
 Refaire la disquette **efface le Hall of Fame** (secteur 18 vide) : pour garder
 celui d'une disquette existante, recopier son secteur 18 dans la nouvelle.
 Le rangement de la disquette et le démarrage sont décrits dans
-[`../outils/LISEZ-MOI.md`](../outils/LISEZ-MOI.md). Le serpent lit et écrit son
+[`../outils/README.md`](../outils/README.md). Le serpent lit et écrit son
 secteur avec une petite routine machine, `hof_disque.s`, recopiée dans les
 lignes `DATA` 1000+ de `serpent.bas` et placée en `$0400` (`CALL #400` lit le
 secteur dans `$9800`, `CALL #403` l'écrit).

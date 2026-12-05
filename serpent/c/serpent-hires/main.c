@@ -1,5 +1,6 @@
 /* main.c - SERPENT en C et en HIRES pour Oric Atmos (cc65).
 ** Créé le 2026-11-24 by GliouCNR©70
+** Modifié le 2026-12-05 by GliouCNR©70 - renvoi au README.md (ex LISEZ-MOI.md)
 **
 ** Le programme est découpé en modules, importés ici par leurs fichiers .h :
 **   config.h    constantes (grille, types de case, adresses de l'Atmos)
@@ -12,7 +13,7 @@
 **   disque.c/h  lecture / écriture d'un secteur de la disquette (WD1793)
 **   musiques.c/h les trois morceaux (tables de notes)
 **   images.c/h  écran titre et écran de victoire en HIRES (images du BASIC)
-** Compilation : ./faire.sh (voir LISEZ-MOI.md).
+** Compilation : ./faire.sh (voir README.md).
 */
 #include <stdlib.h>
 #include "config.h"

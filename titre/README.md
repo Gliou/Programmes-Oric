@@ -1,6 +1,7 @@
 # Écran titre en assembleur — Oric Atmos
 
 *Créé le 2026-11-24 by GliouCNR©70 (repris du LISEZ-MOI commun de `programmes-oric/`)*
+*Modifié le 2026-12-05 by GliouCNR©70 — renommé de `LISEZ-MOI.md` en `README.md`, pour que GitHub l'affiche sous la liste des fichiers*
 
 Écran titre animé écrit en assembleur 6502 : titre en double hauteur,
 arc-en-ciel animé, texte défilant. Une touche rend l'écran BASIC d'avant

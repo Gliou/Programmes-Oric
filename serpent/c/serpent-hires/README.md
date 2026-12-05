@@ -1,6 +1,7 @@
 # Serpent en C et en HIRES
 
 *Créé le 2026-11-24 by GliouCNR©70 — modifié le 2026-11-24 : écran titre et écran de victoire en HIRES, barres de statut centrées ; le jeu s'appelle `serpent-c.tap` partout — modifié le 2026-11-26 : **disquette** (Hall of Fame sauvegardé), moteur de son et musiques **en C**, Pastorale et Ode à la joie — modifié le 2026-11-27 by GliouCNR©70 : **difficulté** 1 à 5, difficulté de chaque record (colonne DIF), plus de PING au réglage du volume — modifié le 2026-11-27 by GliouCNR©70 : dossier déplacé de `c/serpent-hires/` vers `serpent/c/serpent-hires/`*
+*Modifié le 2026-12-05 by GliouCNR©70 — renommé de `LISEZ-MOI.md` en `README.md`, pour que GitHub l'affiche sous la liste des fichiers*
 
 Le jeu du [Serpent BASIC](../../) refait en **C** (cc65) et dessiné en
 **HIRES** (240 x 200 points). Mêmes règles : on dirige le serpent avec les

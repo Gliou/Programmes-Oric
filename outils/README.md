@@ -1,6 +1,7 @@
 # Outils — cassettes et disquettes pour l'Oric Atmos
 
 *Créé le 2026-11-24 by GliouCNR©70 (repris du LISEZ-MOI commun de `programmes-oric/`) — modifié le 2026-11-24 : programme lu directement en `$0501` ; le 2026-11-26 : options `--binaire` et `--sans-lignes` (disquettes), `--ajoute` (cassettes) ; programme `.tap` déjà compilé sur disquette (Serpent en C) ; modifié le 2026-11-27 by GliouCNR©70 : Serpent en C rangé dans `serpent/c/`*
+*Modifié le 2026-12-05 by GliouCNR©70 — renommé de `LISEZ-MOI.md` en `README.md`, pour que GitHub l'affiche sous la liste des fichiers*
 
 Outils communs à tous les programmes de `programmes-oric/`.
 

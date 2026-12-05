@@ -2,6 +2,7 @@
 """
 bot_serpent.py — un robot qui joue au SERPENT dans Oricutron en lisant l'écran.
 Créé le 2026-11-23 by GliouCNR©70
+Modifié le 2026-12-05 by GliouCNR©70 - renvoi au README.md (ex LISEZ-MOI.md)
 
 Le robot regarde en direct une zone de l'écran du Mac (celle où Oricutron
 affiche l'Oric), reconnaît chaque case du terrain (bord, murs, serpent, pomme,
@@ -37,7 +38,7 @@ depuis la porte, queue bloquée à l'entrée, et s'enferme souvent (simulé :
 30 parties sur 30 gagnées à 120, 12 sur 20 à 170).
 
 Compatibilité (2026-11-24) : Mac seulement, macOS 12.3 ou plus (ScreenCaptureKit,
-Quartz) ; testé sur Mac Apple Silicon. Pour PC et Linux, voir le LISEZ-MOI.
+Quartz) ; testé sur Mac Apple Silicon. Pour PC et Linux, voir le README.
 
 Vitesse (2026-11-24) : --mhz N si Oricutron est accéléré (F1 > Overclock).
 Sûr à 1 MHz ; à 2 MHz jusqu'au niveau 4 ; au-delà, le flottement des images
