@@ -1,0 +1,49 @@
+%YAML 1.2
+---
+# 6502 xa.sublime-syntax - couleurs de l'assembleur 6502 (syntaxe de xa)
+# Créé le 2026-12-06 by GliouCNR©70
+name: 6502 (xa)
+file_extensions: [s, asm, a65]
+scope: source.asm.6502.xa
+
+variables:
+  mnemo: '(?i:adc|and|asl|bcc|bcs|beq|bit|bmi|bne|bpl|brk|bvc|bvs|clc|cld|cli|clv|cmp|cpx|cpy|dec|dex|dey|eor|inc|inx|iny|jmp|jsr|lda|ldx|ldy|lsr|nop|ora|pha|php|pla|plp|rol|ror|rti|rts|sbc|sec|sed|sei|sta|stx|sty|tax|tay|tsx|txa|txs|tya)'
+
+contexts:
+  main:
+    - match: ';'
+      scope: punctuation.definition.comment.asm
+      push: commentaire
+    - match: '^\s*#\s*\w+'
+      scope: keyword.control.import.preprocessor.asm
+    - match: '"'
+      push: chaine
+    - match: "'.'"
+      scope: constant.character.asm
+    # étiquette en début de ligne
+    - match: '^[A-Za-z_][A-Za-z0-9_]*'
+      scope: entity.name.label.asm
+    - match: '\b{{mnemo}}\b'
+      scope: keyword.mnemonic.asm
+    - match: '\.(byt|byte|word|asc|aasc|dsb|bin|text|data|bss|zero|al|as|xl|xs|fopt)\b'
+      scope: keyword.directive.asm
+    - match: '\*\s*='
+      scope: keyword.directive.origin.asm
+    - match: '#'
+      scope: keyword.operator.immediate.asm
+    - match: '\$[0-9A-Fa-f]+|%[01]+|\b\d+\b|&[0-7]+'
+      scope: constant.numeric.asm
+    - match: '[<>]'
+      scope: keyword.operator.asm
+    - match: '(?i),\s*[xy]\b'
+      scope: variable.language.register.asm
+
+  commentaire:
+    - meta_scope: comment.line.semicolon.asm
+    - match: '$'
+      pop: true
+
+  chaine:
+    - meta_scope: string.quoted.double.asm
+    - match: '"|$'
+      pop: true

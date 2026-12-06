@@ -1,0 +1,36 @@
+// Oric.sublime-build - construire et lancer un programme Oric dans Oricutron
+// Créé le 2026-12-06 by GliouCNR©70
+//
+// BASIC (.bas), C (.c) et assembleur 6502 xa (.s, .asm, .a65).
+// Tout le travail est fait par outils/oric.py (le dossier Packages/Oric est
+// un lien vers sublime/ du dépôt : « Oric/.. » est donc le dépôt lui-même).
+//
+//   Cmd+B        construire la cassette et la lancer dans Oricutron
+//   Cmd+Maj+B    choisir une variante (construire seulement, coller le BASIC,
+//                déboguer)
+{
+    "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" lancer \"$file\"",
+    "working_dir": "$file_path",
+    "path": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "file_patterns": ["*.bas", "*.c", "*.h", "*.s", "*.asm", "*.a65"],
+    "selector": "source.basic.oric, source.asm.6502.xa",
+    // erreurs de cc65 « fichier.c(12): Error: ... »
+    // et de xa       « fichier.s:line 12: ... »
+    "file_regex": "^(.+?)(?:\\(|:line )(\\d+)\\)?:()\\s*(.*)$",
+    "quiet": true,
+
+    "variants": [
+        {
+            "name": "Construire seulement",
+            "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" construire \"$file\""
+        },
+        {
+            "name": "Coller dans Oricutron (BASIC)",
+            "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" coller \"$file\""
+        },
+        {
+            "name": "Déboguer dans Oricutron",
+            "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" deboguer \"$file\""
+        }
+    ]
+}

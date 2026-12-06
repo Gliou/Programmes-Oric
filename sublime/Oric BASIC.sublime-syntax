@@ -1,0 +1,64 @@
+%YAML 1.2
+---
+# Oric BASIC.sublime-syntax - couleurs du BASIC de l'Oric Atmos (BASIC 1.1)
+# Créé le 2026-12-06 by GliouCNR©70
+# Mots-clés : ceux de outils/oric_tap.py (table de la ROM, $C0EA).
+name: Oric BASIC
+file_extensions: [bas]
+scope: source.basic.oric
+
+contexts:
+  main:
+    # nos commentaires : ligne qui commence par #, retirée à la conversion
+    - match: '^\s*#.*$'
+      scope: comment.line.number-sign.oric
+    - match: '^\s*\d+'
+      scope: constant.numeric.line-number.oric
+    - match: '\bREM\b|'''
+      scope: keyword.other.rem.oric
+      push: commentaire
+    - match: '"'
+      scope: punctuation.definition.string.begin.oric
+      push: chaine
+    - match: '\bDATA\b'
+      scope: keyword.other.data.oric
+      push: donnees
+    # nombres hexadécimaux de l'Oric : #BB80
+    - match: '#[0-9A-Fa-f]+'
+      scope: constant.numeric.hex.oric
+    - match: '\b\d+(\.\d*)?(E[+-]?\d+)?\b|\.\d+'
+      scope: constant.numeric.oric
+    - match: '\b(GOTO|GOSUB|RETURN|IF|THEN|ELSE|FOR|TO|STEP|NEXT|REPEAT|UNTIL|ON|END|STOP|RUN|CONT|POP|PULL|CALL|DEF|FN)\b'
+      scope: keyword.control.oric
+    - match: '\b(AND|OR|NOT)\b'
+      scope: keyword.operator.logical.oric
+    - match: '\b(SGN|INT|ABS|USR|FRE|POS|HEX\$|SQR|RND|LN|EXP|COS|SIN|TAN|ATN|PEEK|DEEK|LOG|LEN|STR\$|VAL|ASC|CHR\$|PI|TRUE|FALSE|KEY\$|SCRN|POINT|LEFT\$|RIGHT\$|MID\$|TAB\(|SPC\()'
+      scope: support.function.oric
+    - match: '\b(EDIT|STORE|RECALL|TRON|TROFF|PLOT|LORES|DOKE|LLIST|LPRINT|INPUT|DIM|CLS|READ|LET|RESTORE|HIMEM|GRAB|RELEASE|TEXT|HIRES|SHOOT|EXPLODE|ZAP|PING|SOUND|MUSIC|PLAY|CURSET|CURMOV|DRAW|CIRCLE|PATTERN|FILL|CHAR|PAPER|INK|WAIT|CLOAD|CSAVE|POKE|PRINT|LIST|CLEAR|GET|NEW|AUTO)\b'
+      scope: keyword.other.oric
+    - match: '\?'
+      scope: keyword.other.oric
+    - match: '[A-Z][A-Z0-9]*[$%]?'
+      scope: variable.other.oric
+    - match: ':'
+      scope: punctuation.separator.oric
+
+  commentaire:
+    - meta_scope: comment.line.rem.oric
+    - match: '$'
+      pop: true
+
+  chaine:
+    - meta_scope: string.quoted.double.oric
+    - match: '"|$'
+      scope: punctuation.definition.string.end.oric
+      pop: true
+
+  donnees:
+    - meta_scope: meta.data.oric
+    - match: '(?=:|$)'
+      pop: true
+    - match: '"[^"]*"?'
+      scope: string.quoted.double.oric
+    - match: '#?[0-9A-Fa-f.]+'
+      scope: constant.numeric.oric

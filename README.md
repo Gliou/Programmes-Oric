@@ -3,6 +3,7 @@
 *Créé le 2026-11-21 by GliouCNR©70 — mis à jour le 2026-11-24 (une documentation par programme)*
 *Modifié le 2026-11-27 by GliouCNR©70 — devenu un dépôt à part entière ; le Serpent en C rangé dans `serpent/c/`*
 *Modifié le 2026-12-05 by GliouCNR©70 — renommé de `LISEZ-MOI.md` en `README.md`, pour que GitHub l'affiche sous la liste des fichiers*
+*Modifié le 2026-12-06 by GliouCNR©70 — programmer dans Sublime Text et tester dans Oricutron (`sublime/`, `outils/oric.py`, `exemples/`)*
 
 Ce dépôt (https://github.com/Gliou/Programmes-Oric) ne contient que les programmes.
 L'émulateur Oricutron pour Mac Apple Silicon, iPhone et iPad qui sert à les tester
@@ -17,6 +18,8 @@ et ses captures d'écran (`captures/`) :
 | `demo-hires/` | BASIC | démo graphique HIRES : bandes de couleur, cercles, rayons, texte, son | [demo-hires/README.md](demo-hires/README.md) |
 | `titre/` | assembleur 6502 | écran titre animé : double hauteur, arc-en-ciel, texte défilant | [titre/README.md](titre/README.md) |
 | `musiques/` | 6502 (tables) | musiques pour la puce son de l'Oric (format du moteur de son du serpent) | [la-mineur-2-voix.s](musiques/la-mineur-2-voix.s), [comptine-serpent.s](musiques/comptine-serpent.s), [fanfare-serpent.s](musiques/fanfare-serpent.s) (ajoutées le 2026-11-26 by GliouCNR©70) ; [pastorale-beethoven-6.s](musiques/pastorale-beethoven-6.s) - Beethoven, Symphonie n° 6 « Pastorale », 1er mouvement, à 2 voix, faite avec [pastorale_tables.py](musiques/pastorale_tables.py), et [ode-a-la-joie.s](musiques/ode-a-la-joie.s) - Beethoven, Symphonie n° 9, « Ode à la joie », à 2 voix (ajoutées le 2026-11-26 by GliouCNR©70, réunies sur `main` le 2026-11-27 by GliouCNR©70) |
+| `sublime/` | Sublime Text | programmer en BASIC, C ou assembleur dans Sublime Text : Cmd+B construit la cassette et la lance dans Oricutron | [sublime/README.md](sublime/README.md) |
+| `exemples/` | BASIC, C, 6502 | un « bonjour » dans chaque langage, pour essayer Sublime Text + Oricutron | [sublime/README.md](sublime/README.md) |
 | `outils/` | Python, 6502 | outils communs : cassettes (`oric_tap.py`), disquettes (`oric_dsk.py`) et leur démarrage Microdisc | [outils/README.md](outils/README.md) |
 
 Chaque programme existe en cassette `.tap` prête à charger ; le serpent aussi en
