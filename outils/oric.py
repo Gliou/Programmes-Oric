@@ -36,7 +36,10 @@ import subprocess
 import sys
 import time
 
-OUTILS = os.path.dirname(os.path.abspath(__file__))
+# realpath et non abspath : Sublime Text lance « Packages/Oric/../outils/oric.py »,
+# où Packages/Oric est un lien vers sublime/ ; abspath retirerait « Oric/.. »
+# sans suivre le lien et chercherait les outils dans Packages/outils.
+OUTILS = os.path.dirname(os.path.realpath(__file__))
 ORIC_TAP = os.path.join(OUTILS, 'oric_tap.py')
 ORICUTRON_APP = '/Applications/Oricutron.app'
 ORICUTRON = os.path.join(ORICUTRON_APP, 'Contents/MacOS/Oricutron')
