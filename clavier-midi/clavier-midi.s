@@ -544,6 +544,8 @@ fabricants
 ; Modèles - fabricant (3), famille (2), modèle (2), texte
 modeles .byt $00, $20, $6B, $02, $00, $08, $00
         .word m_keystep32
+        .byt $47, $00, $00, $3E, $00, $19, $00  ; ajouté le 2026-12-06 by GliouCNR©70
+        .word m_lpk25w
         .byt $FF
 
 f_arturia    .asc "ARTURIA", 0
@@ -560,6 +562,7 @@ f_kawai      .asc "KAWAI", 0
 f_sequential .asc "SEQUENTIAL", 0
 f_moog       .asc "MOOG", 0
 m_keystep32  .asc "KEYSTEP 32", 0
+m_lpk25w     .asc "LPK25 WIRELESS", 0
 
 ; --- Affichage d'une voix (X) - nom de la note, octave, barre de volume -------
 affiche ldy voff,x             ; Y = décalage de la ligne de la voix

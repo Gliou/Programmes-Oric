@@ -4,6 +4,7 @@
 *Modifié le 2026-12-06 by GliouCNR©70 — nom du clavier connecté (demande d'identité MIDI)*
 *Modifié le 2026-12-06 by GliouCNR©70 — volume des accords équilibré (table vélocité → volume AY)*
 *Modifié le 2026-12-06 by GliouCNR©70 — clavier débranché ou changé en cours de jeu*
+*Modifié le 2026-12-06 by GliouCNR©70 — modèle Akai LPK25 Wireless reconnu*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -84,7 +85,8 @@ F0 7E 7F 06 02  00 20 6B  02 00  08 00  1C 00 01 01  F7
 
 Le programme cherche le fabricant puis le modèle dans ses tables
 (`fabricants` et `modeles` à la fin de `clavier-midi.s`) et écrit
-`CLAVIER ARTURIA KEYSTEP 32`. Fabricants connus : Arturia, Novation, Native
+`CLAVIER ARTURIA KEYSTEP 32`. Modèles connus : Arturia KeyStep 32 et Akai LPK25 Wireless
+(réponse `47 3E 00 19 00`, relevée le 2026-12-06). Fabricants connus : Arturia, Novation, Native
 Instruments, Behringer, Elektron, Roland, Korg, Yamaha, Casio, Akai, Kawai,
 Sequential, Moog. Pour un fabricant ou un modèle inconnu, il écrit les codes en
 hexadécimal (par exemple `CLAVIER ROLAND 12 34 56 78`) : il suffit alors
