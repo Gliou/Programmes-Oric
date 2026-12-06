@@ -1,0 +1,29 @@
+// Default (OSX).sublime-keymap - touches du paquet Oric
+// Créé le 2026-12-06 by GliouCNR©70
+//
+//   F5   construire la cassette et la lancer dans Oricutron (BASIC, C, 6502)
+//   F6   mettre le BASIC au propre dans le fichier (.bas seulement)
+//
+// Ces touches ne servent que dans les fichiers Oric : ailleurs, F5 et F6
+// gardent leur rôle habituel dans Sublime Text. Sur un clavier de Mac, il
+// faut peut-être appuyer sur fn en même temps (fn+F5).
+[
+    {
+        "keys": ["f5"],
+        "command": "build",
+        "args": { "build_system": "Packages/Oric/Oric.sublime-build" },
+        "context": [
+            { "key": "selector", "operator": "equal",
+              "operand": "source.basic.oric, source.asm.6502.xa, source.c" }
+        ]
+    },
+    {
+        "keys": ["f6"],
+        "command": "build",
+        "args": { "build_system": "Packages/Oric/Oric.sublime-build",
+                  "variant": "Mettre le BASIC au propre (dans le fichier)" },
+        "context": [
+            { "key": "selector", "operator": "equal", "operand": "source.basic.oric" }
+        ]
+    }
+]

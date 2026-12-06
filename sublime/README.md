@@ -40,6 +40,19 @@ Puis, dans Sublime Text : **Tools › Build System › Oric**.
 
 Cmd+Maj+B choisit la variante ; Cmd+B refait ensuite la dernière choisie.
 
+Deux touches directes (ajoutées le 2026-12-06 by GliouCNR©70), sans passer
+par le choix de la variante :
+
+| Touche | Ce qui se passe |
+|---|---|
+| **F5** | construit la cassette et la lance dans Oricutron (`.bas`, `.c`, `.s`) |
+| **F6** | met le BASIC au propre dans le fichier (`.bas` seulement) |
+
+Elles ne marchent que dans les fichiers Oric : ailleurs, F5 et F6 gardent
+leur rôle habituel. Sur un clavier de Mac, il faut peut-être appuyer sur
+**fn** en même temps (fn+F5), selon le réglage « Utiliser les touches F1, F2,
+etc. comme des touches de fonction standard » (Réglages Système › Clavier).
+
 Les erreurs de cc65 et de xa s'affichent dans le panneau du bas ; F4 va à
 l'erreur suivante (le fichier s'ouvre à la bonne ligne).
 
@@ -55,6 +68,7 @@ python3 outils/oric.py lancer exemples/bonjour-c/bonjour.c
 |---|---|
 | `../outils/oric.py` | le moteur : construit selon l'extension, lance Oricutron |
 | `../outils/oric_basic.py` | met le BASIC au propre avant l'envoi, et signale ce qui cloche |
+| `Default (OSX).sublime-keymap` | les touches F5 et F6 |
 | `Oric.sublime-build` | le système de construction de Sublime Text et ses variantes |
 | `Oric BASIC.sublime-syntax` | couleurs du BASIC Atmos (`.bas`) |
 | `6502 xa.sublime-syntax` | couleurs de l'assembleur 6502 de xa (`.s`, `.asm`, `.a65`) |
