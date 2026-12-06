@@ -64,7 +64,9 @@ Il faut `python3` et l'assembleur `xa` (`brew install xa`).
    `serial = 'midi:KeyStep'` ne garde que les sources dont le nom contient
    « KeyStep ».
 3. La cassette se charge et démarre ; joue sur le KeyStep.
-4. Une touche du clavier de l'Oric coupe le son et rend la main au BASIC.
+4. La touche **ESC** de l'Oric coupe le son et rend la main au BASIC ; les autres
+   touches sont ignorées (avant le 2026-12-06, une touche quelconque arrêtait le
+   programme, même reçue sans le vouloir).
 
 ## Le nom du clavier
 

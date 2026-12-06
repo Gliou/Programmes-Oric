@@ -22,7 +22,9 @@
 ; 3 voix - les 3 canaux A, B, C de la puce AY-3-8912. Une note nouvelle prend
 ; une voix libre, sinon celle qui joue depuis le plus longtemps. Le volume
 ; (0 à 15) vient de la vélocité divisée par 8.
-; Une touche du clavier de l'Oric coupe le son et rend la main au BASIC.
+; La touche ESC de l'Oric coupe le son et rend la main au BASIC ; les autres
+; touches sont ignorées (modifié le 2026-12-06 by GliouCNR©70 - avant, une
+; touche quelconque, parfois reçue sans le vouloir, arrêtait le programme).
 ;
 ; Modifié le 2026-12-06 by GliouCNR©70 - nom du clavier. L'Oric envoie la
 ; demande d'identité MIDI (F0 7E 7F 06 01 F7) au démarrage, puis environ
@@ -77,9 +79,16 @@ start   lda FLAGS
         jsr silence
         jsr demande            ; qui est là ?
 
-; --- Boucle - une touche de l'Oric pour sortir, sinon un octet MIDI ----------
+; --- Boucle - ESC pour sortir, sinon un octet MIDI -------------------------
 boucle  lda KEY
-        bmi sortie
+        bpl b_att              ; pas de touche nouvelle
+        ldx #0
+        stx KEY                ; touche lue - on l'oublie
+        and #$7F
+        cmp #27                ; ESC
+        bne b_att
+        jmp sortie
+b_att
         inc attente            ; toutes les 2 s environ, tant que personne
         bne b_midi             ; n'a répondu, on redemande
         inc attente+1
@@ -633,7 +642,7 @@ x_voixa .asc "VOIX A", 0
 x_voixb .asc "VOIX B", 0
 x_voixc .asc "VOIX C", 0
 x_msg   .asc "DERNIER MESSAGE MIDI", 0
-x_sortie .asc "UNE TOUCHE DE L'ORIC POUR SORTIR", 0
+x_sortie .asc "ESC POUR SORTIR", 0
 
 chiffres .asc "0123456789ABCDEF"
 voff    .byt 0, 80, 160        ; lignes 6, 8 et 10
