@@ -1,13 +1,15 @@
 # Clavier MIDI Oric — jouer sur l'Oric avec un Arturia KeyStep
 
 *Créé le 2026-12-06 by GliouCNR©70*
+*Modifié le 2026-12-06 by GliouCNR©70 — nom du clavier connecté (demande d'identité MIDI)*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
-USB-MIDI), la puce son AY-3-8912 de l'Oric joue les notes. L'écran montre la
-note de chaque voix, son volume (barre) et le dernier message MIDI reçu.
+USB-MIDI), la puce son AY-3-8912 de l'Oric joue les notes. L'écran montre le
+**nom du clavier connecté**, la note de chaque voix, son volume (barre) et le
+dernier message MIDI reçu.
 
-![Clavier MIDI dans Oricutron : accord do-mi-sol](captures/clavier-midi.png)
+![Clavier MIDI dans Oricutron avec le KeyStep 32](captures/clavier-midi.png)
 
 ## Comment les notes arrivent à l'Oric
 
@@ -64,6 +66,31 @@ Il faut `python3` et l'assembleur `xa` (`brew install xa`).
 3. La cassette se charge et démarre ; joue sur le KeyStep.
 4. Une touche du clavier de l'Oric coupe le son et rend la main au BASIC.
 
+## Le nom du clavier
+
+Le nom n'arrive pas avec les notes : l'Oric le **demande** au clavier. Il envoie
+la *demande d'identité* MIDI standard (Universal SysEx `F0 7E 7F 06 01 F7`) par
+l'ACIA au démarrage, puis toutes les 2 secondes environ tant que personne n'a
+répondu. Le clavier répond avec son fabricant, sa famille, son modèle et sa
+version. Réponse de l'Arturia KeyStep 32 (relevée le 2026-12-06) :
+
+```
+F0 7E 7F 06 02  00 20 6B  02 00  08 00  1C 00 01 01  F7
+                Arturia   famille modèle version
+```
+
+Le programme cherche le fabricant puis le modèle dans ses tables
+(`fabricants` et `modeles` à la fin de `clavier-midi.s`) et écrit
+`CLAVIER ARTURIA KEYSTEP 32`. Fabricants connus : Arturia, Novation, Native
+Instruments, Behringer, Elektron, Roland, Korg, Yamaha, Casio, Akai, Kawai,
+Sequential, Moog. Pour un fabricant ou un modèle inconnu, il écrit les codes en
+hexadécimal (par exemple `CLAVIER ROLAND 12 34 56 78`) : il suffit alors
+d'ajouter une ligne à la table `modeles`. Tant que personne n'a répondu, il
+affiche `PAS DE REPONSE`.
+
+Il faut donc que l'ACIA sache aussi **envoyer** du MIDI : dans Oricutron, les
+octets écrits par l'Oric partent vers tous les claviers du Mac.
+
 ## Ce que comprend le programme
 
 | Message MIDI | Effet |
@@ -71,6 +98,7 @@ Il faut `python3` et l'assembleur `xa` (`brew install xa`).
 | `9n note vélocité` | note jouée ; vélocité 0 = note relâchée |
 | `8n note vélocité` | note relâchée |
 | `Bn 120` / `Bn 123` | tout se tait (All Sound Off / All Notes Off) |
+| `F0 7E dd 06 02 … F7` | réponse d'identité : nom du clavier |
 | tout le reste | ignoré (horloge `F8` du KeyStep, molettes, SysEx…) |
 
 - **Tous les canaux** MIDI sont joués.
@@ -85,7 +113,9 @@ Il faut `python3` et l'assembleur `xa` (`brew install xa`).
 
 Essayé le 2026-12-06 dans Oricutron avec des messages MIDI envoyés par un
 petit programme du Mac : accord do-mi-sol, 4e note qui prend la voix la plus
-ancienne, note relâchée, running status sur le canal 2, All Notes Off.
+ancienne, note relâchée, running status sur le canal 2, All Notes Off. Nom du
+clavier essayé avec le vrai KeyStep 32 branché sur le Mac, et avec une fausse
+réponse Roland pour un modèle inconnu.
 
 ## La suite : la LOCI
 

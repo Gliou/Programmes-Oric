@@ -23,6 +23,13 @@
 ; une voix libre, sinon celle qui joue depuis le plus longtemps. Le volume
 ; (0 à 15) vient de la vélocité divisée par 8.
 ; Une touche du clavier de l'Oric coupe le son et rend la main au BASIC.
+;
+; Modifié le 2026-12-06 by GliouCNR©70 - nom du clavier. L'Oric envoie la
+; demande d'identité MIDI (F0 7E 7F 06 01 F7) au démarrage, puis environ
+; toutes les 2 secondes tant que personne n'a répondu. Le clavier répond
+; F0 7E dd 06 02 fabricant famille(2) modèle(2) version(4) F7 ; le KeyStep 32
+; répond F0 7E 7F 06 02 00 20 6B 02 00 08 00 1C 00 01 01 F7 (Arturia).
+; Le nom vient des tables fabricants et modeles ; sinon les codes en hexa.
 ; Attention avec xa - un deux-points est un séparateur, même dans un commentaire.
 
 ACIA    = $0380          ; ACIA de la LOCI (Oricutron - serial_address = $380)
@@ -49,6 +56,10 @@ start   lda FLAGS
         sta status
         sta count
         sta horloge
+        sta insx
+        sta ident
+        sta attente
+        sta attente+1
         jsr efface
         jsr textes
 
@@ -64,11 +75,19 @@ start   lda FLAGS
         ldx #$38
         jsr AY
         jsr silence
+        jsr demande            ; qui est là ?
 
 ; --- Boucle - une touche de l'Oric pour sortir, sinon un octet MIDI ----------
 boucle  lda KEY
         bmi sortie
-        lda ASTAT
+        inc attente            ; toutes les 2 s environ, tant que personne
+        bne b_midi             ; n'a répondu, on redemande
+        inc attente+1
+        bne b_midi
+        lda ident
+        bne b_midi
+        jsr demande
+b_midi  lda ASTAT
         and #$08
         beq boucle
         lda ADATA
@@ -90,12 +109,34 @@ octet   cmp #$F8               ; temps réel (horloge, start, stop...) - ignoré
         bcs fin
         cmp #$80
         bcc donnee
+        cmp #$F7               ; fin d'un SysEx ?
+        bne pas_f7
+        ldx insx
+        beq pas_f7
+        pha
+        jsr analyse
+        pla
+pas_f7  ldx #0                 ; un SysEx commence par F0
+        cmp #$F0
+        bne pas_f0
+        inx
+pas_f0  stx insx
+        ldx #0
+        stx sxlen
         sta status             ; octet d'état - garde-le (« running status »)
         lda #0
         sta count
 fin     rts
 
-donnee  ldx count
+donnee  ldx insx               ; dans un SysEx - on range l'octet
+        beq pas_sx
+        ldx sxlen
+        cpx #16
+        bcs fin
+        sta sxbuf,x
+        inc sxlen
+        rts
+pas_sx  ldx count
         sta d1,x
         inx
         stx count
@@ -232,6 +273,234 @@ s1      stx voix
         bpl s1
         rts
 
+; --- Demande d'identité - F0 7E 7F 06 01 F7 vers le clavier ------------------
+demande ldy #0
+dm1     lda req_id,y
+        jsr envoi
+        iny
+        cpy #6
+        bne dm1
+        rts
+
+; Envoie A par l'ACIA, dès qu'elle est prête (bit 4 = registre d'envoi vide).
+; Sans réponse au bout de ~3 ms (pas de clavier, pas d'ACIA) l'octet est perdu.
+envoi   ldx #0
+en1     pha
+        lda ASTAT
+        and #$10
+        bne en2
+        pla
+        dex
+        bne en1
+        rts
+en2     pla
+        sta ADATA
+        rts
+
+req_id  .byt $F0, $7E, $7F, $06, $01, $F7
+
+; --- Réponse d'identité (sxbuf = les octets après F0, sans F7) ---------------
+;   7E dd 06 02 fabricant(1 ou 3 octets) famille(2) modèle(2) version(4)
+analyse lda sxbuf
+        cmp #$7E
+        bne an_non
+        lda sxbuf+2
+        cmp #$06
+        bne an_non
+        lda sxbuf+3
+        cmp #$02
+        beq an_oui
+an_non  rts
+an_oui
+        ldx #4                 ; fabricant sur 1 octet, ou 00 + 2 octets
+        lda sxbuf+4
+        sta m0
+        bne an1
+        lda sxbuf+5
+        sta m1
+        lda sxbuf+6
+        sta m2
+        ldx #7
+        bne an2
+an1     lda #0
+        sta m1
+        sta m2
+        ldx #5
+an2     ldy #0                 ; famille et modèle (4 octets)
+an3     lda sxbuf,x
+        sta fam,y
+        inx
+        iny
+        cpy #4
+        bne an3
+        inc ident
+        ; efface la place du nom
+        lda #" "
+        ldy #11
+an4     sta ROW(4),y
+        iny
+        cpy #40
+        bne an4
+        ; fabricant connu ?
+        ldx #0
+fb1     lda fabricants,x
+        cmp #$FF               ; fin de la table
+        beq fb_inc
+        cmp m0
+        bne fb_suiv
+        lda fabricants+1,x
+        cmp m1
+        bne fb_suiv
+        lda fabricants+2,x
+        cmp m2
+        bne fb_suiv
+        lda fabricants+3,x     ; trouvé - écris son nom
+        sta ec1+1
+        lda fabricants+4,x
+        sta ec1+2
+        ldy #11
+        jsr ecris
+        jmp modele
+fb_suiv txa
+        clc
+        adc #5
+        tax
+        bne fb1
+fb_inc  ldy #11                ; inconnu - les codes
+        lda m0
+        jsr hex4
+        lda m1
+        jsr hex4
+        lda m2
+        jsr hex4
+        ; modèle connu ?
+modele  iny
+        sty col
+        ldx #0
+mo1     lda modeles,x
+        cmp #$FF
+        beq mo_inc
+        cmp m0
+        bne mo_suiv
+        lda modeles+1,x
+        cmp m1
+        bne mo_suiv
+        lda modeles+2,x
+        cmp m2
+        bne mo_suiv
+        lda modeles+3,x
+        cmp fam
+        bne mo_suiv
+        lda modeles+4,x
+        cmp fam+1
+        bne mo_suiv
+        lda modeles+5,x
+        cmp fam+2
+        bne mo_suiv
+        lda modeles+6,x
+        cmp fam+3
+        bne mo_suiv
+        lda modeles+7,x
+        sta ec1+1
+        lda modeles+8,x
+        sta ec1+2
+        ldy col
+        jmp ecris
+mo_suiv txa
+        clc
+        adc #9
+        tax
+        bne mo1
+mo_inc  ldy col                ; inconnu - famille et modèle en hexa
+        ldx #0
+mo2     stx col
+        lda fam,x
+        jsr hex4
+        ldx col
+        inx
+        cpx #4
+        bne mo2
+an_fin  rts
+
+; Écrit en ROW(4)+Y le texte dont l'adresse est en ec1+1 (fini par 0).
+ecris   ldx #0
+ec1     lda $FFFF,x
+        beq ec2
+        sta ROW(4),y
+        iny
+        inx
+        bne ec1
+ec2     rts
+
+; Écrit A en 2 chiffres hexa en ROW(4)+Y, puis un espace.
+hex4    pha
+        lsr
+        lsr
+        lsr
+        lsr
+        tax
+        lda chiffres,x
+        sta ROW(4),y
+        iny
+        pla
+        and #$0F
+        tax
+        lda chiffres,x
+        sta ROW(4),y
+        iny
+        iny
+        rts
+
+; Fabricants - code (3 octets, 2e et 3e à 0 pour un code sur 1 octet), texte
+fabricants
+        .byt $00, $20, $6B
+        .word f_arturia
+        .byt $00, $20, $29
+        .word f_novation
+        .byt $00, $21, $09
+        .word f_ni
+        .byt $00, $20, $32
+        .word f_behringer
+        .byt $00, $20, $3C
+        .word f_elektron
+        .byt $41, 0, 0
+        .word f_roland
+        .byt $42, 0, 0
+        .word f_korg
+        .byt $43, 0, 0
+        .word f_yamaha
+        .byt $44, 0, 0
+        .word f_casio
+        .byt $47, 0, 0
+        .word f_akai
+        .byt $40, 0, 0
+        .word f_kawai
+        .byt $01, 0, 0
+        .word f_sequential
+        .byt $04, 0, 0
+        .word f_moog
+        .byt $FF
+
+; Modèles - fabricant (3), famille (2), modèle (2), texte
+modeles .byt $00, $20, $6B, $02, $00, $08, $00
+        .word m_keystep32
+        .byt $FF
+
+f_arturia    .asc "ARTURIA", 0
+f_novation   .asc "NOVATION", 0
+f_ni         .asc "NATIVE INSTRUMENTS", 0
+f_behringer  .asc "BEHRINGER", 0
+f_elektron   .asc "ELEKTRON", 0
+f_roland     .asc "ROLAND", 0
+f_korg       .asc "KORG", 0
+f_yamaha     .asc "YAMAHA", 0
+f_casio      .asc "CASIO", 0
+f_akai       .asc "AKAI", 0
+f_kawai      .asc "KAWAI", 0
+f_sequential .asc "SEQUENTIAL", 0
+f_moog       .asc "MOOG", 0
+m_keystep32  .asc "KEYSTEP 32", 0
+
 ; --- Affichage d'une voix (X) - nom de la note, octave, barre de volume -------
 affiche ldy voff,x             ; Y = décalage de la ligne de la voix
         lda vvol,x
@@ -339,7 +608,8 @@ tab_textes
         .word ROW(1)+3, x_titre
         .word ROW(3)+0, a_info
         .word ROW(3)+3, x_info1
-        .word ROW(4)+3, x_info2
+        .word ROW(4)+3, x_clavier
+        .word ROW(4)+11, x_attente
         .word ROW(6)+0, a_voix
         .word ROW(6)+3, x_voixa
         .word ROW(8)+0, a_voix
@@ -355,9 +625,10 @@ tab_textes
 a_titre .byt 16, 3, 0          ; papier noir, encre jaune
 a_info  .byt 16, 7, 0          ; papier noir, encre blanche
 a_voix  .byt 16, 6, 0          ; papier noir, encre cyan
-x_titre .asc "CLAVIER MIDI ORIC", 0
+x_titre .asc "CLAVIER MIDI ORIC - 3 VOIX", 0
 x_info1 .asc "ACIA EN $0380 - LOCI OU ORICUTRON", 0
-x_info2 .asc "JOUE SUR LE KEYSTEP - 3 VOIX", 0
+x_clavier .asc "CLAVIER", 0
+x_attente .asc "PAS DE REPONSE", 0
 x_voixa .asc "VOIX A", 0
 x_voixb .asc "VOIX B", 0
 x_voixc .asc "VOIX C", 0
@@ -379,5 +650,15 @@ horloge .byt 0                 ; compte les notes, pour trouver la plus ancienne
 vnote   .byt $FF, $FF, $FF     ; note de chaque voix ($FF = libre)
 vvol    .byt 0, 0, 0           ; volume de chaque voix
 vage    .byt 0, 0, 0           ; « heure » du début de la note
+insx    .byt 0                 ; 1 = dans un SysEx (après F0)
+sxlen   .byt 0                 ; octets du SysEx rangés
+sxbuf   .dsb 16, 0             ; le SysEx (sans F0 ni F7)
+ident   .byt 0                 ; 1 = un clavier a répondu
+attente .byt 0, 0              ; compteur pour redemander l'identité
+m0      .byt 0                 ; code du fabricant
+m1      .byt 0
+m2      .byt 0
+fam     .byt 0, 0, 0, 0        ; famille et modèle
+col     .byt 0
 
 #include "tables_notes.s"
