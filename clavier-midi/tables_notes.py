@@ -7,11 +7,29 @@
 # 1 000 000 / (16 x P) Hz, donc P = 62 500 / f. La période tient sur 12 bits
 # (1 à 4095) : les notes plus graves que ~15 Hz sont ramenées à 4095.
 # Octave à la française - le do du milieu du piano (note MIDI 60) est do3.
+#
+# Modifié le 2026-12-06 by GliouCNR©70 - table vel_vol : volume AY (0 à 15)
+# de chaque vélocité. Le volume de l'AY n'est pas linéaire (environ 3 dB par
+# pas) : vélocité / 8 rendait les notes jouées un peu moins fort presque
+# muettes dans un accord. On prend le niveau AY dont l'amplitude est la plus
+# proche de vélocité / 127 (niveaux de la puce, comme dans Oricutron).
 
 import os
 
 NOMS = ["DO  ", "DO# ", "RE  ", "RE# ", "MI  ", "FA  ",
         "FA# ", "SOL ", "SOL#", "LA  ", "LA# ", "SI  "]
+
+
+# Amplitude de chaque niveau de volume de l'AY-3-8912 (voltab d'Oricutron)
+NIVEAUX = [0, 513, 828, 1239, 1923, 3238, 4926, 9110, 10344, 17876,
+           24682, 30442, 38844, 47270, 56402, 65535]
+
+
+def volume(v):
+    if v == 0:
+        return 0
+    a = v / 127 * 65535
+    return max(1, min(range(16), key=lambda i: abs(NIVEAUX[i] - a)))
 
 
 def periode(n):
@@ -35,11 +53,13 @@ def main():
     # index du nom (x 4 caractères) et chiffre de l'octave (code ASCII, '-' si < 0)
     texte += lignes("nom_idx", [(n % 12) * 4 for n in range(128)])
     texte += lignes("octave", [48 + n // 12 - 2 if n >= 24 else 45 for n in range(128)])
+    texte += lignes("vel_vol", [volume(v) for v in range(128)])
     texte.append("noms    .asc " + ",".join('"%s"' % s for s in NOMS))
     ici = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(ici, "tables_notes.s"), "w", encoding="utf-8") as f:
         f.write("\n".join(texte) + "\n")
-    print("tables_notes.s : 128 notes, la 440 Hz = période", p[69])
+    print("tables_notes.s : 128 notes, la 440 Hz = période", p[69],
+          "; vélocité 64 = volume", volume(64))
 
 
 if __name__ == "__main__":

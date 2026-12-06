@@ -2,6 +2,7 @@
 
 *Créé le 2026-12-06 by GliouCNR©70*
 *Modifié le 2026-12-06 by GliouCNR©70 — nom du clavier connecté (demande d'identité MIDI)*
+*Modifié le 2026-12-06 by GliouCNR©70 — volume des accords équilibré (table vélocité → volume AY)*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -108,7 +109,12 @@ octets écrits par l'Oric partent vers tous les claviers du Mac.
   qu'une fois pour plusieurs notes.
 - **3 voix** (A, B, C de l'AY) : une note nouvelle prend une voix libre, de A
   à C ; s'il n'y en a plus, elle prend celle qui joue depuis le plus longtemps.
-- **Volume** = vélocité ÷ 8 (1 à 15).
+- **Volume** (1 à 15) selon la vélocité, par la table `vel_vol` faite par
+  `tables_notes.py` sur les vrais niveaux de l'AY : vélocité 30 → 9, 52 → 10,
+  64 → 11, 81 → 12, 100 → 13, 127 → 15. Le volume de l'AY n'est pas linéaire
+  (environ 3 dB par pas) : avec l'ancien calcul (vélocité ÷ 8, jusqu'au
+  2026-12-06), une note d'un accord plaquée un peu moins fort (vélocité 52 →
+  volume 6) sortait 5 fois plus faible que les autres et semblait manquer.
 - **Période AY** = 62 500 / fréquence (l'AY de l'Oric reçoit 1 MHz) ; le la
   440 Hz (note 69) a la période 142. Octave à la française : le do du milieu
   (note 60) s'affiche `DO 3`.

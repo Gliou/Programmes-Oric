@@ -21,7 +21,9 @@
 ;
 ; 3 voix - les 3 canaux A, B, C de la puce AY-3-8912. Une note nouvelle prend
 ; une voix libre, sinon celle qui joue depuis le plus longtemps. Le volume
-; (0 à 15) vient de la vélocité divisée par 8.
+; (1 à 15) vient de la vélocité par la table vel_vol (tables_notes.py), faite
+; sur les vrais niveaux de l'AY - avant, vélocité / 8 rendait muettes les notes
+; jouées moins fort dans un accord (modifié le 2026-12-06 by GliouCNR©70).
 ; La touche ESC de l'Oric coupe le son et rend la main au BASIC ; les autres
 ; touches sont ignorées (modifié le 2026-12-06 by GliouCNR©70 - avant, une
 ; touche quelconque, parfois reçue sans le vouloir, arrêtait le programme).
@@ -214,13 +216,9 @@ voix_ok stx voix
         inc horloge
         lda horloge
         sta vage,x
-        lda d2                 ; volume = vélocité / 8, au moins 1
-        lsr
-        lsr
-        lsr
-        bne vol_ok
-        lda #1
-vol_ok  sta vvol,x
+        ldy d2                 ; volume selon la vélocité (table vel_vol,
+        lda vel_vol,y          ; modifié le 2026-12-06 by GliouCNR©70)
+        sta vvol,x
         txa                    ; période - registres 2 x voix et 2 x voix + 1
         asl
         sta reg
