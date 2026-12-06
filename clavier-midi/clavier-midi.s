@@ -172,8 +172,8 @@ top     lda #<TOP              ; relance le timer (efface le drapeau)
         and #15
         sta phase
         lda modv               ; amplitude = roue Mod / 8, x 16 pas
-        lsr
-        and #$F0
+        asl                    ; (modifié le 2026-12-06 by GliouCNR©70 - lsr
+        and #$F0               ; ne donnait que l'amplitude 3 sur 15)
         ora phase
         tax
         lda vib,x              ; vibrato signé
