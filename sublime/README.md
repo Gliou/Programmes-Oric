@@ -1,6 +1,6 @@
 # Programmer l'Oric dans Sublime Text, tester dans Oricutron
 
-*Créé le 2026-12-06 by GliouCNR©70*
+*Créé le 2026-12-06 by GliouCNR©70 — modifié le 2026-12-06 : le BASIC est mis au propre avant l'envoi (`outils/oric_basic.py`)*
 
 On écrit en **BASIC**, en **C** ou en **assembleur 6502** dans Sublime Text ;
 **Cmd+B** construit la cassette `.tap` et la lance dans Oricutron, où le
@@ -9,7 +9,7 @@ programme démarre tout seul.
 ```
 Sublime Text  ──Cmd+B──▶  outils/oric.py  ──▶  .tap  ──▶  Oricutron (CLOAD"" tout seul)
                               │
-                              ├─ .bas         → oric_tap.py basic (tokenisé comme la ROM)
+                              ├─ .bas         → oric_basic.py (mis au propre), puis oric_tap.py basic
                               ├─ .c           → cl65 -t atmos (tous les .c du dossier)
                               ├─ .s .asm .a65 → xa, puis oric_tap.py bin
                               └─ faire.sh     → s'il existe dans le dossier, c'est lui qui construit
@@ -35,6 +35,7 @@ Puis, dans Sublime Text : **Tools › Build System › Oric**.
 | Cmd+B | (par défaut) | construit la cassette et la lance dans un Oricutron neuf |
 | Cmd+Maj+B | Construire seulement | fait la cassette sans lancer Oricutron |
 | Cmd+Maj+B | Coller dans Oricutron (BASIC) | tape le programme dans Oricutron, comme au clavier, puis `RUN` |
+| Cmd+Maj+B | Mettre le BASIC au propre (dans le fichier) | corrige le `.bas` lui-même (majuscules, `?` → `PRINT`, accents), sans rien lancer |
 | Cmd+Maj+B | Déboguer dans Oricutron | Oricutron s'ouvre dans son débogueur, avec les étiquettes du programme |
 
 Cmd+Maj+B choisit la variante ; Cmd+B refait ensuite la dernière choisie.
@@ -53,6 +54,7 @@ python3 outils/oric.py lancer exemples/bonjour-c/bonjour.c
 | Fichier | Rôle |
 |---|---|
 | `../outils/oric.py` | le moteur : construit selon l'extension, lance Oricutron |
+| `../outils/oric_basic.py` | met le BASIC au propre avant l'envoi, et signale ce qui cloche |
 | `Oric.sublime-build` | le système de construction de Sublime Text et ses variantes |
 | `Oric BASIC.sublime-syntax` | couleurs du BASIC Atmos (`.bas`) |
 | `6502 xa.sublime-syntax` | couleurs de l'assembleur 6502 de xa (`.s`, `.asm`, `.a65`) |
@@ -67,12 +69,37 @@ mémoire `.map` de cc65 et les symboles `.sym` pour le débogueur.
 
 ### BASIC (`.bas`)
 
-Un programme texte, une ligne = un numéro + des instructions, mots-clés en
-MAJUSCULES. Les lignes qui commencent par `#` sont des commentaires, retirés
-à la conversion. Deux façons de l'envoyer :
+Un programme texte, une ligne = un numéro + des instructions. Les lignes qui
+commencent par `#` sont des commentaires, retirés à la conversion.
+
+**Mise au propre avant l'envoi** (`outils/oric_basic.py`) : on peut écrire
+comme on veut sur le Mac, le programme envoyé à l'Oric est corrigé :
+
+- mots-clés et variables en MAJUSCULES (`print` → `PRINT`) ; rien ne change
+  entre guillemets, après `REM` ni dans les `DATA` ;
+- `?` devient `PRINT` ;
+- accents retirés (`é` → `e`), l'Oric ne connaît que l'ASCII ;
+- lignes remises dans l'ordre des numéros ; une ligne en double remplace la
+  précédente et un numéro seul efface la ligne, comme au clavier de l'Oric.
+
+Il signale aussi dans le panneau du bas (F4 va à la ligne) :
+
+- **erreur**, rien n'est envoyé : ligne sans numéro, numéro plus grand que 63999 ;
+- **attention** : mot-clé caché dans un nom de variable (`SCORE` est lu
+  `SC OR E`, `COLOR` est lu `COL OR`), guillemet non fermé, ligne en double ;
+  en collage seulement, ligne de plus de 78 caractères (trop longue pour
+  être tapée sur l'Oric).
+
+Le fichier `.bas` n'est pas modifié : la version corrigée est dans `compil/`.
+Pour corriger le fichier lui-même : variante « Mettre le BASIC au propre ».
+
+Deux façons de l'envoyer :
 
 - **Cmd+B (cassette)** : rapide, fiable ; le programme est tokenisé par
-  `oric_tap.py` comme le ferait la ROM.
+  `oric_tap.py` comme le ferait la ROM. Attention : un programme qui charge
+  d'autres pièces de la même cassette (le Serpent, avec son moteur de son et
+  ses images) a besoin d'un `faire.sh` dans son dossier, sinon la cassette
+  faite par Cmd+B n'aura que le programme BASIC.
 - **Coller** : le texte passe par le presse-papiers et Oricutron le tape
   (sa touche F12). C'est plus lent (on voit les lignes s'écrire) mais c'est
   exactement comme si on le tapait sur l'Oric : la ROM elle-même vérifie

@@ -29,6 +29,12 @@
             "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" coller \"$file\""
         },
         {
+            // ajouté le 2026-12-06 by GliouCNR©70 : corrige le .bas lui-même
+            // (majuscules, ? -> PRINT, accents) ; Sublime recharge le fichier
+            "name": "Mettre le BASIC au propre (dans le fichier)",
+            "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" propre \"$file\""
+        },
+        {
             "name": "Déboguer dans Oricutron",
             "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" deboguer \"$file\""
         }

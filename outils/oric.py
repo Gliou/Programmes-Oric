@@ -14,11 +14,14 @@ Créé le 2026-12-06 by GliouCNR©70
     coller      BASIC seulement : met le texte du programme dans le
                 presse-papiers, ouvre Oricutron et le « tape » (touche F12
                 d'Oricutron), puis RUN
+    propre      BASIC seulement : corrige le fichier lui-même (majuscules,
+                ? -> PRINT, accents), sans rien lancer
     deboguer    comme « lancer », mais Oricutron s'ouvre dans son débogueur,
                 avec les étiquettes du programme (assembleur et C)
 
   Le langage est choisi d'après l'extension :
-    .bas          BASIC Atmos   -> oric_tap.py basic   (tokenisé comme la ROM)
+    .bas          BASIC Atmos   -> mis au propre par oric_basic.py (majuscules,
+                                   ? -> PRINT, accents...), puis oric_tap.py basic
     .c            C (cc65)      -> cl65 -t atmos, avec tous les .c du dossier
     .s .asm .a65  6502 (xa)     -> xa, adresse prise dans « * = $xxxx »
                                    (défaut $0800), puis oric_tap.py bin
@@ -41,6 +44,8 @@ import time
 # sans suivre le lien et chercherait les outils dans Packages/outils.
 OUTILS = os.path.dirname(os.path.realpath(__file__))
 ORIC_TAP = os.path.join(OUTILS, 'oric_tap.py')
+sys.path.insert(0, OUTILS)
+import oric_basic  # noqa: E402  (mise au propre du BASIC)
 ORICUTRON_APP = '/Applications/Oricutron.app'
 ORICUTRON = os.path.join(ORICUTRON_APP, 'Contents/MacOS/Oricutron')
 # Homebrew n'est pas dans le PATH des programmes lancés depuis le Dock
@@ -79,28 +84,31 @@ def dossier_compil(dossier):
 
 # ---------------------------------------------------------------- BASIC ---
 
+def texte_basic(source, pour_coller=False):
+    """Le programme mis au propre par oric_basic.py (majuscules, ? -> PRINT,
+    accents retirés, lignes dans l'ordre) : [« 10 PRINT ... », ...].
+    Les remarques s'affichent au format que Sublime Text suit avec F4 ;
+    arrêt s'il y a une erreur (ligne sans numéro...)."""
+    with open(source, encoding='utf-8') as f:
+        lignes, messages = oric_basic.analyser(f.read(), pour_coller)
+    if oric_basic.afficher(messages, os.path.basename(source)):
+        erreur('programme BASIC à corriger (voir ci-dessus, F4 pour y aller)')
+    if not lignes:
+        erreur('aucune ligne de programme')
+    return ['%d %s' % (numero, corps) for numero, corps in lignes]
+
+
 def construire_basic(source):
     dossier, fichier = os.path.split(source)
     base = os.path.splitext(fichier)[0]
     tap = os.path.join(dossier, base + '.tap')
-    lancer_commande([sys.executable, ORIC_TAP, 'basic', fichier,
+    # la version mise au propre, dans compil/, est celle qui va sur la cassette
+    propre = os.path.join('compil', base + '.bas')
+    with open(os.path.join(dossier_compil(dossier), base + '.bas'), 'w', encoding='ascii') as f:
+        f.write('\n'.join(texte_basic(source)) + '\n')
+    lancer_commande([sys.executable, ORIC_TAP, 'basic', propre,
                      base + '.tap', nom_oric(base)], dossier)
     return tap, None
-
-
-def texte_basic(source):
-    """Le programme tel qu'on le taperait : sans les lignes de commentaire
-    (#) ni les lignes vides, avec un retour chariot à chaque ligne."""
-    lignes = []
-    with open(source, encoding='utf-8') as f:
-        for ligne in f:
-            ligne = ligne.rstrip('\r\n')
-            if not ligne.strip() or ligne.lstrip().startswith('#'):
-                continue
-            if not re.match(r'\s*\d', ligne):
-                erreur('ligne sans numéro : %r' % ligne)
-            lignes.append(ligne.strip())
-    return lignes
 
 
 # -------------------------------------------------------------------- C ---
@@ -221,7 +229,7 @@ def ouvrir_oricutron(arguments):
 
 
 def coller(source):
-    lignes = texte_basic(source)
+    lignes = texte_basic(source, pour_coller=True)
     # Un retour chariot d'abord (si un programme attend une touche, c'est lui
     # qu'il prend, pas le N de NEW), puis NEW : efface le programme précédent.
     texte = '\nNEW\n' + '\n'.join(lignes) + '\nRUN\n'
@@ -251,12 +259,20 @@ def coller(source):
 
 def main():
     sys.stdout.reconfigure(line_buffering=True)  # ordre des messages dans Sublime
-    if len(sys.argv) != 3 or sys.argv[1] not in ('lancer', 'construire', 'coller', 'deboguer'):
+    if len(sys.argv) != 3 or sys.argv[1] not in ('lancer', 'construire', 'coller', 'propre', 'deboguer'):
         print(__doc__)
         sys.exit(2)
     action, source = sys.argv[1], os.path.abspath(sys.argv[2])
     if not os.path.exists(source):
         erreur('fichier introuvable : ' + source)
+
+    if action == 'propre':
+        if os.path.splitext(source)[1].lower() not in EXT_BASIC:
+            erreur('« propre » ne sert qu\'aux programmes BASIC (.bas)')
+        messages = oric_basic.remplacer(source)
+        if oric_basic.afficher(messages, os.path.basename(source)):
+            sys.exit(1)
+        return
 
     if action == 'coller':
         if os.path.splitext(source)[1].lower() not in EXT_BASIC:
