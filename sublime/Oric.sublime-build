@@ -21,6 +21,13 @@
 
     "variants": [
         {
+            // la même chose que Cmd+B « Oric », mais nommée : les touches
+            // Ctrl+Option+R et F5 la demandent par son nom. Sans nom, Sublime
+            // reprendrait la dernière variante choisie (2026-12-06 by GliouCNR©70)
+            "name": "Lancer dans Oricutron",
+            "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" lancer \"$file\""
+        },
+        {
             "name": "Construire seulement",
             "shell_cmd": "python3 \"$packages/Oric/../outils/oric.py\" construire \"$file\""
         },

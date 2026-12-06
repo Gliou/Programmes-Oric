@@ -8,9 +8,10 @@ Créé le 2026-12-06 by GliouCNR©70
   python3 oric.py ACTION fichier
 
   ACTION :
-    lancer      construit la cassette .tap puis la lance dans Oricutron
-                (Oricutron tape CLOAD"" tout seul : le programme démarre)
-    construire  construit seulement la cassette .tap
+    lancer      construit la cassette .tap et la disquette Sedoric .dsk,
+                puis démarre Oricutron sur la disquette : le programme se
+                lance tout seul
+    construire  construit seulement la cassette et la disquette
     coller      BASIC seulement : met le texte du programme dans le
                 presse-papiers, ouvre Oricutron et le « tape » (touche F12
                 d'Oricutron), puis RUN
@@ -30,11 +31,18 @@ Créé le 2026-12-06 by GliouCNR©70
   construit (programmes à plusieurs pièces, comme le Serpent en C) ; la
   cassette lancée est alors la plus récente du dossier.
 
+  Le programme est lancé à partir d'une disquette Sedoric 4.11 (2026-12-06
+  by GliouCNR©70) : oric_sedoric.py le met sur une copie de la disquette
+  vierge sedoric/sedoric-4.11-vierge.dsk, avec son nom comme commande de
+  démarrage ; Oricutron démarre dessus (lecteur Microdisc).
+
   Fichiers produits : la cassette NOM.tap à côté du source, et dans le
-  sous-dossier compil/ les fichiers intermédiaires (.bin, .map, .sym).
+  sous-dossier compil/ la disquette Sedoric NOM.dsk et les fichiers
+  intermédiaires (.bin, .map, .sym).
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -46,6 +54,7 @@ OUTILS = os.path.dirname(os.path.realpath(__file__))
 ORIC_TAP = os.path.join(OUTILS, 'oric_tap.py')
 sys.path.insert(0, OUTILS)
 import oric_basic  # noqa: E402  (mise au propre du BASIC)
+import oric_sedoric  # noqa: E402  (disquette Sedoric 4.11)
 ORICUTRON_APP = '/Applications/Oricutron.app'
 ORICUTRON = os.path.join(ORICUTRON_APP, 'Contents/MacOS/Oricutron')
 # Homebrew n'est pas dans le PATH des programmes lancés depuis le Dock
@@ -238,8 +247,11 @@ def coller(source):
     # Oricutron déjà ouvert : on colle dedans (l'Oric doit attendre au
     # « Ready », pas faire tourner un programme). Sinon on l'ouvre.
     if subprocess.run(['pgrep', '-x', 'Oricutron'], capture_output=True).returncode != 0:
-        ouvrir_oricutron([])
-        time.sleep(3)               # le temps que la ROM affiche « Ready »
+        # démarrage sur une copie de la disquette Sedoric 4.11 vierge
+        dsk = os.path.join(dossier_compil(os.path.dirname(source)), 'sedoric.dsk')
+        shutil.copyfile(oric_sedoric.VIERGE, dsk)
+        ouvrir_oricutron(['-k', 'm', '-d', dsk])
+        time.sleep(6)               # le temps que Sedoric démarre (« Ready »)
     # F12 = « Paste from clipboard » d'Oricutron (code de touche 111).
     # Il faut que Sublime Text ait le droit de piloter l'ordinateur :
     # Réglages Système › Confidentialité et sécurité › Accessibilité.
@@ -283,10 +295,16 @@ def main():
     debut = time.time()
     tap, sym = construire(source)
     print('cassette : %s (%d octets, %.1f s)' % (tap, os.path.getsize(tap), time.time() - debut))
+    # la disquette Sedoric 4.11 qui lance le programme, dans compil/ (à côté
+    # de la cassette, elle écraserait la disquette d'un faire.sh, comme
+    # serpent-c.dsk et son Hall of Fame)
+    base = os.path.splitext(os.path.basename(tap))[0]
+    dsk = os.path.join(dossier_compil(os.path.dirname(tap)), base + '.dsk')
+    print(oric_sedoric.faire(tap, dsk, base))
     if action == 'construire':
         return
 
-    arguments = ['-t', tap]
+    arguments = ['-k', 'm', '-d', dsk]       # lecteur Microdisc, démarre sur la disquette
     if sym and os.path.exists(sym):
         arguments += ['-s', sym]
     if action == 'deboguer':

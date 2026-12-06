@@ -1,20 +1,46 @@
 // Default (OSX).sublime-keymap - touches du paquet Oric
 // Créé le 2026-12-06 by GliouCNR©70
+// Modifié le 2026-12-06 by GliouCNR©70 : Ctrl+Option+R et Ctrl+Option+P en
+// plus de F5 et F6, qui sur un Mac demandent fn (sans fn, F5 et F6 font la
+// dictée, la luminosité... et Sublime Text ne les reçoit jamais).
 //
-//   F5   construire la cassette et la lancer dans Oricutron (BASIC, C, 6502)
-//   F6   mettre le BASIC au propre dans le fichier (.bas seulement)
+//   Ctrl+Option+R  ou  fn+F5   construire la cassette et la lancer dans
+//                              Oricutron (BASIC, C, 6502)
+//   Ctrl+Option+P  ou  fn+F6   mettre le BASIC au propre dans le fichier
+//                              (.bas seulement)
 //
-// Ces touches ne servent que dans les fichiers Oric : ailleurs, F5 et F6
-// gardent leur rôle habituel dans Sublime Text. Sur un clavier de Mac, il
-// faut peut-être appuyer sur fn en même temps (fn+F5).
+// Ces touches ne servent que dans les fichiers Oric : ailleurs, elles gardent
+// leur rôle habituel dans Sublime Text.
+// Chaque touche nomme sa variante : sans nom, Sublime prendrait la dernière
+// choisie avec Cmd+Maj+B (Ctrl+Option+R faisait la mise au propre).
 [
     {
-        "keys": ["f5"],
+        "keys": ["ctrl+alt+r"],
         "command": "build",
-        "args": { "build_system": "Packages/Oric/Oric.sublime-build" },
+        "args": { "build_system": "Packages/Oric/Oric.sublime-build",
+                  "variant": "Lancer dans Oricutron" },
         "context": [
             { "key": "selector", "operator": "equal",
               "operand": "source.basic.oric, source.asm.6502.xa, source.c" }
+        ]
+    },
+    {
+        "keys": ["f5"],
+        "command": "build",
+        "args": { "build_system": "Packages/Oric/Oric.sublime-build",
+                  "variant": "Lancer dans Oricutron" },
+        "context": [
+            { "key": "selector", "operator": "equal",
+              "operand": "source.basic.oric, source.asm.6502.xa, source.c" }
+        ]
+    },
+    {
+        "keys": ["ctrl+alt+p"],
+        "command": "build",
+        "args": { "build_system": "Packages/Oric/Oric.sublime-build",
+                  "variant": "Mettre le BASIC au propre (dans le fichier)" },
+        "context": [
+            { "key": "selector", "operator": "equal", "operand": "source.basic.oric" }
         ]
     },
     {

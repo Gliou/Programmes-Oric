@@ -7,7 +7,8 @@ Outils communs à tous les programmes de `programmes-oric/`.
 
 | Fichier | Rôle |
 |---|---|
-| `oric.py` | construit un programme (BASIC, C ou 6502) et le lance dans Oricutron ; moteur de Sublime Text, voir [sublime/README.md](../sublime/README.md) (ajouté le 2026-12-06 by GliouCNR©70) |
+| `oric.py` | construit un programme (BASIC, C ou 6502) et le lance dans Oricutron à partir d'une disquette Sedoric 4.11 ; moteur de Sublime Text, voir [sublime/README.md](../sublime/README.md) (ajouté le 2026-12-06 by GliouCNR©70) |
+| `oric_sedoric.py` | met un programme (cassette `.tap`) sur une disquette Sedoric 4.11 qui le lance au démarrage, à partir de `sedoric/sedoric-4.11-vierge.dsk` ; voir [sublime/README.md](../sublime/README.md) (ajouté le 2026-12-06 by GliouCNR©70) |
 | `oric_basic.py` | met un programme BASIC au propre avant l'envoi (majuscules, `?` → `PRINT`, accents, ordre des lignes) et signale ce qui cloche (ajouté le 2026-12-06 by GliouCNR©70) |
 | `oric_tap.py` | fabrique une cassette `.tap` à partir d'un programme BASIC texte ou d'un binaire 6502 |
 | `oric_dsk.py` | fabrique une disquette `.dsk` (Microdisc) qui démarre toute seule sur un programme BASIC (ou un programme C de cc65 en `.tap`), avec une ou deux images HIRES facultatives |
