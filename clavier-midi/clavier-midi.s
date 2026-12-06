@@ -39,6 +39,10 @@
 ; demande d'identité part toutes les 2 secondes environ, même quand un clavier
 ; a répondu. Sans réponse 2 fois de suite - AUCUN CLAVIER et silence ; un
 ; clavier qui répond (le même ou un autre) est de nouveau affiché.
+;
+; Modifié le 2026-12-06 by GliouCNR©70 - la demande d'identité part 2 fois -
+; à tous les appareils (7F), et à l'appareil 0. Le Yamaha reface DX ne répond
+; pas à 7F ; il répond F0 7E 7F 06 02 43 00 41 53 06 03 00 00 7F F7.
 ; Attention avec xa - un deux-points est un séparateur, même dans un commentaire.
 
 ACIA    = $0380          ; ACIA de la LOCI (Oricutron - serial_address = $380)
@@ -308,12 +312,12 @@ qu1     lda manque             ; non
         sta ec1+2
         jsr nom_txt
 
-; --- Demande d'identité - F0 7E 7F 06 01 F7 vers le clavier ------------------
+; --- Demande d'identité - F0 7E 7F 06 01 F7 puis F0 7E 00 06 01 F7 ---------
 demande ldy #0
 dm1     lda req_id,y
         jsr envoi
         iny
-        cpy #6
+        cpy #12
         bne dm1
         rts
 
@@ -332,7 +336,8 @@ en2     pla
         sta ADATA
         rts
 
-req_id  .byt $F0, $7E, $7F, $06, $01, $F7
+req_id  .byt $F0, $7E, $7F, $06, $01, $F7   ; à tous les appareils
+        .byt $F0, $7E, $00, $06, $01, $F7   ; à l'appareil 0 (Yamaha)
 
 ; --- Réponse d'identité (sxbuf = les octets après F0, sans F7) ---------------
 ;   7E dd 06 02 fabricant(1 ou 3 octets) famille(2) modèle(2) version(4)
@@ -546,6 +551,8 @@ modeles .byt $00, $20, $6B, $02, $00, $08, $00
         .word m_keystep32
         .byt $47, $00, $00, $3E, $00, $19, $00  ; ajouté le 2026-12-06 by GliouCNR©70
         .word m_lpk25w
+        .byt $43, $00, $00, $00, $41, $53, $06  ; ajouté le 2026-12-06 by GliouCNR©70
+        .word m_refacedx
         .byt $FF
 
 f_arturia    .asc "ARTURIA", 0
@@ -563,6 +570,7 @@ f_sequential .asc "SEQUENTIAL", 0
 f_moog       .asc "MOOG", 0
 m_keystep32  .asc "KEYSTEP 32", 0
 m_lpk25w     .asc "LPK25 WIRELESS", 0
+m_refacedx   .asc "REFACE DX", 0
 
 ; --- Affichage d'une voix (X) - nom de la note, octave, barre de volume -------
 affiche ldy voff,x             ; Y = décalage de la ligne de la voix

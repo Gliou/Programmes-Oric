@@ -6,6 +6,7 @@
 *Modifié le 2026-12-06 by GliouCNR©70 — clavier débranché ou changé en cours de jeu*
 *Modifié le 2026-12-06 by GliouCNR©70 — modèle Akai LPK25 Wireless reconnu*
 *Modifié le 2026-12-06 by GliouCNR©70 — aussi sur disquette Sedoric 4.11*
+*Modifié le 2026-12-06 by GliouCNR©70 — Yamaha reface DX reconnu (demande d'identité aussi à l'appareil 0)*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -95,8 +96,14 @@ F0 7E 7F 06 02  00 20 6B  02 00  08 00  1C 00 01 01  F7
 
 Le programme cherche le fabricant puis le modèle dans ses tables
 (`fabricants` et `modeles` à la fin de `clavier-midi.s`) et écrit
-`CLAVIER ARTURIA KEYSTEP 32`. Modèles connus : Arturia KeyStep 32 et Akai LPK25 Wireless
-(réponse `47 3E 00 19 00`, relevée le 2026-12-06). Fabricants connus : Arturia, Novation, Native
+`CLAVIER ARTURIA KEYSTEP 32`. Modèles connus : Arturia KeyStep 32, Akai LPK25 Wireless
+(réponse `47 3E 00 19 00`) et Yamaha reface DX (réponse `43 00 41 53 06`),
+relevées le 2026-12-06.
+
+La demande part en fait **deux fois** : à tous les appareils (`F0 7E 7F 06 01
+F7`), puis à l'appareil 0 (`F0 7E 00 06 01 F7`). Le Yamaha reface DX ne répond
+pas à la première : il veut un numéro d'appareil (0 à 15). Un clavier qui
+répond aux deux est affiché une seule fois. Fabricants connus : Arturia, Novation, Native
 Instruments, Behringer, Elektron, Roland, Korg, Yamaha, Casio, Akai, Kawai,
 Sequential, Moog. Pour un fabricant ou un modèle inconnu, il écrit les codes en
 hexadécimal (par exemple `CLAVIER ROLAND 12 34 56 78`) : il suffit alors
