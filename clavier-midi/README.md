@@ -3,6 +3,7 @@
 *Créé le 2026-12-06 by GliouCNR©70*
 *Modifié le 2026-12-06 by GliouCNR©70 — nom du clavier connecté (demande d'identité MIDI)*
 *Modifié le 2026-12-06 by GliouCNR©70 — volume des accords équilibré (table vélocité → volume AY)*
+*Modifié le 2026-12-06 by GliouCNR©70 — clavier débranché ou changé en cours de jeu*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -73,8 +74,7 @@ Il faut `python3` et l'assembleur `xa` (`brew install xa`).
 
 Le nom n'arrive pas avec les notes : l'Oric le **demande** au clavier. Il envoie
 la *demande d'identité* MIDI standard (Universal SysEx `F0 7E 7F 06 01 F7`) par
-l'ACIA au démarrage, puis toutes les 2 secondes environ tant que personne n'a
-répondu. Le clavier répond avec son fabricant, sa famille, son modèle et sa
+l'ACIA au démarrage, puis toutes les 2 secondes environ, tout le temps. Le clavier répond avec son fabricant, sa famille, son modèle et sa
 version. Réponse de l'Arturia KeyStep 32 (relevée le 2026-12-06) :
 
 ```
@@ -90,6 +90,22 @@ Sequential, Moog. Pour un fabricant ou un modèle inconnu, il écrit les codes e
 hexadécimal (par exemple `CLAVIER ROLAND 12 34 56 78`) : il suffit alors
 d'ajouter une ligne à la table `modeles`. Tant que personne n'a répondu, il
 affiche `PAS DE REPONSE`.
+
+## Débrancher, changer de clavier
+
+On peut débrancher le clavier et en brancher un autre sans relancer quoi que
+ce soit :
+
+- **Oricutron** relit la liste des claviers MIDI du Mac **une fois par
+  seconde** et relie tout seul ceux qui sont nouveaux (les avis de macOS
+  « appareil ajouté » n'arrivent pas toujours à l'émulateur). C'est quelques
+  microsecondes par seconde : rien à voir sur le temps de calcul.
+- **Le programme Oric** redemande l'identité toutes les 2 secondes (6 octets).
+  Sans réponse 2 fois de suite, il écrit `AUCUN CLAVIER` et coupe le son ; dès
+  qu'un clavier répond, son nom s'affiche (il n'est réécrit que s'il change).
+
+Essayé le 2026-12-06 avec un faux clavier MIDI virtuel (réponse Roland) branché
+après le démarrage, débranché, puis rebranché.
 
 Il faut donc que l'ACIA sache aussi **envoyer** du MIDI : dans Oricutron, les
 octets écrits par l'Oric partent vers tous les claviers du Mac.

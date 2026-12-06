@@ -34,6 +34,11 @@
 ; F0 7E dd 06 02 fabricant famille(2) modèle(2) version(4) F7 ; le KeyStep 32
 ; répond F0 7E 7F 06 02 00 20 6B 02 00 08 00 1C 00 01 01 F7 (Arturia).
 ; Le nom vient des tables fabricants et modeles ; sinon les codes en hexa.
+;
+; Modifié le 2026-12-06 by GliouCNR©70 - clavier débranché ou changé. La
+; demande d'identité part toutes les 2 secondes environ, même quand un clavier
+; a répondu. Sans réponse 2 fois de suite - AUCUN CLAVIER et silence ; un
+; clavier qui répond (le même ou un autre) est de nouveau affiché.
 ; Attention avec xa - un deux-points est un séparateur, même dans un commentaire.
 
 ACIA    = $0380          ; ACIA de la LOCI (Oricutron - serial_address = $380)
@@ -64,6 +69,8 @@ start   lda FLAGS
         sta ident
         sta attente
         sta attente+1
+        sta manque
+        sta nomok
         jsr efface
         jsr textes
 
@@ -91,13 +98,11 @@ boucle  lda KEY
         bne b_att
         jmp sortie
 b_att
-        inc attente            ; toutes les 2 s environ, tant que personne
-        bne b_midi             ; n'a répondu, on redemande
+        inc attente            ; toutes les 2 s environ, on redemande
+        bne b_midi             ; qui est là
         inc attente+1
         bne b_midi
-        lda ident
-        bne b_midi
-        jsr demande
+        jsr qui
 b_midi  lda ASTAT
         and #$08
         beq boucle
@@ -280,6 +285,29 @@ s1      stx voix
         bpl s1
         rts
 
+; --- Toutes les 2 s - le clavier a-t-il répondu à la demande d'avant ? -------
+qui     lda ident
+        beq qu1
+        lda #0                 ; oui - on compte de nouveau
+        sta ident
+        sta manque
+        beq demande
+qu1     lda manque             ; non
+        cmp #2
+        bcs demande            ; déjà « AUCUN CLAVIER »
+        inc manque
+        lda manque
+        cmp #2
+        bne demande
+        lda #0                 ; 2 fois sans réponse - débranché
+        sta nomok
+        jsr silence
+        lda #<x_aucun
+        sta ec1+1
+        lda #>x_aucun
+        sta ec1+2
+        jsr nom_txt
+
 ; --- Demande d'identité - F0 7E 7F 06 01 F7 vers le clavier ------------------
 demande ldy #0
 dm1     lda req_id,y
@@ -340,14 +368,26 @@ an3     lda sxbuf,x
         iny
         cpy #4
         bne an3
-        inc ident
-        ; efface la place du nom
-        lda #" "
-        ldy #11
-an4     sta ROW(4),y
-        iny
-        cpy #40
-        bne an4
+        lda #1
+        sta ident
+        ; même clavier que celui affiché ? alors rien à réécrire
+        lda nomok
+        beq an5
+        ldx #6
+an6     lda m0,x
+        cmp ancien,x
+        bne an5
+        dex
+        bpl an6
+        rts
+an5     ldx #6                 ; retient le clavier affiché
+an7     lda m0,x
+        sta ancien,x
+        dex
+        bpl an7
+        lda #1
+        sta nomok
+        jsr nom_eff
         ; fabricant connu ?
         ldx #0
 fb1     lda fabricants,x
@@ -428,6 +468,19 @@ mo2     stx col
         cpx #4
         bne mo2
 an_fin  rts
+
+; Efface la place du nom (ROW(4), colonnes 11 à 39).
+nom_eff lda #" "
+        ldy #11
+an4     sta ROW(4),y
+        iny
+        cpy #40
+        bne an4
+        rts
+
+; Efface la place du nom et y écrit le texte dont l'adresse est en ec1+1.
+nom_txt jsr nom_eff
+        ldy #11
 
 ; Écrit en ROW(4)+Y le texte dont l'adresse est en ec1+1 (fini par 0).
 ecris   ldx #0
@@ -636,6 +689,7 @@ x_titre .asc "CLAVIER MIDI ORIC - 3 VOIX", 0
 x_info1 .asc "ACIA EN $0380 - LOCI OU ORICUTRON", 0
 x_clavier .asc "CLAVIER", 0
 x_attente .asc "PAS DE REPONSE", 0
+x_aucun .asc "AUCUN CLAVIER", 0
 x_voixa .asc "VOIX A", 0
 x_voixb .asc "VOIX B", 0
 x_voixc .asc "VOIX C", 0
@@ -660,7 +714,10 @@ vage    .byt 0, 0, 0           ; « heure » du début de la note
 insx    .byt 0                 ; 1 = dans un SysEx (après F0)
 sxlen   .byt 0                 ; octets du SysEx rangés
 sxbuf   .dsb 16, 0             ; le SysEx (sans F0 ni F7)
-ident   .byt 0                 ; 1 = un clavier a répondu
+ident   .byt 0                 ; 1 = un clavier a répondu à la dernière demande
+manque  .byt 0                 ; demandes restées sans réponse (2 au plus)
+nomok   .byt 0                 ; 1 = un nom de clavier est affiché
+ancien  .byt 0, 0, 0, 0, 0, 0, 0 ; le clavier affiché (m0 m1 m2 fam)
 attente .byt 0, 0              ; compteur pour redemander l'identité
 m0      .byt 0                 ; code du fabricant
 m1      .byt 0
