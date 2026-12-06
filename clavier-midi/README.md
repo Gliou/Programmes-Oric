@@ -5,6 +5,7 @@
 *Modifié le 2026-12-06 by GliouCNR©70 — volume des accords équilibré (table vélocité → volume AY)*
 *Modifié le 2026-12-06 by GliouCNR©70 — clavier débranché ou changé en cours de jeu*
 *Modifié le 2026-12-06 by GliouCNR©70 — modèle Akai LPK25 Wireless reconnu*
+*Modifié le 2026-12-06 by GliouCNR©70 — aussi sur disquette Sedoric 4.11*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -42,8 +43,9 @@ l'ACIA que la **LOCI** imite déjà sur le bus d'extension de l'Oric.
 | `clavier-midi.s` | le source 6502 (assembleur `xa`), chargé en `$0800` |
 | `tables_notes.py` | fabrique `tables_notes.s` : période AY de chaque note MIDI, nom et octave |
 | `tables_notes.s` | les tables, incluses dans `clavier-midi.s` (fabriqué, ne pas modifier) |
-| `faire.sh` | construit `clavier-midi.tap` et le copie dans les cassettes d'Oricutron |
+| `faire.sh` | construit `clavier-midi.tap` et `clavier-midi.dsk`, et les copie dans les dossiers d'Oricutron |
 | `clavier-midi.tap` | la cassette, prête à charger (démarre toute seule) |
+| `clavier-midi.dsk` | la disquette Sedoric 4.11 qui lance le programme au démarrage (fabriquée par `faire.sh`, pas gardée dans git : 1 Mo) |
 | `captures/` | capture d'écran prise dans Oricutron |
 
 ## Construire
@@ -57,7 +59,14 @@ Il faut `python3` et l'assembleur `xa` (`brew install xa`).
 ## Jouer dans Oricutron
 
 1. Branche le KeyStep sur le Mac (USB). Il n'y a pas de pilote à installer.
-2. Lance la version MIDI d'Oricutron avec l'ACIA en `$0380` :
+2. Lance la version MIDI d'Oricutron avec l'ACIA en `$0380`, sur la
+   **disquette** (Sedoric 4.11 démarre et lance `CLAVIER` tout seul) :
+
+   ```bash
+   "…/Oricutron-MIDI/build/macos/Oricutron.app/Contents/MacOS/Oricutron" -m atmos -k m -d "$PWD/clavier-midi.dsk" --serial midi --serial_address 0x380
+   ```
+
+   ou sur la **cassette** :
 
    ```bash
    "…/Oricutron-MIDI/build/macos/Oricutron.app/Contents/MacOS/Oricutron" -m atmos --serial midi --serial_address 0x380 --turbotape on -t "$PWD/clavier-midi.tap"
@@ -66,8 +75,9 @@ Il faut `python3` et l'assembleur `xa` (`brew install xa`).
    ou, dans `oricutron.cfg` : `serial = 'midi'` et `serial_address = $380`.
    `serial = 'midi:KeyStep'` ne garde que les sources dont le nom contient
    « KeyStep ».
-3. La cassette se charge et démarre ; joue sur le KeyStep.
-4. La touche **ESC** de l'Oric coupe le son et rend la main au BASIC ; les autres
+3. Le programme se charge et démarre ; joue sur le KeyStep.
+4. La touche **ESC** de l'Oric coupe le son et rend la main au BASIC (à
+   Sedoric si on est parti de la disquette : `CLAVIER` le relance) ; les autres
    touches sont ignorées (avant le 2026-12-06, une touche quelconque arrêtait le
    programme, même reçue sans le vouloir).
 

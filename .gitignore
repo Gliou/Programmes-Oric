@@ -1,3 +1,4 @@
 # fichiers intermédiaires de outils/oric.py (Sublime Text)
 compil/
 *.o
+clavier-midi/clavier-midi.dsk
