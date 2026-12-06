@@ -43,6 +43,15 @@
 ; Modifié le 2026-12-06 by GliouCNR©70 - la demande d'identité part 2 fois -
 ; à tous les appareils (7F), et à l'appareil 0. Le Yamaha reface DX ne répond
 ; pas à 7F ; il répond F0 7E 7F 06 02 43 00 41 53 06 03 00 00 7F F7.
+;
+; Modifié le 2026-12-06 by GliouCNR©70 - roues Pitch et Mod.
+;   En lsb msb   roue Pitch - toutes les notes montent ou descendent, jusqu'à
+;                2 demi-tons (seul msb compte - 1/32 de demi-ton par pas) ;
+;   Bn 01 v      roue Mod - vibrato, jusqu'à un demi-ton, à 6,25 Hz.
+; Le timer 2 de la VIA (inutilisé par la ROM) donne un top toutes les 10 ms ;
+; à chaque top, le décalage de hauteur (roue Pitch + vibrato) est recalculé.
+; S'il a changé, les voix sont refaites une à une entre deux octets MIDI -
+; période = période de la note x facteur / 1024 (tables fac_lo, fac_hi).
 ; Attention avec xa - un deux-points est un séparateur, même dans un commentaire.
 
 ACIA    = $0380          ; ACIA de la LOCI (Oricutron - serial_address = $380)
@@ -55,6 +64,10 @@ AY      = $F590          ; WriteToAY de la ROM - A = registre, X = valeur
 SCREEN  = $BB80
 KEY     = $02DF          ; dernière touche lue par la ROM (bit 7 = nouvelle touche)
 FLAGS   = $026A          ; bit 0 = curseur affiché
+T2L     = $0308          ; VIA - timer 2, octet bas
+T2H     = $0309          ; VIA - timer 2, octet haut (l'écrire le relance)
+IFR     = $030D          ; VIA - drapeaux (bit 5 = timer 2 arrivé à 0)
+TOP     = 10000          ; 10 ms à 1 MHz
 
 #define ROW(r) SCREEN+40*r
 
@@ -75,6 +88,19 @@ start   lda FLAGS
         sta attente+1
         sta manque
         sta nomok
+        sta bendv
+        sta modv
+        sta phase
+        sta pending
+        lda #80                ; décalage 0
+        sta oidx
+        lda #$FF               ; force le premier affichage des roues
+        sta bend_vu
+        sta mod_vu
+        lda #<TOP              ; premier top dans 10 ms
+        sta T2L
+        lda #>TOP
+        sta T2H
         jsr efface
         jsr textes
 
@@ -109,10 +135,164 @@ b_att
         jsr qui
 b_midi  lda ASTAT
         and #$08
-        beq boucle
+        beq b_top
         lda ADATA
         jsr octet
         jmp boucle
+b_top   lda IFR                ; top des 10 ms ?
+        and #$20
+        beq b_maj
+        jsr top
+b_maj   lda pending            ; une voix à remettre à la bonne hauteur ?
+        beq b_fin
+        ldx #2
+bm1     lda pending
+        and bits,x
+        bne bm2
+        dex
+        bpl bm1
+bm2     lda bits,x
+        eor #$FF
+        and pending
+        sta pending
+        lda vnote,x
+        bmi b_fin
+        jsr per_voix
+b_fin   jmp boucle
+
+bits    .byt 1, 2, 4
+
+; --- Top des 10 ms - vibrato, décalage de hauteur, affichage des roues -------
+top     lda #<TOP              ; relance le timer (efface le drapeau)
+        sta T2L
+        lda #>TOP
+        sta T2H
+        inc phase
+        lda phase
+        and #15
+        sta phase
+        lda modv               ; amplitude = roue Mod / 8, x 16 pas
+        lsr
+        and #$F0
+        ora phase
+        tax
+        lda vib,x              ; vibrato signé
+        clc
+        adc bendv              ; + roue Pitch (signée)
+        clc
+        adc #80
+        cmp oidx
+        beq tp1
+        sta oidx               ; décalage changé - les 3 voix à refaire
+        lda #7
+        sta pending
+tp1     lda bendv              ; roues - réaffichées si elles ont bougé
+        cmp bend_vu
+        beq tp2
+        sta bend_vu
+        jsr aff_pitch
+tp2     lda modv
+        cmp mod_vu
+        beq tp3
+        sta mod_vu
+        jmp aff_mod
+tp3     rts
+
+; --- Période d'une voix (X), avec le décalage - période x facteur / 1024 ----
+per_voix stx voix_p
+        ldy vnote,x
+        lda per_lo,y
+        sta ma
+        lda per_hi,y
+        sta ma+1
+        ldy oidx
+        lda fac_lo,y
+        sta mb
+        lda fac_hi,y
+        sta mb+1
+        lda #0
+        sta r2
+        sta r3
+        ldx #16                ; r3 r2 r1 r0 = ma x mb
+pm1     lsr mb+1
+        ror mb
+        bcc pm2
+        lda r2
+        clc
+        adc ma
+        sta r2
+        lda r3
+        adc ma+1
+        sta r3
+pm2     ror r3
+        ror r2
+        ror r1
+        ror r0
+        dex
+        bne pm1
+        ldx #2                 ; / 1024 - r2 r1 = (r3 r2 r1) / 4
+pm3     lsr r3
+        ror r2
+        ror r1
+        dex
+        bne pm3
+        lda r2                 ; la période tient sur 12 bits
+        cmp #$10
+        bcc pm4
+        lda #$0F
+        sta r2
+        lda #$FF
+        sta r1
+pm4     lda voix_p             ; registres 2 x voix et 2 x voix + 1
+        asl
+        sta reg
+        ldx r1
+        jsr AY
+        lda reg
+        clc
+        adc #1
+        ldx r2
+        jsr AY
+        ldx voix_p
+        rts
+
+; --- Roues à l'écran ---------------------------------------------------------
+aff_pitch ldx #16              ; 17 cases - le repère du milieu en colonne 18
+ap1     lda #"-"
+        sta ROW(12)+10,x
+        dex
+        bpl ap1
+        lda #"!"
+        sta ROW(12)+18
+        lda bendv              ; position - roue Pitch / 8 (signée)
+        cmp #$80
+        ror
+        cmp #$80
+        ror
+        cmp #$80
+        ror
+        clc
+        adc #8
+        tax
+        lda #"*"
+        sta ROW(12)+10,x
+        rts
+
+aff_mod lda modv               ; barre - roue Mod / 8 (0 à 15)
+        lsr
+        lsr
+        lsr
+        sta n
+        ldx #0
+am1     lda #" "
+        cpx n
+        bcs am2
+        lda #"="
+am2     sta ROW(13)+10,x
+        inx
+        cpx #15
+        bne am1
+        rts
 
 sortie  jsr silence
         lda #$02               ; DTR coupé, interruptions toujours bloquées
@@ -172,8 +352,16 @@ raz     lda #0
         sta count
         lda status
         and #$F0
-        cmp #$C0
-        bcs pas_note           ; C0 à F0 - rien à jouer
+        cmp #$E0               ; roue Pitch - msb - 64, signé
+        bne pas_e0
+        jsr montre
+        lda d2
+        sec
+        sbc #64
+        sta bendv
+        rts
+pas_e0  cmp #$C0
+        bcs pas_note           ; C0, D0, F0 - rien à jouer
         jsr montre             ; affiche le message complet
         lda status
         and #$F0
@@ -184,8 +372,13 @@ raz     lda #0
         jmp note_off
 pas_off cmp #$B0
         bne fin
-        lda d1                 ; contrôleur 120 ou 123 - tout se tait
-        cmp #120
+        lda d1                 ; contrôleur 1 - roue Mod
+        cmp #1
+        bne pas_mod
+        lda d2
+        sta modv
+        rts
+pas_mod cmp #120               ; contrôleur 120 ou 123 - tout se tait
         beq tout_off
         cmp #123
         bne fin
@@ -228,18 +421,7 @@ voix_ok stx voix
         ldy d2                 ; volume selon la vélocité (table vel_vol,
         lda vel_vol,y          ; modifié le 2026-12-06 by GliouCNR©70)
         sta vvol,x
-        txa                    ; période - registres 2 x voix et 2 x voix + 1
-        asl
-        sta reg
-        ldy d1
-        ldx per_lo,y
-        jsr AY
-        ldy d1
-        ldx per_hi,y
-        lda reg
-        clc
-        adc #1
-        jsr AY
+        jsr per_voix           ; période, avec roue Pitch et vibrato
         ldy voix
         ldx vvol,y
         tya
@@ -687,6 +869,10 @@ tab_textes
         .word ROW(8)+3, x_voixb
         .word ROW(10)+0, a_voix
         .word ROW(10)+3, x_voixc
+        .word ROW(12)+0, a_voix
+        .word ROW(12)+3, x_pitch
+        .word ROW(13)+0, a_voix
+        .word ROW(13)+3, x_mod
         .word ROW(15)+0, a_info
         .word ROW(15)+3, x_msg
         .word ROW(20)+0, a_info
@@ -704,6 +890,8 @@ x_aucun .asc "AUCUN CLAVIER", 0
 x_voixa .asc "VOIX A", 0
 x_voixb .asc "VOIX B", 0
 x_voixc .asc "VOIX C", 0
+x_pitch .asc "PITCH", 0
+x_mod   .asc "MOD", 0
 x_msg   .asc "DERNIER MESSAGE MIDI", 0
 x_sortie .asc "ESC POUR SORTIR", 0
 
@@ -719,6 +907,20 @@ voix    .byt 0
 reg     .byt 0
 n       .byt 0
 horloge .byt 0                 ; compte les notes, pour trouver la plus ancienne
+bendv   .byt 0                 ; roue Pitch, -64 à +63
+modv    .byt 0                 ; roue Mod, 0 à 127
+phase   .byt 0                 ; pas du vibrato, 0 à 15
+oidx    .byt 80                ; décalage de hauteur + 80 (index de fac_lo)
+pending .byt 0                 ; voix à remettre à la bonne hauteur (bits 0-2)
+bend_vu .byt 0                 ; roues affichées
+mod_vu  .byt 0
+voix_p  .byt 0
+ma      .byt 0, 0              ; multiplication
+mb      .byt 0, 0
+r0      .byt 0
+r1      .byt 0
+r2      .byt 0
+r3      .byt 0
 vnote   .byt $FF, $FF, $FF     ; note de chaque voix ($FF = libre)
 vvol    .byt 0, 0, 0           ; volume de chaque voix
 vage    .byt 0, 0, 0           ; « heure » du début de la note

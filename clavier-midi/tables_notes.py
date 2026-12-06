@@ -13,7 +13,17 @@
 # pas) : vélocité / 8 rendait les notes jouées un peu moins fort presque
 # muettes dans un accord. On prend le niveau AY dont l'amplitude est la plus
 # proche de vélocité / 127 (niveaux de la puce, comme dans Oricutron).
+#
+# Modifié le 2026-12-06 by GliouCNR©70 - roues Pitch et Mod. Le décalage de
+# hauteur se compte en 1/32 de demi-ton (environ 3 cents), de -80 à +79 :
+# roue Pitch -64 à +63 (2 demi-tons de chaque côté), plus le vibrato de la
+# roue Mod (jusqu'à un demi-ton). Tables -
+#   fac_lo/fac_hi  facteur de la période, x 1024, pour chaque décalage
+#                  (index décalage + 80) - période = période x facteur / 1024 ;
+#   vib            vibrato signé - 16 amplitudes (roue Mod / 8) x 16 pas d'une
+#                  sinusoïde (un pas toutes les 10 ms - 6,25 Hz).
 
+import math
 import os
 
 NOMS = ["DO  ", "DO# ", "RE  ", "RE# ", "MI  ", "FA  ",
@@ -37,6 +47,14 @@ def periode(n):
     return max(1, min(4095, round(62500 / f)))
 
 
+def facteur(o):
+    return round(1024 * 2 ** (-o / 384))
+
+
+def vibrato(a, phase):
+    return round(a / 15 * 16 * math.sin(2 * math.pi * phase / 16))
+
+
 def lignes(nom, valeurs):
     sortie = [nom]
     for i in range(0, len(valeurs), 16):
@@ -54,6 +72,10 @@ def main():
     texte += lignes("nom_idx", [(n % 12) * 4 for n in range(128)])
     texte += lignes("octave", [48 + n // 12 - 2 if n >= 24 else 45 for n in range(128)])
     texte += lignes("vel_vol", [volume(v) for v in range(128)])
+    f = [facteur(o) for o in range(-80, 80)]
+    texte += lignes("fac_lo", [v & 255 for v in f])
+    texte += lignes("fac_hi", [v >> 8 for v in f])
+    texte += lignes("vib", [vibrato(a, ph) & 255 for a in range(16) for ph in range(16)])
     texte.append("noms    .asc " + ",".join('"%s"' % s for s in NOMS))
     ici = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(ici, "tables_notes.s"), "w", encoding="utf-8") as f:

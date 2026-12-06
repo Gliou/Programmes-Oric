@@ -7,6 +7,7 @@
 *Modifié le 2026-12-06 by GliouCNR©70 — modèle Akai LPK25 Wireless reconnu*
 *Modifié le 2026-12-06 by GliouCNR©70 — aussi sur disquette Sedoric 4.11*
 *Modifié le 2026-12-06 by GliouCNR©70 — Yamaha reface DX reconnu (demande d'identité aussi à l'appareil 0)*
+*Modifié le 2026-12-06 by GliouCNR©70 — roues Pitch et Mod (vibrato)*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -135,6 +136,8 @@ octets écrits par l'Oric partent vers tous les claviers du Mac.
 |---|---|
 | `9n note vélocité` | note jouée ; vélocité 0 = note relâchée |
 | `8n note vélocité` | note relâchée |
+| `En lsb msb` | roue Pitch : toutes les notes montent ou descendent, jusqu'à 2 demi-tons |
+| `Bn 01 valeur` | roue Mod : vibrato, jusqu'à un demi-ton |
 | `Bn 120` / `Bn 123` | tout se tait (All Sound Off / All Notes Off) |
 | `F0 7E dd 06 02 … F7` | réponse d'identité : nom du clavier |
 | tout le reste | ignoré (horloge `F8` du KeyStep, molettes, SysEx…) |
@@ -159,6 +162,32 @@ petit programme du Mac : accord do-mi-sol, 4e note qui prend la voix la plus
 ancienne, note relâchée, running status sur le canal 2, All Notes Off. Nom du
 clavier essayé avec le vrai KeyStep 32 branché sur le Mac, et avec une fausse
 réponse Roland pour un modèle inconnu.
+
+## Les roues Pitch et Mod
+
+Les lignes `PITCH` et `MOD` de l'écran montrent les deux roues : un repère `*`
+sur une échelle dont le milieu est `!`, et une barre.
+
+- **Pitch** : seul l'octet fort compte (`msb`, 0 à 127, milieu 64). Chaque pas
+  vaut 1/32 de demi-ton (environ 3 cents) : de -2 à +2 demi-tons.
+- **Mod** : vibrato sinusoïdal à 6,25 Hz, d'amplitude roue / 8 (jusqu'à ± un
+  demi-ton au maximum).
+- **Comment** : l'AY n'a ni vibrato ni réglage fin, il faut changer la période
+  des voix. Le timer 2 de la VIA (la ROM ne s'en sert pas) donne un top toutes
+  les 10 ms. À chaque top, le programme fait la somme roue Pitch + vibrato
+  (de -80 à +79 trente-deuxièmes de demi-ton). Si elle a changé, il refait la
+  période de chaque voix qui joue : période de la note × facteur ÷ 1024. Les
+  tables `fac_lo`/`fac_hi` (facteurs) et `vib` (16 amplitudes × 16 pas de
+  sinusoïde) sont faites par `tables_notes.py`.
+- **Temps de calcul** : une multiplication 16 × 16 bits par voix, moins d'une
+  milliseconde. Les voix sont refaites une à une, en lisant l'ACIA entre
+  chacune : un octet MIDI n'attend jamais plus d'une voix.
+- La précision vient de l'AY : la période est un nombre entier, donc dans
+  les aigus (petites périodes), la hauteur avance par crans.
+
+Essayé le 2026-12-06 : le calcul de `per_voix` refait en Python (la 440 Hz
+donne 494 Hz à +2 demi-tons, 392 Hz à -2), et dans Oricutron les deux roues
+envoyées par un petit programme du Mac s'affichent.
 
 ## La suite : la LOCI
 
