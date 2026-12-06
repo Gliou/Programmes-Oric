@@ -47,7 +47,8 @@
 ; Modifié le 2026-12-06 by GliouCNR©70 - roues Pitch et Mod.
 ;   En lsb msb   roue Pitch - toutes les notes montent ou descendent, jusqu'à
 ;                2 demi-tons (seul msb compte - 1/32 de demi-ton par pas) ;
-;   Bn 01 v      roue Mod - vibrato, jusqu'à un demi-ton, à 6,25 Hz.
+;   Bn 01 v      roue Mod - vibrato, jusqu'à un demi-ton, à 6,25 Hz ;
+;   Bn 0A v      pareil - la bande MOD du KeyStep 32 envoie le contrôleur 10.
 ; Le timer 2 de la VIA (inutilisé par la ROM) donne un top toutes les 10 ms ;
 ; à chaque top, le décalage de hauteur (roue Pitch + vibrato) est recalculé.
 ; S'il a changé, les voix sont refaites une à une entre deux octets MIDI -
@@ -374,8 +375,10 @@ pas_off cmp #$B0
         bne fin
         lda d1                 ; contrôleur 1 - roue Mod
         cmp #1
-        bne pas_mod
-        lda d2
+        beq mod_ok
+        cmp #10                ; contrôleur 10 - bande MOD du KeyStep 32
+        bne pas_mod            ; (modifié le 2026-12-06 by GliouCNR©70)
+mod_ok  lda d2
         sta modv
         rts
 pas_mod cmp #120               ; contrôleur 120 ou 123 - tout se tait

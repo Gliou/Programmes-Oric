@@ -138,6 +138,7 @@ octets écrits par l'Oric partent vers tous les claviers du Mac.
 | `8n note vélocité` | note relâchée |
 | `En lsb msb` | roue Pitch : toutes les notes montent ou descendent, jusqu'à 2 demi-tons |
 | `Bn 01 valeur` | roue Mod : vibrato, jusqu'à un demi-ton |
+| `Bn 0A valeur` | pareil : la bande MOD du KeyStep 32 envoie le contrôleur 10 (relevé le 2026-12-06), pas le 1 |
 | `Bn 120` / `Bn 123` | tout se tait (All Sound Off / All Notes Off) |
 | `F0 7E dd 06 02 … F7` | réponse d'identité : nom du clavier |
 | tout le reste | ignoré (horloge `F8` du KeyStep, molettes, SysEx…) |
