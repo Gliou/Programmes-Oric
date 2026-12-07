@@ -30,7 +30,7 @@ Le programme lit une **ACIA 6551** (circuit série) en `$0380` : l'état en
 l'ACIA que la **LOCI** imite déjà sur le bus d'extension de l'Oric.
 
 - **Dans Oricutron (Mac)** : la version d'Oricutron de la branche
-  `MIDI-KeyStep` du dépôt des émulateurs a une ACIA « midi » qui reçoit tous
+  `MIDI` du dépôt des émulateurs a une ACIA « midi » qui reçoit tous
   les claviers MIDI du Mac par CoreMIDI. Elle crée aussi une entrée MIDI
   virtuelle « Oricutron » pour les logiciels du Mac.
 - **Sur un vrai Oric avec la LOCI** : le firmware de la LOCI sait déjà
