@@ -43,6 +43,10 @@
 ; a répondu. Sans réponse 2 fois de suite - AUCUN CLAVIER et silence ; un
 ; clavier qui répond (le même ou un autre) est de nouveau affiché.
 ;
+; Modifié le 2026-12-07 by GliouCNR©70 - la barre PITCH va jusqu'à la
+; dernière case quand la roue est tout en haut - avant, elle s'arrêtait une
+; case avant, la roue allant de -64 à +63 seulement.
+;
 ; Modifié le 2026-12-07 by GliouCNR©70 - branchement vu tout de suite. La LOCI
 ; met la ligne DSR à 0, bit 6 de $0381, quand un clavier USB-MIDI est relié à
 ; son ACIA, et à 1 quand il est retiré. Le programme la surveille - clavier
@@ -313,13 +317,20 @@ ap1     lda #"-"
         lda #"!"
         sta ROW(12)+18
         lda bendv              ; position - roue Pitch / 8 (signée)
-        cmp #$80
+        bmi ap_neg
+        clc                    ; vers le haut, arrondi au-dessus - +63 donne +8,
+        adc #7                 ; la dernière case, comme -64 donne -8
+        lsr
+        lsr
+        lsr
+        bpl ap_pos
+ap_neg  cmp #$80
         ror
         cmp #$80
         ror
         cmp #$80
         ror
-        clc
+ap_pos  clc
         adc #8
         tax
         lda #"*"
