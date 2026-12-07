@@ -8,6 +8,7 @@
 *Modifié le 2026-12-06 by GliouCNR©70 — aussi sur disquette Sedoric 4.11*
 *Modifié le 2026-12-06 by GliouCNR©70 — Yamaha reface DX reconnu (demande d'identité aussi à l'appareil 0)*
 *Modifié le 2026-12-06 by GliouCNR©70 — roues Pitch et Mod (vibrato)*
+*Modifié le 2026-12-07 by GliouCNR©70 — volume général réglé avec les flèches de l'Oric*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -163,6 +164,21 @@ petit programme du Mac : accord do-mi-sol, 4e note qui prend la voix la plus
 ancienne, note relâchée, running status sur le canal 2, All Notes Off. Nom du
 clavier essayé avec le vrai KeyStep 32 branché sur le Mac, et avec une fausse
 réponse Roland pour un modèle inconnu.
+
+## Le volume général (flèches de l'Oric)
+
+Un vrai Oric n'a pas de bouton de volume : le son sort tel que l'AY le
+fabrique. Les **flèches** du clavier de l'Oric règlent donc un volume général,
+montré par la barre `VOLUME` (15 cases = plein, au démarrage) :
+
+- flèche **droite** ou **haut** : plus fort ;
+- flèche **gauche** ou **bas** : moins fort, jusqu'au silence.
+
+Chaque cran retire 1 au volume AY de chaque note (environ 3 dB, l'échelle de
+l'AY n'étant pas linéaire) ; les notes qui jouent changent tout de suite.
+
+Essayé le 2026-12-07 dans Oricutron : 5 appuis sur la flèche gauche du clavier
+à l'écran, barre de 15 à 10 cases.
 
 ## Les roues Pitch et Mod
 

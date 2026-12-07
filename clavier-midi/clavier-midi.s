@@ -53,6 +53,11 @@
 ; à chaque top, le décalage de hauteur (roue Pitch + vibrato) est recalculé.
 ; S'il a changé, les voix sont refaites une à une entre deux octets MIDI -
 ; période = période de la note x facteur / 1024 (tables fac_lo, fac_hi).
+;
+; Modifié le 2026-12-07 by GliouCNR©70 - volume général, réglé avec les
+; flèches de l'Oric (droite ou haut = plus fort, gauche ou bas = moins fort),
+; barre VOLUME à l'écran. Un vrai Oric n'a pas de bouton de volume. Chaque
+; cran retire 1 au volume AY de chaque note (environ 3 dB) ; 15 = plein.
 ; Attention avec xa - un deux-points est un séparateur, même dans un commentaire.
 
 ACIA    = $0380          ; ACIA de la LOCI (Oricutron - serial_address = $380)
@@ -95,6 +100,8 @@ start   lda FLAGS
         sta pending
         lda #80                ; décalage 0
         sta oidx
+        lda #15                ; volume général plein
+        sta vgen
         lda #$FF               ; force le premier affichage des roues
         sta bend_vu
         sta mod_vu
@@ -104,6 +111,7 @@ start   lda FLAGS
         sta T2H
         jsr efface
         jsr textes
+        jsr aff_vol
 
 ; --- ACIA - 19200 bauds, 8 bits, horloge interne ; DTR actif, sans interruption
         sta ASTAT              ; remise à zéro (n'importe quelle valeur)
@@ -126,8 +134,13 @@ boucle  lda KEY
         stx KEY                ; touche lue - on l'oublie
         and #$7F
         cmp #27                ; ESC
-        bne b_att
+        bne b_fl
         jmp sortie
+b_fl    cmp #8                 ; flèches - volume général
+        bcc b_att
+        cmp #12
+        bcs b_att
+        jsr fleche
 b_att
         inc attente            ; toutes les 2 s environ, on redemande
         bne b_midi             ; qui est là
@@ -425,14 +438,60 @@ voix_ok stx voix
         lda vel_vol,y          ; modifié le 2026-12-06 by GliouCNR©70)
         sta vvol,x
         jsr per_voix           ; période, avec roue Pitch et vibrato
-        ldy voix
-        ldx vvol,y
-        tya
-        clc
-        adc #8                 ; volume - registres 8, 9, 10
-        jsr AY
+        ldx voix
+        jsr vol_voix           ; volume, avec le volume général
         ldx voix
         jmp affiche
+
+; --- Volume d'une voix (X) - volume de la note moins (15 - volume général) --
+vol_voix stx voix_p
+        lda vgen
+        eor #$0F               ; 15 - vgen
+        sta n
+        lda vvol,x
+        sec
+        sbc n
+        bcs vv1
+        lda #0                 ; trop bas - muet
+vv1     tax
+        lda voix_p
+        clc
+        adc #8                 ; registres 8, 9, 10
+        jsr AY
+        ldx voix_p
+        rts
+
+; --- Flèche (A = 8 gauche, 9 droite, 10 bas, 11 haut) - volume général ----
+fleche  cmp #9                 ; droite ou haut - plus fort
+        beq fl_plus
+        cmp #11
+        beq fl_plus
+        lda vgen               ; gauche ou bas - moins fort
+        beq fl_fin
+        dec vgen
+        jmp fl_maj
+fl_plus lda vgen
+        cmp #15
+        beq fl_fin
+        inc vgen
+fl_maj  ldx #2                 ; les voix qui jouent changent tout de suite
+fl1     jsr vol_voix
+        dex
+        bpl fl1
+        jmp aff_vol
+fl_fin  rts
+
+; Barre VOLUME (vgen cases de 15).
+aff_vol ldx #0
+av1     lda #" "
+        cpx vgen
+        bcs av2
+        lda #"="
+av2     sta ROW(18)+10,x
+        inx
+        cpx #15
+        bne av1
+        rts
 
 ; --- Note relâchée -----------------------------------------------------------
 note_off ldx #2
@@ -878,6 +937,8 @@ tab_textes
         .word ROW(13)+3, x_mod
         .word ROW(15)+0, a_info
         .word ROW(15)+3, x_msg
+        .word ROW(18)+0, a_voix
+        .word ROW(18)+3, x_volume
         .word ROW(20)+0, a_info
         .word ROW(20)+3, x_sortie
         .word 0, 0
@@ -896,7 +957,8 @@ x_voixc .asc "VOIX C", 0
 x_pitch .asc "PITCH", 0
 x_mod   .asc "MOD", 0
 x_msg   .asc "DERNIER MESSAGE MIDI", 0
-x_sortie .asc "ESC POUR SORTIR", 0
+x_volume .asc "VOLUME", 0
+x_sortie .asc "FLECHES - VOLUME   ESC - SORTIR", 0
 
 chiffres .asc "0123456789ABCDEF"
 voff    .byt 0, 80, 160        ; lignes 6, 8 et 10
@@ -910,6 +972,7 @@ voix    .byt 0
 reg     .byt 0
 n       .byt 0
 horloge .byt 0                 ; compte les notes, pour trouver la plus ancienne
+vgen    .byt 15                ; volume général, 0 à 15 (flèches)
 bendv   .byt 0                 ; roue Pitch, -64 à +63
 modv    .byt 0                 ; roue Mod, 0 à 127
 phase   .byt 0                 ; pas du vibrato, 0 à 15
