@@ -43,6 +43,13 @@
 ; a répondu. Sans réponse 2 fois de suite - AUCUN CLAVIER et silence ; un
 ; clavier qui répond (le même ou un autre) est de nouveau affiché.
 ;
+; Modifié le 2026-12-07 by GliouCNR©70 - branchement vu tout de suite. La LOCI
+; met la ligne DSR à 0, bit 6 de $0381, quand un clavier USB-MIDI est relié à
+; son ACIA, et à 1 quand il est retiré. Le programme la surveille - clavier
+; branché, la demande d'identité part aussitôt et encore 0,5 s après ; clavier
+; retiré, AUCUN CLAVIER et silence aussitôt. Oricutron laisse DSR à 0 - seule
+; la demande toutes les 2 secondes y sert, comme avant.
+;
 ; Modifié le 2026-12-06 by GliouCNR©70 - la demande d'identité part 2 fois -
 ; à tous les appareils (7F), et à l'appareil 0. Le Yamaha reface DX ne répond
 ; pas à 7F ; il répond F0 7E 7F 06 02 43 00 41 53 06 03 00 00 7F F7.
@@ -123,6 +130,9 @@ start   lda FLAGS
         sta ACTL
         lda #$0B
         sta ACMD
+        lda ASTAT              ; DSR de départ - bit 6, 0 = clavier relié
+        and #$40
+        sta dsr
 
 ; --- Puce son - les 3 voix en son pur, pas de bruit, tout à zéro --------------
         lda #7
@@ -145,7 +155,27 @@ b_fl    cmp #8                 ; flèches - volume général
         cmp #12
         bcs b_att
         jsr fleche
-b_att
+b_att   lda ASTAT              ; DSR a changé ? clavier branché ou retiré
+        and #$40
+        cmp dsr
+        beq b_dem
+        sta dsr
+        cmp #0
+        bne b_ret
+        lda #0                 ; branché - on demande tout de suite qui c'est
+        sta manque
+        sta attente
+        lda #$C0               ; et encore dans 0,5 s environ
+        sta attente+1
+        jsr demande
+        jmp b_midi
+b_ret   lda #2                 ; retiré - AUCUN CLAVIER tout de suite
+        sta manque
+        lda #0
+        sta ident
+        jsr aucun
+        jmp b_midi
+b_dem
         inc attente            ; toutes les 2 s environ, on redemande
         bne b_midi             ; qui est là
         inc attente+1
@@ -551,14 +581,18 @@ qu1     lda manque             ; non
         lda manque
         cmp #2
         bne demande
-        lda #0                 ; 2 fois sans réponse - débranché
+        jsr aucun              ; 2 fois sans réponse - débranché
+        jmp demande
+
+; AUCUN CLAVIER affiché, et silence
+aucun   lda #0
         sta nomok
         jsr silence
         lda #<x_aucun
         sta ec1+1
         lda #>x_aucun
         sta ec1+2
-        jsr nom_txt
+        jmp nom_txt
 
 ; --- Demande d'identité - F0 7E 7F 06 01 F7 puis F0 7E 00 06 01 F7 ---------
 demande ldy #0
@@ -1002,6 +1036,7 @@ manque  .byt 0                 ; demandes restées sans réponse (2 au plus)
 nomok   .byt 0                 ; 1 = un nom de clavier est affiché
 ancien  .byt 0, 0, 0, 0, 0, 0, 0 ; le clavier affiché (m0 m1 m2 fam)
 attente .byt 0, 0              ; compteur pour redemander l'identité
+dsr     .byt 0                 ; dernier DSR lu - bit 6, 0 = clavier relié
 m0      .byt 0                 ; code du fabricant
 m1      .byt 0
 m2      .byt 0

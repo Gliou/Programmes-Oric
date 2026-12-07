@@ -11,6 +11,7 @@
 *Modifié le 2026-12-07 by GliouCNR©70 — volume général réglé avec les flèches de l'Oric*
 *Modifié le 2026-12-07 by GliouCNR©70 — vidéo d'une mélodie jouée à deux claviers*
 *Modifié le 2026-12-07 by GliouCNR©70 — joue sur un vrai Oric avec la LOCI ; bip des touches coupé*
+*Modifié le 2026-12-07 by GliouCNR©70 — avec la LOCI, clavier branché ou retiré vu tout de suite (ligne DSR)*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -152,6 +153,12 @@ ce soit :
 - **Le programme Oric** redemande l'identité toutes les 2 secondes (6 octets).
   Sans réponse 2 fois de suite, il écrit `AUCUN CLAVIER` et coupe le son ; dès
   qu'un clavier répond, son nom s'affiche (il n'est réécrit que s'il change).
+- **Avec la LOCI**, c'est plus rapide : son ACIA met la ligne DSR (bit 6 de
+  `$0381`) à 0 dès qu'un clavier USB-MIDI est monté, et à 1 dès qu'il est
+  retiré. Le programme la surveille : clavier branché, la demande part
+  aussitôt (et encore 0,5 s après) ; clavier retiré, `AUCUN CLAVIER` et
+  silence aussitôt. Le branchement prend surtout le temps que l'USB monte le
+  clavier. Oricutron laisse DSR à 0 : rien n'y change.
 
 Essayé le 2026-12-06 avec un faux clavier MIDI virtuel (réponse Roland) branché
 après le démarrage, débranché, puis rebranché.
