@@ -23,7 +23,8 @@ dernier message MIDI reçu.
 
 [▶ Voir la vidéo (27 s, image et son d'Oricutron)](captures/clavier-midi.mp4)
 
-Deux claviers MIDI jouent en même temps sur l'Oric :
+Filmé dans **Oricutron** sur le Mac (pas sur un vrai Oric) : deux claviers
+MIDI branchés en USB sur le Mac jouent en même temps sur l'Oric émulé :
 
 - l'**Arturia KeyStep 32** joue une **séquence** (son séquenceur intégré) ;
 - un **accord de 2 notes** est joué sur l'**Akai LPK25 Wireless** ;
@@ -31,7 +32,7 @@ Deux claviers MIDI jouent en même temps sur l'Oric :
   sont touchées : on voit bouger les lignes `MOD` et `PITCH` de l'écran, et on
   entend les notes onduler et glisser.
 
-Les 3 voix de l'AY-3-8912 se partagent les notes des deux claviers. Enregistré
+Les 3 voix de l'AY-3-8912 émulé se partagent les notes des deux claviers. Enregistré
 le 2026-12-07 avec l'enregistreur d'Oricutron (touche F10 : image 240 × 224 et
 son de l'AY), puis converti en MP4 par `ffmpeg`, image agrandie 4 fois sans
 flou :
