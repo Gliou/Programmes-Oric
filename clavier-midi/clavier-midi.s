@@ -27,6 +27,9 @@
 ; La touche ESC de l'Oric coupe le son et rend la main au BASIC ; les autres
 ; touches sont ignorées (modifié le 2026-12-06 by GliouCNR©70 - avant, une
 ; touche quelconque, parfois reçue sans le vouloir, arrêtait le programme).
+; Le bip des touches de l'Oric est coupé pendant le programme et remis en
+; sortant - la ROM le fait sonner sur la puce AY, ce qui coupait les notes,
+; vu sur un vrai Oric avec la LOCI - modifié le 2026-12-07 by GliouCNR©70.
 ;
 ; Modifié le 2026-12-06 by GliouCNR©70 - nom du clavier. L'Oric envoie la
 ; demande d'identité MIDI (F0 7E 7F 06 01 F7) au démarrage, puis environ
@@ -69,7 +72,7 @@ ACTL    = ACIA+3         ; contrôle
 AY      = $F590          ; WriteToAY de la ROM - A = registre, X = valeur
 SCREEN  = $BB80
 KEY     = $02DF          ; dernière touche lue par la ROM (bit 7 = nouvelle touche)
-FLAGS   = $026A          ; bit 0 = curseur affiché
+FLAGS   = $026A          ; bit 0 = curseur affiché, bit 3 = pas de bip des touches
 T2L     = $0308          ; VIA - timer 2, octet bas
 T2H     = $0309          ; VIA - timer 2, octet haut (l'écrire le relance)
 IFR     = $030D          ; VIA - drapeaux (bit 5 = timer 2 arrivé à 0)
@@ -82,6 +85,7 @@ TOP     = 10000          ; 10 ms à 1 MHz
 start   lda FLAGS
         sta oldflags
         and #$FE               ; cache le curseur
+        ora #$08               ; coupe le bip des touches (comme CTRL-F)
         sta FLAGS
         lda #0
         sta KEY

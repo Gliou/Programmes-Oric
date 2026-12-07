@@ -10,6 +10,7 @@
 *Modifié le 2026-12-06 by GliouCNR©70 — roues Pitch et Mod (vibrato)*
 *Modifié le 2026-12-07 by GliouCNR©70 — volume général réglé avec les flèches de l'Oric*
 *Modifié le 2026-12-07 by GliouCNR©70 — vidéo d'une mélodie jouée à deux claviers*
+*Modifié le 2026-12-07 by GliouCNR©70 — joue sur un vrai Oric avec la LOCI ; bip des touches coupé*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -59,10 +60,9 @@ l'ACIA que la **LOCI** imite déjà sur le bus d'extension de l'Oric.
   `MIDI` du dépôt des émulateurs a une ACIA « midi » qui reçoit tous
   les claviers MIDI du Mac par CoreMIDI. Elle crée aussi une entrée MIDI
   virtuelle « Oricutron » pour les logiciels du Mac.
-- **Sur un vrai Oric avec la LOCI** : le firmware de la LOCI sait déjà
-  passer une liaison série USB à son ACIA, mais pas encore le MIDI USB. Il
-  faut lui ajouter un pilote MIDI (voir « La suite : la LOCI » plus bas).
-  Le programme Oric, lui, ne changera pas.
+- **Sur un vrai Oric avec la LOCI** : avec le firmware LOCI modifié (branche
+  `midi`, voir « La LOCI » plus bas), le clavier USB-MIDI branché sur la LOCI
+  arrive dans son ACIA. Essayé avec l'Akai LPK25 et le Yamaha reface DX.
 
 ## Fichiers
 
@@ -108,6 +108,9 @@ Il faut `python3` et l'assembleur `xa` (`brew install xa`).
    Sedoric si on est parti de la disquette : `CLAVIER` le relance) ; les autres
    touches sont ignorées (avant le 2026-12-06, une touche quelconque arrêtait le
    programme, même reçue sans le vouloir).
+5. Le bip des touches de l'Oric (CTRL-F) est coupé pendant le programme et
+   remis en sortant : la ROM le fait sonner sur la puce AY, et sur un vrai
+   Oric il coupait les notes à chaque flèche.
 
 ## Le nom du clavier
 
@@ -231,17 +234,21 @@ Essayé le 2026-12-06 : le calcul de `per_voix` refait en Python (la 440 Hz
 donne 494 Hz à +2 demi-tons, 392 Hz à -2), et dans Oricutron les deux roues
 envoyées par un petit programme du Mac s'affichent.
 
-## La suite : la LOCI
+## La LOCI
 
 Le firmware de la LOCI est libre (BSD) : https://github.com/sodiumlb/loci-firmware.
-Ce qu'on y a trouvé (version 0.3.1) :
+Il gérait claviers, souris, clés et liaisons série USB, pas le MIDI. La
+branche `midi` de sa copie locale (`ORIC/LOCI/loci-firmware`) y ajoute le
+pilote https://github.com/rppicomidi/usb_midi_host (MIT) : sans modem USB
+branché, l'ACIA imitée en `$0380` se relie au premier clavier USB-MIDI.
+Tout est expliqué dans `ORIC/LOCI/loci-firmware/MIDI.md` (flasher, revenir
+au firmware d'origine, recompiler).
 
-- son USB (TinyUSB) gère claviers, souris, manettes, clés et liaisons série,
-  **pas le MIDI** ; mais il accepte des pilotes ajoutés (`usbh_app_driver_get_cb`),
-  et un pilote MIDI tout fait existe : https://github.com/rppicomidi/usb_midi_host
-  (licence MIT) ;
-- `src/mia/oric/acia.c` passe déjà les octets d'une liaison série USB à
-  l'ACIA imitée en `$0380-$0383` : il suffira d'y lire aussi le KeyStep.
+- `ORIC/LOCI/loci-firmware-0.3.1-midi-20261207.uf2` : le firmware MIDI ;
+- `ORIC/LOCI/loci-firmware-0.3.1-0.3.0-20250427.uf2` : celui d'origine, pour
+  remettre la LOCI comme avant à tout moment.
 
-Le fichier d'origine `loci-firmware-0.3.1-….uf2` permet de remettre la LOCI
-comme avant à tout moment.
+Sur le vrai Oric, la méthode sûre : charger `clavier-midi.tap` depuis la clé,
+retirer la clé, brancher le clavier sur la LOCI. Clé et clavier ensemble (la
+disquette) demandent un hub USB alimenté : un vieux hub non alimenté ne
+marchait qu'une fois sur deux.
