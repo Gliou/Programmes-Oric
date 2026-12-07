@@ -27,7 +27,7 @@ Deux claviers MIDI jouent en même temps sur l'Oric :
 
 - l'**Arturia KeyStep 32** joue une **séquence** (son séquenceur intégré) ;
 - un **accord de 2 notes** est joué sur l'**Akai LPK25 Wireless** ;
-- pendant ce temps, les bandes **MOD** (vibrato) et **PITCH** du KeyStep
+- pendant ce temps, les roues de **modulation** (vibrato) et de **pitch** du KeyStep
   sont touchées : on voit bouger les lignes `MOD` et `PITCH` de l'écran, et on
   entend les notes onduler et glisser.
 
@@ -163,7 +163,7 @@ octets écrits par l'Oric partent vers tous les claviers du Mac.
 | `8n note vélocité` | note relâchée |
 | `En lsb msb` | roue Pitch : toutes les notes montent ou descendent, jusqu'à 2 demi-tons |
 | `Bn 01 valeur` | roue Mod : vibrato, jusqu'à un demi-ton |
-| `Bn 0A valeur` | pareil : la bande MOD du KeyStep 32 envoie le contrôleur 10 (relevé le 2026-12-06), pas le 1 |
+| `Bn 0A valeur` | pareil : la roue de modulation du KeyStep 32 envoie le contrôleur 10 (relevé le 2026-12-06), pas le 1 |
 | `Bn 120` / `Bn 123` | tout se tait (All Sound Off / All Notes Off) |
 | `F0 7E dd 06 02 … F7` | réponse d'identité : nom du clavier |
 | tout le reste | ignoré (horloge `F8` du KeyStep, molettes, SysEx…) |
