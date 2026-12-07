@@ -63,7 +63,8 @@ l'ACIA que la **LOCI** imite déjà sur le bus d'extension de l'Oric.
   virtuelle « Oricutron » pour les logiciels du Mac.
 - **Sur un vrai Oric avec la LOCI** : avec le firmware LOCI modifié (branche
   `midi`, voir « La LOCI » plus bas), le clavier USB-MIDI branché sur la LOCI
-  arrive dans son ACIA. Essayé avec l'Akai LPK25 et le Yamaha reface DX.
+  arrive dans son ACIA. Essayé avec l'Arturia KeyStep 32, l'Akai LPK25 et le
+  Yamaha reface DX : les trois marchent.
 
 ## Fichiers
 
