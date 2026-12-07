@@ -9,6 +9,7 @@
 *Modifié le 2026-12-06 by GliouCNR©70 — Yamaha reface DX reconnu (demande d'identité aussi à l'appareil 0)*
 *Modifié le 2026-12-06 by GliouCNR©70 — roues Pitch et Mod (vibrato)*
 *Modifié le 2026-12-07 by GliouCNR©70 — volume général réglé avec les flèches de l'Oric*
+*Modifié le 2026-12-07 by GliouCNR©70 — vidéo d'une mélodie jouée à deux claviers*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -17,6 +18,29 @@ USB-MIDI), la puce son AY-3-8912 de l'Oric joue les notes. L'écran montre le
 dernier message MIDI reçu.
 
 ![Clavier MIDI dans Oricutron avec le KeyStep 32](captures/clavier-midi.png)
+
+## La vidéo
+
+[▶ Voir la vidéo (27 s, image et son d'Oricutron)](captures/clavier-midi.mp4)
+
+Deux claviers MIDI jouent en même temps sur l'Oric :
+
+- l'**Arturia KeyStep 32** joue une **séquence** (son séquenceur intégré) ;
+- un **accord de 2 notes** est joué sur l'**Akai LPK25 Wireless** ;
+- pendant ce temps, les bandes **MOD** (vibrato) et **PITCH** du KeyStep
+  sont touchées : on voit bouger les lignes `MOD` et `PITCH` de l'écran, et on
+  entend les notes onduler et glisser.
+
+Les 3 voix de l'AY-3-8912 se partagent les notes des deux claviers. Enregistré
+le 2026-12-07 avec l'enregistreur d'Oricutron (touche F10 : image 240 × 224 et
+son de l'AY), puis converti en MP4 par `ffmpeg`, image agrandie 4 fois sans
+flou :
+
+```bash
+ffmpeg -i video00.avi -vf "scale=960:896:flags=neighbor,format=yuv420p" \
+       -c:v libx264 -crf 18 -tune animation -c:a aac -b:a 160k \
+       -movflags +faststart captures/clavier-midi.mp4
+```
 
 ## Comment les notes arrivent à l'Oric
 
