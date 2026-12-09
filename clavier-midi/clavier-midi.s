@@ -37,6 +37,8 @@
 ; F0 7E dd 06 02 fabricant famille(2) modèle(2) version(4) F7 ; le KeyStep 32
 ; répond F0 7E 7F 06 02 00 20 6B 02 00 08 00 1C 00 01 01 F7 (Arturia).
 ; Le nom vient des tables fabricants et modeles ; sinon les codes en hexa.
+; (Tables retirées le 2026-12-07 by GliouCNR©70 - le vrai nom vient de la
+; LOCI ou d Oricutron, voir plus bas ; sinon les codes en hexa.)
 ;
 ; Modifié le 2026-12-06 by GliouCNR©70 - clavier débranché ou changé. La
 ; demande d'identité part toutes les 2 secondes environ, même quand un clavier
@@ -72,6 +74,24 @@
 ; flèches de l'Oric (droite ou haut = plus fort, gauche ou bas = moins fort),
 ; barre VOLUME à l'écran. Un vrai Oric n'a pas de bouton de volume. Chaque
 ; cran retire 1 au volume AY de chaque note (environ 3 dB) ; 15 = plein.
+; Modifié le 2026-12-07 by GliouCNR©70 - roues au clavier de l'Oric, pour les
+; claviers sans roues (Akai LPK25). E ou D tenue fait monter ou descendre la
+; hauteur, qui revient au milieu quand on lâche (comme une roue Pitch) ; R ou F
+; tenue fait monter ou descendre la modulation, qui reste où on l'a laissée
+; (comme une roue Mod). La ROM range en $0208 la touche tenue (bit 7 = 1),
+; $38 si aucune ; codes de la matrice relevés dans la ROM 1.1 (table $FF78).
+; E D R F sont à la même place en QWERTY et en AZERTY - d'abord Q A W S, mais
+; sur un clavier AZERTY (Mac avec Oricutron) W et Z, Q et A sont échangés
+; (modifié le 2026-12-07 by GliouCNR©70).
+; Modifié le 2026-12-07 by GliouCNR©70 - touche V de l'Oric - vélocité OUI ou
+; NON. Avec NON, toutes les notes jouent au volume 15 - pour l'Akai LPK25, qui
+; envoie souvent des vélocités très basses (1 à 30, volume AY 1 à 9) dès qu'on
+; joue un peu doucement. OUI au démarrage (nuances du KeyStep, du reface DX).
+; Modifié le 2026-12-07 by GliouCNR©70 - vrai nom du clavier. La LOCI
+; (firmware MIDI) et Oricutron répondent aussi à la demande d'identité par
+; F0 7D 4E 4F 4D nom F7 (NOM, puis le nom USB ou macOS du clavier, comme
+; Logic l'affiche). Ce nom passe avant les tables, qui restent pour les
+; anciens firmwares.
 ; Attention avec xa - un deux-points est un séparateur, même dans un commentaire.
 
 ACIA    = $0380          ; ACIA de la LOCI (Oricutron - serial_address = $380)
@@ -83,6 +103,11 @@ ACTL    = ACIA+3         ; contrôle
 AY      = $F590          ; WriteToAY de la ROM - A = registre, X = valeur
 SCREEN  = $BB80
 KEY     = $02DF          ; dernière touche lue par la ROM (bit 7 = nouvelle touche)
+TENUE   = $0208          ; touche tenue (bit 7 = 1), $38 = aucune
+T_HAUT  = $9E            ; E - roue Pitch vers le haut
+T_BAS   = $B9            ; D - roue Pitch vers le bas
+T_PLUS  = $91            ; R - roue Mod, plus
+T_MOINS = $99            ; F - roue Mod, moins
 FLAGS   = $026A          ; bit 0 = curseur affiché, bit 3 = pas de bip des touches
 T2L     = $0308          ; VIA - timer 2, octet bas
 T2H     = $0309          ; VIA - timer 2, octet haut (l'écrire le relance)
@@ -109,14 +134,18 @@ start   lda FLAGS
         sta attente+1
         sta manque
         sta nomok
+        sta nomusb
         sta bendv
         sta modv
         sta phase
         sta pending
+        sta pclav
         lda #80                ; décalage 0
         sta oidx
         lda #15                ; volume général plein
         sta vgen
+        lda #1                 ; vélocité OUI
+        sta velo
         lda #$FF               ; force le premier affichage des roues
         sta bend_vu
         sta mod_vu
@@ -127,6 +156,7 @@ start   lda FLAGS
         jsr efface
         jsr textes
         jsr aff_vol
+        jsr aff_velo
 
 ; --- ACIA - 19200 bauds, 8 bits, horloge interne ; DTR actif, sans interruption
         sta ASTAT              ; remise à zéro (n'importe quelle valeur)
@@ -157,8 +187,16 @@ boucle  lda KEY
 b_fl    cmp #8                 ; flèches - volume général
         bcc b_att
         cmp #12
-        bcs b_att
+        bcs b_v
         jsr fleche
+        jmp b_att
+b_v     and #$DF               ; V ou v - vélocité OUI ou NON
+        cmp #"V"
+        bne b_att
+        lda velo
+        eor #1
+        sta velo
+        jsr aff_velo
 b_att   lda ASTAT              ; DSR a changé ? clavier branché ou retiré
         and #$40
         cmp dsr
@@ -219,6 +257,7 @@ top     lda #<TOP              ; relance le timer (efface le drapeau)
         sta T2L
         lda #>TOP
         sta T2H
+        jsr roues              ; touches E D R F de l'Oric
         inc phase
         lda phase
         and #15
@@ -249,6 +288,72 @@ tp2     lda modv
         sta mod_vu
         jmp aff_mod
 tp3     rts
+
+; --- Roues au clavier de l'Oric - touche tenue en $0208 ---------------------
+; La roue Pitch est comptée de 0 à 127 (bendv + 64, milieu 64) le temps du
+; calcul - 4 pas par top avec E ou D, retour de 8 pas par top touche lâchée.
+roues   lda TENUE
+        cmp #T_HAUT
+        beq r_haut
+        cmp #T_BAS
+        beq r_bas
+        lda pclav              ; touche lâchée - retour au milieu
+        beq r_mod
+        lda bendv
+        clc
+        adc #64
+        cmp #64+8+1            ; au-dessus du milieu + 8
+        bcs r_desc
+        cmp #64-8              ; au-dessous du milieu - 8
+        bcc r_mont
+        lda #0                 ; tout près - au milieu, fini
+        sta pclav
+        sta bendv
+        jmp r_mod
+r_desc  sbc #8                 ; (retenue à 1)
+        jmp r_fin
+r_mont  adc #8                 ; (retenue à 0)
+        jmp r_fin
+r_haut  lda #1
+        sta pclav
+        lda bendv
+        clc
+        adc #64+4
+        cmp #128
+        bcc r_fin
+        lda #127
+        bne r_fin
+r_bas   lda #1
+        sta pclav
+        lda bendv
+        clc
+        adc #64
+        sec
+        sbc #4
+        bcs r_fin
+        lda #0
+r_fin   sec
+        sbc #64
+        sta bendv
+r_mod   lda TENUE
+        cmp #T_PLUS
+        bne r_s
+        lda modv               ; R - plus de modulation, 127 au plus
+        clc
+        adc #2
+        bpl r_m
+        lda #127
+r_m     sta modv
+        rts
+r_s     cmp #T_MOINS
+        bne r_rien
+        lda modv               ; F - moins de modulation, 0 au moins
+        sec
+        sbc #2
+        bcs r_m
+        lda #0
+        beq r_m
+r_rien  rts
 
 ; --- Période d'une voix (X), avec le décalage - période x facteur / 1024 ----
 per_voix stx voix_p
@@ -390,7 +495,7 @@ fin     rts
 donnee  ldx insx               ; dans un SysEx - on range l'octet
         beq pas_sx
         ldx sxlen
-        cpx #16
+        cpx #40
         bcs fin
         sta sxbuf,x
         inc sxlen
@@ -418,6 +523,8 @@ raz     lda #0
         sec
         sbc #64
         sta bendv
+        lda #0                 ; la vraie roue reprend la main
+        sta pclav
         rts
 pas_e0  cmp #$C0
         bcs pas_note           ; C0, D0, F0 - rien à jouer
@@ -442,7 +549,7 @@ mod_ok  lda d2
 pas_mod cmp #120               ; contrôleur 120 ou 123 - tout se tait
         beq tout_off
         cmp #123
-        bne fin
+        bne pas_note           ; (fin est trop loin depuis le 2026-12-07)
 tout_off jmp silence
 pas_note rts
 
@@ -479,9 +586,12 @@ voix_ok stx voix
         inc horloge
         lda horloge
         sta vage,x
+        lda #15                ; vélocité NON - volume plein
+        ldy velo
+        beq vel_non
         ldy d2                 ; volume selon la vélocité (table vel_vol,
         lda vel_vol,y          ; modifié le 2026-12-06 by GliouCNR©70)
-        sta vvol,x
+vel_non sta vvol,x
         jsr per_voix           ; période, avec roue Pitch et vibrato
         ldx voix
         jsr vol_voix           ; volume, avec le volume général
@@ -537,6 +647,21 @@ av2     sta ROW(18)+10,x
         cpx #15
         bne av1
         rts
+
+; Vélocité OUI ou NON, en ROW(22).
+aff_velo ldx #2
+        lda velo
+        beq avl1
+        ldx #5
+avl1    ldy #2
+avl2    lda x_ouinon,x
+        sta ROW(22)+18,y
+        dex
+        dey
+        bpl avl2
+        rts
+
+x_ouinon .asc "NONOUI"
 
 ; --- Note relâchée -----------------------------------------------------------
 note_off ldx #2
@@ -598,6 +723,7 @@ qu1     lda manque             ; non
 ; AUCUN CLAVIER affiché, et silence
 aucun   lda #0
         sta nomok
+        sta nomusb
         jsr silence
         lda #<x_aucun
         sta ec1+1
@@ -635,7 +761,37 @@ req_id  .byt $F0, $7E, $7F, $06, $01, $F7   ; à tous les appareils
 ; --- Réponse d'identité (sxbuf = les octets après F0, sans F7) ---------------
 ;   7E dd 06 02 fabricant(1 ou 3 octets) famille(2) modèle(2) version(4)
 analyse lda sxbuf
-        cmp #$7E
+        cmp #$7D               ; nom envoyé par la LOCI ou Oricutron ?
+        bne an_id
+        lda sxbuf+1            ; 4E 4F 4D = NOM
+        cmp #$4E
+        bne an_non
+        lda sxbuf+2
+        cmp #$4F
+        bne an_non
+        lda sxbuf+3
+        cmp #$4D
+        bne an_non
+        lda sxlen
+        cmp #5
+        bcc an_non
+        lda #1
+        sta ident
+        sta nomok
+        sta nomusb
+        jsr nom_eff
+        ldx #4                 ; le nom, colonnes 11 à 39
+        ldy #11
+an_nm   lda sxbuf,x
+        sta ROW(4),y
+        inx
+        iny
+        cpx sxlen
+        beq an_nf
+        cpy #40
+        bne an_nm
+an_nf   rts
+an_id   cmp #$7E               ; réponse d'identité ?
         bne an_non
         lda sxbuf+2
         cmp #$06
@@ -668,7 +824,10 @@ an3     lda sxbuf,x
         bne an3
         lda #1
         sta ident
-        ; même clavier que celui affiché ? alors rien à réécrire
+        lda nomusb             ; le vrai nom est déjà affiché ?
+        beq an_tb
+        rts
+an_tb   ; même clavier que celui affiché ? alors rien à réécrire
         lda nomok
         beq an5
         ldx #6
@@ -686,85 +845,17 @@ an7     lda m0,x
         lda #1
         sta nomok
         jsr nom_eff
-        ; fabricant connu ?
-        ldx #0
-fb1     lda fabricants,x
-        cmp #$FF               ; fin de la table
-        beq fb_inc
-        cmp m0
-        bne fb_suiv
-        lda fabricants+1,x
-        cmp m1
-        bne fb_suiv
-        lda fabricants+2,x
-        cmp m2
-        bne fb_suiv
-        lda fabricants+3,x     ; trouvé - écris son nom
-        sta ec1+1
-        lda fabricants+4,x
-        sta ec1+2
+        ; les codes en hexa (fabricant, famille, modèle) - plus de tables des
+        ; noms depuis le 2026-12-07 by GliouCNR©70, le vrai nom vient de la LOCI
         ldy #11
-        jsr ecris
-        jmp modele
-fb_suiv txa
-        clc
-        adc #5
-        tax
-        bne fb1
-fb_inc  ldy #11                ; inconnu - les codes
-        lda m0
-        jsr hex4
-        lda m1
-        jsr hex4
-        lda m2
-        jsr hex4
-        ; modèle connu ?
-modele  iny
-        sty col
         ldx #0
-mo1     lda modeles,x
-        cmp #$FF
-        beq mo_inc
-        cmp m0
-        bne mo_suiv
-        lda modeles+1,x
-        cmp m1
-        bne mo_suiv
-        lda modeles+2,x
-        cmp m2
-        bne mo_suiv
-        lda modeles+3,x
-        cmp fam
-        bne mo_suiv
-        lda modeles+4,x
-        cmp fam+1
-        bne mo_suiv
-        lda modeles+5,x
-        cmp fam+2
-        bne mo_suiv
-        lda modeles+6,x
-        cmp fam+3
-        bne mo_suiv
-        lda modeles+7,x
-        sta ec1+1
-        lda modeles+8,x
-        sta ec1+2
-        ldy col
-        jmp ecris
-mo_suiv txa
-        clc
-        adc #9
-        tax
-        bne mo1
-mo_inc  ldy col                ; inconnu - famille et modèle en hexa
-        ldx #0
-mo2     stx col
-        lda fam,x
+an8     stx col
+        lda m0,x               ; m0 m1 m2 fam se suivent en mémoire
         jsr hex4
         ldx col
         inx
-        cpx #4
-        bne mo2
+        cpx #7
+        bne an8
 an_fin  rts
 
 ; Efface la place du nom (ROW(4), colonnes 11 à 39).
@@ -808,62 +899,6 @@ hex4    pha
         iny
         iny
         rts
-
-; Fabricants - code (3 octets, 2e et 3e à 0 pour un code sur 1 octet), texte
-fabricants
-        .byt $00, $20, $6B
-        .word f_arturia
-        .byt $00, $20, $29
-        .word f_novation
-        .byt $00, $21, $09
-        .word f_ni
-        .byt $00, $20, $32
-        .word f_behringer
-        .byt $00, $20, $3C
-        .word f_elektron
-        .byt $41, 0, 0
-        .word f_roland
-        .byt $42, 0, 0
-        .word f_korg
-        .byt $43, 0, 0
-        .word f_yamaha
-        .byt $44, 0, 0
-        .word f_casio
-        .byt $47, 0, 0
-        .word f_akai
-        .byt $40, 0, 0
-        .word f_kawai
-        .byt $01, 0, 0
-        .word f_sequential
-        .byt $04, 0, 0
-        .word f_moog
-        .byt $FF
-
-; Modèles - fabricant (3), famille (2), modèle (2), texte
-modeles .byt $00, $20, $6B, $02, $00, $08, $00
-        .word m_keystep32
-        .byt $47, $00, $00, $3E, $00, $19, $00  ; ajouté le 2026-12-06 by GliouCNR©70
-        .word m_lpk25w
-        .byt $43, $00, $00, $00, $41, $53, $06  ; ajouté le 2026-12-06 by GliouCNR©70
-        .word m_refacedx
-        .byt $FF
-
-f_arturia    .asc "ARTURIA", 0
-f_novation   .asc "NOVATION", 0
-f_ni         .asc "NATIVE INSTRUMENTS", 0
-f_behringer  .asc "BEHRINGER", 0
-f_elektron   .asc "ELEKTRON", 0
-f_roland     .asc "ROLAND", 0
-f_korg       .asc "KORG", 0
-f_yamaha     .asc "YAMAHA", 0
-f_casio      .asc "CASIO", 0
-f_akai       .asc "AKAI", 0
-f_kawai      .asc "KAWAI", 0
-f_sequential .asc "SEQUENTIAL", 0
-f_moog       .asc "MOOG", 0
-m_keystep32  .asc "KEYSTEP 32", 0
-m_lpk25w     .asc "LPK25 WIRELESS", 0
-m_refacedx   .asc "REFACE DX", 0
 
 ; --- Affichage d'une voix (X) - nom de la note, octave, barre de volume -------
 affiche ldy voff,x             ; Y = décalage de la ligne de la voix
@@ -990,6 +1025,10 @@ tab_textes
         .word ROW(18)+3, x_volume
         .word ROW(20)+0, a_info
         .word ROW(20)+3, x_sortie
+        .word ROW(21)+0, a_info
+        .word ROW(21)+3, x_roues
+        .word ROW(22)+0, a_info
+        .word ROW(22)+3, x_velo
         .word 0, 0
 
 a_titre .byt 16, 3, 0          ; papier noir, encre jaune
@@ -1008,6 +1047,8 @@ x_mod   .asc "MOD", 0
 x_msg   .asc "DERNIER MESSAGE MIDI", 0
 x_volume .asc "VOLUME", 0
 x_sortie .asc "FLECHES - VOLUME   ESC - SORTIR", 0
+x_roues .asc "E/D - PITCH        R/F - MOD", 0
+x_velo  .asc "V - VELOCITE", 0
 
 chiffres .asc "0123456789ABCDEF"
 voff    .byt 0, 80, 160        ; lignes 6, 8 et 10
@@ -1021,6 +1062,7 @@ voix    .byt 0
 reg     .byt 0
 n       .byt 0
 horloge .byt 0                 ; compte les notes, pour trouver la plus ancienne
+velo    .byt 1                 ; 1 = vélocité OUI (touche V)
 vgen    .byt 15                ; volume général, 0 à 15 (flèches)
 bendv   .byt 0                 ; roue Pitch, -64 à +63
 modv    .byt 0                 ; roue Mod, 0 à 127
@@ -1029,6 +1071,7 @@ oidx    .byt 80                ; décalage de hauteur + 80 (index de fac_lo)
 pending .byt 0                 ; voix à remettre à la bonne hauteur (bits 0-2)
 bend_vu .byt 0                 ; roues affichées
 mod_vu  .byt 0
+pclav   .byt 0                 ; 1 = la roue Pitch vient des touches E et D
 voix_p  .byt 0
 ma      .byt 0, 0              ; multiplication
 mb      .byt 0, 0
@@ -1041,7 +1084,8 @@ vvol    .byt 0, 0, 0           ; volume de chaque voix
 vage    .byt 0, 0, 0           ; « heure » du début de la note
 insx    .byt 0                 ; 1 = dans un SysEx (après F0)
 sxlen   .byt 0                 ; octets du SysEx rangés
-sxbuf   .dsb 16, 0             ; le SysEx (sans F0 ni F7)
+sxbuf   .dsb 40, 0             ; le SysEx (sans F0 ni F7), 40 pour le nom
+nomusb  .byt 0                 ; 1 = le nom vient de la LOCI ou d Oricutron
 ident   .byt 0                 ; 1 = un clavier a répondu à la dernière demande
 manque  .byt 0                 ; demandes restées sans réponse (2 au plus)
 nomok   .byt 0                 ; 1 = un nom de clavier est affiché

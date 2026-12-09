@@ -12,6 +12,12 @@
 *Modifié le 2026-12-07 by GliouCNR©70 — vidéo d'une mélodie jouée à deux claviers*
 *Modifié le 2026-12-07 by GliouCNR©70 — joue sur un vrai Oric avec la LOCI ; bip des touches coupé*
 *Modifié le 2026-12-07 by GliouCNR©70 — avec la LOCI, clavier branché ou retiré vu tout de suite (ligne DSR)*
+*Modifié le 2026-12-07 by GliouCNR©70 — aussi une version en C (dossier `c/`)*
+*Modifié le 2026-12-07 by GliouCNR©70 — roues Pitch et Mod aussi aux touches E, D, R, F de l'Oric (claviers sans roues)*
+*Modifié le 2026-12-07 by GliouCNR©70 — touche V : vélocité OUI ou NON*
+*Modifié le 2026-12-07 by GliouCNR©70 — modèle Akai LPK25 retiré de la table des noms*
+*Modifié le 2026-12-07 by GliouCNR©70 — vrai nom du clavier, donné par la LOCI ou Oricutron*
+*Modifié le 2026-12-07 by GliouCNR©70 — tables des fabricants et des modèles retirées*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -77,6 +83,7 @@ l'ACIA que la **LOCI** imite déjà sur le bus d'extension de l'Oric.
 | `clavier-midi.tap` | la cassette, prête à charger (démarre toute seule) |
 | `clavier-midi.dsk` | la disquette Sedoric 4.11 qui lance le programme au démarrage (fabriquée par `faire.sh`, pas gardée dans git : 1 Mo) |
 | `captures/` | capture d'écran prise dans Oricutron |
+| `c/` | le même programme écrit en C (cc65), avec en plus les pistes en boucle : voir [`c/README.md`](c/README.md) |
 
 ## Construire
 
@@ -126,11 +133,18 @@ F0 7E 7F 06 02  00 20 6B  02 00  08 00  1C 00 01 01  F7
                 Arturia   famille modèle version
 ```
 
-Le programme cherche le fabricant puis le modèle dans ses tables
+**Tables retirées le 2026-12-07 by GliouCNR©70.** Le programme est distribué
+avec le firmware « MIDI nom » de la LOCI, qui donne le vrai nom du clavier
+(voir plus bas). Sans ce nom, il écrit maintenant les 7 codes de la réponse
+en hexadécimal, par exemple `CLAVIER 47 00 00 3E 00 19 00`. Le texte qui suit
+décrit les anciennes tables.
+
+Le programme cherchait le fabricant puis le modèle dans ses tables
 (`fabricants` et `modeles` à la fin de `clavier-midi.s`) et écrit
-`CLAVIER ARTURIA KEYSTEP 32`. Modèles connus : Arturia KeyStep 32, Akai LPK25 Wireless
-(réponse `47 3E 00 19 00`) et Yamaha reface DX (réponse `43 00 41 53 06`),
-relevées le 2026-12-06.
+`CLAVIER ARTURIA KEYSTEP 32`. Modèles connus : Arturia KeyStep 32 et Yamaha
+reface DX (réponse `43 00 41 53 06`), relevées le 2026-12-06. L'Akai LPK25
+Wireless (réponse `47 3E 00 19 00`) a été retiré de la table le 2026-12-07 by
+GliouCNR©70 : il s'affiche `AKAI 3E 00 19 00`.
 
 La demande part en fait **deux fois** : à tous les appareils (`F0 7E 7F 06 01
 F7`), puis à l'appareil 0 (`F0 7E 00 06 01 F7`). Le Yamaha reface DX ne répond
@@ -167,6 +181,37 @@ après le démarrage, débranché, puis rebranché.
 Il faut donc que l'ACIA sache aussi **envoyer** du MIDI : dans Oricutron, les
 octets écrits par l'Oric partent vers tous les claviers du Mac.
 
+### Le vrai nom, donné par la LOCI ou Oricutron
+
+*Ajouté le 2026-12-07 by GliouCNR©70*
+
+Les tables ne connaissent que quelques claviers. Logic Pro, lui, ne garde
+pas de liste : il affiche le nom que le clavier donne de lui-même quand on
+le branche en USB (ses chaînes « fabricant » et « produit »). Le programme
+fait maintenant pareil, grâce à la LOCI ou à Oricutron :
+
+- Quand l'Oric envoie la demande d'identité, la LOCI (firmware MIDI du
+  2026-12-07, fichier `loci-firmware-0.3.1-midi-nom-20261207.uf2`) ajoute à
+  la réponse un message à elle :
+  `F0 7D 4E 4F 4D <nom en ASCII> F7`. `7D` est le code de fabricant réservé
+  aux usages non commerciaux, et `4E 4F 4D` s'écrit `NOM`.
+- Oricutron fait la même chose, avec le nom que macOS donne au clavier.
+- Le nom est mis en majuscules, sans accents, et coupé à 29 lettres, la
+  place qu'il y a sur la ligne. Exemple : `AKAI LPK25 WIRELESS`.
+- Ce nom passe **avant** la réponse d'identité. Avec un ancien firmware de
+  la LOCI, le message n'arrive pas, et le programme écrit les codes en
+  hexadécimal (les tables des noms ont été retirées le 2026-12-07 by
+  GliouCNR©70).
+- Un clavier sans entrée MIDI, qui ne peut pas répondre à la demande, a
+  quand même son nom.
+
+Essayé le 2026-12-07 dans Oricutron, avec l'Akai LPK25 Wireless branché sur
+le Mac. La version assembleur comme la version C affichent
+`AKAI LPK25 WIRELESS`, alors que l'Akai n'est plus dans la table.
+Essayé aussi le 2026-12-07 sur le vrai Oric, avec la LOCI et le firmware
+`loci-firmware-0.3.1-midi-nom-20261207.uf2` : l'Akai LPK25 Wireless
+s'affiche bien.
+
 ## Ce que comprend le programme
 
 | Message MIDI | Effet |
@@ -178,6 +223,7 @@ octets écrits par l'Oric partent vers tous les claviers du Mac.
 | `Bn 0A valeur` | pareil : la roue de modulation du KeyStep 32 envoie le contrôleur 10 (relevé le 2026-12-06), pas le 1 |
 | `Bn 120` / `Bn 123` | tout se tait (All Sound Off / All Notes Off) |
 | `F0 7E dd 06 02 … F7` | réponse d'identité : nom du clavier |
+| `F0 7D 4E 4F 4D … F7` | vrai nom du clavier, envoyé par la LOCI ou Oricutron (passe avant les tables) |
 | tout le reste | ignoré (horloge `F8` du KeyStep, molettes, SysEx…) |
 
 - **Tous les canaux** MIDI sont joués.
@@ -241,6 +287,80 @@ sur une échelle dont le milieu est `!`, et une barre.
 Essayé le 2026-12-06 : le calcul de `per_voix` refait en Python (la 440 Hz
 donne 494 Hz à +2 demi-tons, 392 Hz à -2), et dans Oricutron les deux roues
 envoyées par un petit programme du Mac s'affichent.
+
+## La vélocité (touche V de l'Oric)
+
+*Ajouté le 2026-12-07 by GliouCNR©70*
+
+La touche **V** de l'Oric allume ou éteint la vélocité. L'écran montre
+`V - VELOCITE   OUI` ou `NON`.
+
+- **OUI** (au démarrage) : le volume de chaque note suit la force de la
+  frappe (table `vel_vol`). Les nuances du KeyStep et du reface DX restent.
+- **NON** : toutes les notes jouent au volume 15. C'est le bon réglage pour
+  l'**Akai LPK25**, qui envoie souvent des vélocités très basses dès qu'on
+  joue un peu doucement. Ses notes sortaient alors presque muettes :
+
+| Vélocité | Volume AY (sur 15) |
+|---|---|
+| 1 | 1 |
+| 30 | 9 |
+| 50 | 10 |
+| 76 | 12 |
+| 127 | 15 |
+
+Le changement vaut pour les notes jouées ensuite. Le volume général (les
+flèches) s'applique toujours par-dessus.
+
+Relevé le 2026-12-07 sur l'Akai LPK25 Wireless : `90 30 01`, `90 34 01`,
+`90 3C 1E`… Essayé dans Oricutron : une note de vélocité 1 donne une case,
+puis 15 cases après V.
+
+## Les roues au clavier de l'Oric (E, D, R, F)
+
+*Ajouté le 2026-12-07 by GliouCNR©70*
+*Modifié le 2026-12-07 by GliouCNR©70 — touches E, D, R, F au lieu de Q, A, W, S (AZERTY)*
+
+Pour les claviers MIDI sans roues, comme l'Akai LPK25, quatre touches de
+l'Oric jouent le rôle des roues :
+
+| Touche tenue | Effet |
+|---|---|
+| **E** | roue Pitch vers le haut (+2 demi-tons au bout de 0,16 s) |
+| **D** | roue Pitch vers le bas (-2 demi-tons) |
+| **R** | plus de vibrato (roue Mod au maximum en 0,64 s) |
+| **F** | moins de vibrato |
+
+- **Pitch** : quand on lâche E ou D, la hauteur **revient au milieu**
+  toute seule, en moins d'une seconde, comme une vraie roue Pitch à ressort.
+- **Mod** : la modulation **reste** là où on l'a laissée, comme une vraie
+  roue Mod. On la ramène à zéro en tenant F.
+- **Avec un clavier qui a des roues** (KeyStep, reface DX), les deux
+  marchent : la vraie roue Pitch reprend la main dès qu'elle bouge.
+- On joue les notes d'une main sur le clavier MIDI, et les roues de l'autre
+  main sur l'Oric. Une seule touche de roue à la fois : la ROM ne retient que
+  la dernière touche tenue.
+
+**Pourquoi E, D, R, F** : ces touches sont à la même place en QWERTY et en
+AZERTY. Les premières touches choisies, Q, A, W et S, ne marchaient pas sur
+un Mac AZERTY avec Oricutron. Oricutron y envoie les touches **par
+position**, donc la touche W du Mac arrive comme le Z de l'Oric, et A et Q
+sont échangées.
+
+Le programme lit la touche **tenue** en `$0208`. La ROM de l'Atmos l'y
+range à chaque lecture du clavier : bit 7 = 1 et le code de la touche dans
+la matrice, ou `$38` s'il n'y a aucune touche. Les codes `$9E` (E), `$B9` (D),
+`$91` (R) et `$99` (F) viennent de la table de la ROM 1.1 en `$FF78`. La
+lecture se fait à chaque top de 10 ms.
+
+Essayé le 2026-12-07 dans Oricutron (version assembleur) :
+
+- roue Pitch MIDI à -6 cases, E tenue : la barre revient au milieu ;
+- roue au bout, D tenue : pareil ;
+- R fait monter la barre MOD et elle reste ;
+- F la fait redescendre à zéro.
+
+Pas encore essayé sur le vrai Oric.
 
 ## La LOCI
 
