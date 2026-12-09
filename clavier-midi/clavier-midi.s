@@ -89,7 +89,7 @@
 ; joue un peu doucement. OUI au démarrage (nuances du KeyStep, du reface DX).
 ; Modifié le 2026-12-07 by GliouCNR©70 - vrai nom du clavier. La LOCI
 ; (firmware MIDI) et Oricutron répondent aussi à la demande d'identité par
-; F0 7D 4E 4F 4D nom F7 (NOM, puis le nom USB ou macOS du clavier, comme
+; F0 7D 4E 41 4D 45 nom F7 (NAME, puis le nom USB ou macOS du clavier, comme
 ; Logic l'affiche). Ce nom passe avant les tables, qui restent pour les
 ; anciens firmwares.
 ; Attention avec xa - un deux-points est un séparateur, même dans un commentaire.
@@ -763,24 +763,27 @@ req_id  .byt $F0, $7E, $7F, $06, $01, $F7   ; à tous les appareils
 analyse lda sxbuf
         cmp #$7D               ; nom envoyé par la LOCI ou Oricutron ?
         bne an_id
-        lda sxbuf+1            ; 4E 4F 4D = NOM
-        cmp #$4E
+        lda sxbuf+1            ; 4E 41 4D 45 = NAME (d abord NOM,
+        cmp #$4E               ; modifié le 2026-12-09 by GliouCNR©70)
         bne an_non
         lda sxbuf+2
-        cmp #$4F
+        cmp #$41
         bne an_non
         lda sxbuf+3
         cmp #$4D
         bne an_non
+        lda sxbuf+4
+        cmp #$45
+        bne an_non
         lda sxlen
-        cmp #5
+        cmp #6
         bcc an_non
         lda #1
         sta ident
         sta nomok
         sta nomusb
         jsr nom_eff
-        ldx #4                 ; le nom, colonnes 11 à 39
+        ldx #5                 ; le nom, colonnes 11 à 39
         ldy #11
 an_nm   lda sxbuf,x
         sta ROW(4),y

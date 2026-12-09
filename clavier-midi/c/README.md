@@ -1,8 +1,11 @@
 # Clavier MIDI Oric, version C (cc65)
 
+*[English version: README.en.md](README.en.md)*
+
 *Créé le 2026-12-07 by GliouCNR©70*
 *Modifié le 2026-12-07 by GliouCNR©70 — pistes en boucle (séquences de 16 pas), seulement dans la version C pour l'instant*
 *Modifié le 2026-12-07 by GliouCNR©70 — vrai nom du clavier, donné par la LOCI ou Oricutron (voir le README du dossier parent)*
+*Modifié le 2026-12-09 by GliouCNR©70 — message NAME au lieu de NOM ; version anglaise README.en.md*
 *Modifié le 2026-12-07 by GliouCNR©70 — tables des fabricants et des modèles retirées (sans le vrai nom : codes en hexa)*
 *Modifié le 2026-12-07 by GliouCNR©70 — chargé en `$0800` et relancé par `CALL#800`, comme la version assembleur (la cassette de cc65 ne marchait pas sur le vrai Oric)*
 

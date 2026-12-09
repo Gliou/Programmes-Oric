@@ -31,7 +31,8 @@
 **
 ** Modifié le 2026-12-07 by GliouCNR©70 - vrai nom du clavier : la LOCI
 ** (firmware MIDI) et Oricutron répondent aussi à la demande d'identité par
-** F0 7D 4E 4F 4D <nom> F7 ("NOM", avec le nom USB ou macOS du clavier, comme
+** F0 7D 4E 41 4D 45 <nom> F7 ("NAME" - d'abord "NOM", modifié le 2026-12-09
+** by GliouCNR©70 - avec le nom USB ou macOS du clavier, comme
 ** Logic l'affiche). Ce nom passe avant les tables, qui restent pour les
 ** anciens firmwares.
 ** Avec NON, toutes les notes jouent au volume 15 - pour l'Akai LPK25, qui
@@ -572,15 +573,16 @@ static void analyse(void)
 {
     unsigned char i, x;
     unsigned char *p;
-    /* Nom envoyé par la LOCI ou Oricutron : 7D 'N' 'O' 'M' nom */
-    if (sxbuf[0] == 0x7D && sxbuf[1] == 'N' && sxbuf[2] == 'O' && sxbuf[3] == 'M') {
-        if (sxlen <= 4) return;
+    /* Nom envoyé par la LOCI ou Oricutron : 7D 'N' 'A' 'M' 'E' nom */
+    if (sxbuf[0] == 0x7D && sxbuf[1] == 'N' && sxbuf[2] == 'A' &&
+        sxbuf[3] == 'M' && sxbuf[4] == 'E') {
+        if (sxlen <= 5) return;
         ident = 1;
         nomok = 1;
         nomusb = 1;
         nom_eff();
         p = LIGNE(4) + 11;
-        for (i = 4; i < sxlen && i < 4 + 29; ++i) *p++ = sxbuf[i];
+        for (i = 5; i < sxlen && i < 5 + 29; ++i) *p++ = sxbuf[i];
         return;
     }
     if (sxbuf[0] != 0x7E || sxbuf[2] != 0x06 || sxbuf[3] != 0x02) return;

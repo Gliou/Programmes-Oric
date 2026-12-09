@@ -1,5 +1,7 @@
 # Clavier MIDI Oric — jouer sur l'Oric avec un Arturia KeyStep
 
+*[English version: README.en.md](README.en.md)*
+
 *Créé le 2026-12-06 by GliouCNR©70*
 *Modifié le 2026-12-06 by GliouCNR©70 — nom du clavier connecté (demande d'identité MIDI)*
 *Modifié le 2026-12-06 by GliouCNR©70 — volume des accords équilibré (table vélocité → volume AY)*
@@ -18,6 +20,7 @@
 *Modifié le 2026-12-07 by GliouCNR©70 — modèle Akai LPK25 retiré de la table des noms*
 *Modifié le 2026-12-07 by GliouCNR©70 — vrai nom du clavier, donné par la LOCI ou Oricutron*
 *Modifié le 2026-12-07 by GliouCNR©70 — tables des fabricants et des modèles retirées*
+*Modifié le 2026-12-09 by GliouCNR©70 — message NAME au lieu de NOM ; version anglaise README.en.md*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -134,7 +137,7 @@ F0 7E 7F 06 02  00 20 6B  02 00  08 00  1C 00 01 01  F7
 ```
 
 **Tables retirées le 2026-12-07 by GliouCNR©70.** Le programme est distribué
-avec le firmware « MIDI nom » de la LOCI, qui donne le vrai nom du clavier
+avec le firmware « MIDI name » de la LOCI, qui donne le vrai nom du clavier
 (voir plus bas). Sans ce nom, il écrit maintenant les 7 codes de la réponse
 en hexadécimal, par exemple `CLAVIER 47 00 00 3E 00 19 00`. Le texte qui suit
 décrit les anciennes tables.
@@ -191,10 +194,13 @@ le branche en USB (ses chaînes « fabricant » et « produit »). Le programme
 fait maintenant pareil, grâce à la LOCI ou à Oricutron :
 
 - Quand l'Oric envoie la demande d'identité, la LOCI (firmware MIDI du
-  2026-12-07, fichier `loci-firmware-0.3.1-midi-nom-20261207.uf2`) ajoute à
+  2026-12-09, fichier `loci-firmware-0.3.1-midi-name-20261209.uf2`) ajoute à
   la réponse un message à elle :
-  `F0 7D 4E 4F 4D <nom en ASCII> F7`. `7D` est le code de fabricant réservé
-  aux usages non commerciaux, et `4E 4F 4D` s'écrit `NOM`.
+  `F0 7D 4E 41 4D 45 <nom en ASCII> F7`. `7D` est le code de fabricant
+  réservé aux usages non commerciaux, et `4E 41 4D 45` s'écrit `NAME`.
+  (Jusqu'au 2026-12-09, c'était `NOM`, `4E 4F 4D` : changé en anglais pour
+  l'auteur de la LOCI. Le firmware `…-midi-nom-20261207.uf2` n'est donc plus
+  reconnu, il faut flasher le nouveau.)
 - Oricutron fait la même chose, avec le nom que macOS donne au clavier.
 - Le nom est mis en majuscules, sans accents, et coupé à 29 lettres, la
   place qu'il y a sur la ligne. Exemple : `AKAI LPK25 WIRELESS`.
@@ -208,9 +214,10 @@ fait maintenant pareil, grâce à la LOCI ou à Oricutron :
 Essayé le 2026-12-07 dans Oricutron, avec l'Akai LPK25 Wireless branché sur
 le Mac. La version assembleur comme la version C affichent
 `AKAI LPK25 WIRELESS`, alors que l'Akai n'est plus dans la table.
-Essayé aussi le 2026-12-07 sur le vrai Oric, avec la LOCI et le firmware
-`loci-firmware-0.3.1-midi-nom-20261207.uf2` : l'Akai LPK25 Wireless
-s'affiche bien.
+Essayé aussi le 2026-12-08 sur le vrai Oric, avec la LOCI et le firmware
+`loci-firmware-0.3.1-midi-nom-20261207.uf2` (message `NOM`) : l'Akai LPK25
+Wireless s'affiche bien. Le message `NAME` a été essayé le 2026-12-09 dans
+Oricutron (asm et C) avec un clavier MIDI virtuel : `CLAVIER ESSAI 25`.
 
 ## Ce que comprend le programme
 
@@ -223,7 +230,7 @@ s'affiche bien.
 | `Bn 0A valeur` | pareil : la roue de modulation du KeyStep 32 envoie le contrôleur 10 (relevé le 2026-12-06), pas le 1 |
 | `Bn 120` / `Bn 123` | tout se tait (All Sound Off / All Notes Off) |
 | `F0 7E dd 06 02 … F7` | réponse d'identité : nom du clavier |
-| `F0 7D 4E 4F 4D … F7` | vrai nom du clavier, envoyé par la LOCI ou Oricutron (passe avant les tables) |
+| `F0 7D 4E 41 4D 45 … F7` | vrai nom du clavier (`NAME`), envoyé par la LOCI ou Oricutron (passe avant la réponse d'identité) |
 | tout le reste | ignoré (horloge `F8` du KeyStep, molettes, SysEx…) |
 
 - **Tous les canaux** MIDI sont joués.
@@ -366,13 +373,15 @@ Pas encore essayé sur le vrai Oric.
 
 Le firmware de la LOCI est libre (BSD) : https://github.com/sodiumlb/loci-firmware.
 Il gérait claviers, souris, clés et liaisons série USB, pas le MIDI. La
-branche `midi` de sa copie locale (`ORIC/LOCI/loci-firmware`) y ajoute le
-pilote https://github.com/rppicomidi/usb_midi_host (MIT) : sans modem USB
-branché, l'ACIA imitée en `$0380` se relie au premier clavier USB-MIDI.
-Tout est expliqué dans `ORIC/LOCI/loci-firmware/MIDI.md` (flasher, revenir
-au firmware d'origine, recompiler).
+branche `midi` du fork https://github.com/Gliou/loci-firmware/tree/midi y
+ajoute le pilote https://github.com/rppicomidi/usb_midi_host (MIT) : sans
+modem USB branché, l'ACIA imitée en `$0380` se relie au premier clavier
+USB-MIDI. Tout est expliqué dans `MIDI.fr.md` (en français) et `MIDI.md`
+(en anglais) de cette branche : flasher, revenir au firmware d'origine,
+recompiler.
 
-- `ORIC/LOCI/loci-firmware-0.3.1-midi-20261207.uf2` : le firmware MIDI ;
+- `ORIC/LOCI/loci-firmware-0.3.1-midi-name-20261209.uf2` : le firmware MIDI,
+  avec le nom du clavier (sur le Mac, pas encore publié) ;
 - `ORIC/LOCI/loci-firmware-0.3.1-0.3.0-20250427.uf2` : celui d'origine, pour
   remettre la LOCI comme avant à tout moment.
 
