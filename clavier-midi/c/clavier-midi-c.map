@@ -1,0 +1,564 @@
+Modules list:
+-------------
+clavier-midi.o:
+    CODE              Offs=000000  Size=0011A1  Align=00001  Fill=0000
+    RODATA            Offs=000000  Size=0006D9  Align=00001  Fill=0000
+    BSS               Offs=000000  Size=0000C4  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(addeqsp.o):
+    CODE              Offs=0011A1  Size=000011  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(addysp.o):
+    CODE              Offs=0011B2  Size=00000E  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(aslax4.o):
+    CODE              Offs=0011C0  Size=000011  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(asrax3.o):
+    CODE              Offs=0011D1  Size=000014  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(axlong.o):
+    CODE              Offs=0011E5  Size=00000D  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(callmain.o):
+    CODE              Offs=0011F2  Size=000017  Align=00001  Fill=0000
+    DATA              Offs=000000  Size=000004  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(condes.o):
+    CODE              Offs=001209  Size=00000C  Align=00001  Fill=0000
+    DATA              Offs=000004  Size=000025  Align=00001  Fill=0000
+    ONCE              Offs=000000  Size=00000C  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(crt0.o):
+    STARTUP           Offs=000000  Size=000025  Align=00001  Fill=0000
+    ONCE              Offs=00000C  Size=000020  Align=00001  Fill=0000
+    INIT              Offs=000000  Size=00001C  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(decaxy.o):
+    CODE              Offs=001215  Size=000009  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(decsp1.o):
+    CODE              Offs=00121E  Size=000009  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(decsp2.o):
+    CODE              Offs=001227  Size=00000D  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(decsp3.o):
+    CODE              Offs=001234  Size=00000D  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(decsp4.o):
+    CODE              Offs=001241  Size=00000D  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(decsp5.o):
+    CODE              Offs=00124E  Size=00000D  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(icmp.o):
+    CODE              Offs=00125B  Size=00002E  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incax1.o):
+    CODE              Offs=001289  Size=000007  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incax2.o):
+    CODE              Offs=001290  Size=000007  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incax3.o):
+    CODE              Offs=001297  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incax6.o):
+    CODE              Offs=00129C  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incax7.o):
+    CODE              Offs=0012A1  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incax8.o):
+    CODE              Offs=0012A6  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incaxy.o):
+    CODE              Offs=0012AB  Size=00000B  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incsp1.o):
+    CODE              Offs=0012B6  Size=000007  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incsp2.o):
+    CODE              Offs=0012BD  Size=000016  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incsp3.o):
+    CODE              Offs=0012D3  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incsp4.o):
+    CODE              Offs=0012D8  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incsp5.o):
+    CODE              Offs=0012DD  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incsp6.o):
+    CODE              Offs=0012E2  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(incsp7.o):
+    CODE              Offs=0012E7  Size=000005  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(ldai.o):
+    CODE              Offs=0012EC  Size=00000C  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(ldaxi.o):
+    CODE              Offs=0012F8  Size=00000D  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(ldaxsp.o):
+    CODE              Offs=001305  Size=000009  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(ldeaxysp.o):
+    CODE              Offs=00130E  Size=000013  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(lmul.o):
+    CODE              Offs=001321  Size=00005C  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(lpush.o):
+    CODE              Offs=00137D  Size=000021  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(makebool.o):
+    CODE              Offs=00139E  Size=00002C  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(mulax3.o):
+    CODE              Offs=0013CA  Size=000011  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(negabs.o):
+    CODE              Offs=0013DB  Size=000012  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(popptr1.o):
+    CODE              Offs=0013ED  Size=00000E  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(pusha.o):
+    CODE              Offs=0013FB  Size=000016  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(pushax.o):
+    CODE              Offs=001411  Size=00001A  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(pushw.o):
+    CODE              Offs=00142B  Size=00000F  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(pushwsp.o):
+    CODE              Offs=00143A  Size=00001C  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(shl.o):
+    CODE              Offs=001456  Size=000033  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(shrax2.o):
+    CODE              Offs=001489  Size=00000B  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(shreax2.o):
+    CODE              Offs=001494  Size=000013  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(staspidx.o):
+    CODE              Offs=0014A7  Size=000016  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(staxsp.o):
+    CODE              Offs=0014BD  Size=00000B  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(sub.o):
+    CODE              Offs=0014C8  Size=000015  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(udiv.o):
+    CODE              Offs=0014DD  Size=00004F  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(umod.o):
+    CODE              Offs=00152C  Size=000011  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(zerobss.o):
+    CODE              Offs=00153D  Size=000023  Align=00001  Fill=0000
+/opt/homebrew/Cellar/cc65/2.19/share/cc65/lib/atmos.lib(zeropage.o):
+    ZEROPAGE          Offs=000000  Size=00001A  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+ZEROPAGE              0000E2  0000FB  00001A  00001
+STARTUP               000800  000824  000025  00001
+CODE                  000825  001D84  001560  00001
+RODATA                001D85  00245D  0006D9  00001
+DATA                  00245E  002486  000029  00001
+INIT                  002487  0024A2  00001C  00001
+ONCE                  0024A3  0024CE  00002C  00001
+BSS                   0024CF  002592  0000C4  00001
+
+
+Exports list by name:
+---------------------
+__BSS_RUN__               0024CF RLA    __BSS_SIZE__              0000C4 REA    
+__CONSTRUCTOR_COUNT__     000000 REA    __CONSTRUCTOR_TABLE__     0024CF RLA    
+__DESTRUCTOR_COUNT__      000000 REA    __DESTRUCTOR_TABLE__      00245E RLA    
+__MAIN_LAST__             0024CF RLA    __MAIN_SIZE__             009000 REA    
+__MAIN_START__            000800 RLA    __RAMEND__                009800 REA    
+__STACKSIZE__             000800 REA    __STARTUP__               000001 REA    
+_main                     0017D0 RLA    addeq0sp                  0019C6 RLA    
+addysp                    0019D8 RLA    addysp1                   0019D7 RLA    
+aslax4                    0019E5 RLA    aslaxy                    001C82 RLA    
+asrax3                    0019F6 RLA    axulong                   001A10 RLA    
+booleq                    001BC9 RLA    callmain                  001A17 RLA    
+decaxy                    001A3A RLA    decsp1                    001A43 RLA    
+decsp2                    001A4C RLA    decsp3                    001A59 RLA    
+decsp4                    001A66 RLA    decsp5                    001A73 RLA    
+donelib                   001A2E RLA    incax1                    001AAE RLA    
+incax2                    001AB5 RLA    incax3                    001ABC RLA    
+incax6                    001AC1 RLA    incax7                    001AC6 RLA    
+incax8                    001ACB RLA    incaxy                    001AD2 RLA    
+incsp1                    001ADB RLA    incsp2                    001AEA RLA    
+incsp3                    001AF8 RLA    incsp4                    001AFD RLA    
+incsp5                    001B02 RLA    incsp6                    001B07 RLA    
+incsp7                    001B0C RLA    initlib                   0024A3 RLA    
+ldaidx                    001B11 RLA    ldax0sp                   001B2A RLA    
+ldaxi                     001B1D RLA    ldaxidx                   001B1F RLA    
+ldaxysp                   001B2C RLA    ldeax0sp                  001B33 RLA    
+mulax3                    001BEF RLA    negax                     001C04 RLA    
+popax                     001AE2 RLA    popptr1                   001C12 RLA    
+ptr1                      0000EA RLZ    ptr3                      0000EE RLZ    
+ptr4                      0000F0 RLZ    pusha                     001C24 RLA    
+pusha0                    001C38 RLA    pushax                    001C3A RLA    
+pusheax                   001BAB RLA    pushw                     001C50 RLA    
+pushw0sp                  001C5F RLA    pushwysp                  001C61 RLA    
+regsave                   0000E6 RLZ    shrax2                    001CAE RLA    
+shreax2                   001CB9 RLA    sp                        0000E2 RLZ    
+sreg                      0000E4 RLZ    staspidx                  001CCC RLA    
+stax0sp                   001CE2 RLA    staxysp                   001CE4 RLA    
+tmp1                      0000F2 RLZ    tmp2                      0000F3 RLZ    
+tmp3                      0000F4 RLZ    tmp4                      0000F5 RLZ    
+tosicmp0                  001A80 RLA    tossuba0                  001CED RLA    
+tossubax                  001CEF RLA    tosudiva0                 001D02 RLA    
+tosumoda0                 001D51 RLA    tosumuleax                001B4C RLA    
+udiv16                    001D13 RLA    zerobss                   001D62 RLA    
+
+
+
+Exports list by value:
+----------------------
+__CONSTRUCTOR_COUNT__     000000 REA    __DESTRUCTOR_COUNT__      000000 REA    
+__STARTUP__               000001 REA    __BSS_SIZE__              0000C4 REA    
+sp                        0000E2 RLZ    sreg                      0000E4 RLZ    
+regsave                   0000E6 RLZ    ptr1                      0000EA RLZ    
+ptr3                      0000EE RLZ    ptr4                      0000F0 RLZ    
+tmp1                      0000F2 RLZ    tmp2                      0000F3 RLZ    
+tmp3                      0000F4 RLZ    tmp4                      0000F5 RLZ    
+__MAIN_START__            000800 RLA    __STACKSIZE__             000800 REA    
+_main                     0017D0 RLA    addeq0sp                  0019C6 RLA    
+addysp1                   0019D7 RLA    addysp                    0019D8 RLA    
+aslax4                    0019E5 RLA    asrax3                    0019F6 RLA    
+axulong                   001A10 RLA    callmain                  001A17 RLA    
+donelib                   001A2E RLA    decaxy                    001A3A RLA    
+decsp1                    001A43 RLA    decsp2                    001A4C RLA    
+decsp3                    001A59 RLA    decsp4                    001A66 RLA    
+decsp5                    001A73 RLA    tosicmp0                  001A80 RLA    
+incax1                    001AAE RLA    incax2                    001AB5 RLA    
+incax3                    001ABC RLA    incax6                    001AC1 RLA    
+incax7                    001AC6 RLA    incax8                    001ACB RLA    
+incaxy                    001AD2 RLA    incsp1                    001ADB RLA    
+popax                     001AE2 RLA    incsp2                    001AEA RLA    
+incsp3                    001AF8 RLA    incsp4                    001AFD RLA    
+incsp5                    001B02 RLA    incsp6                    001B07 RLA    
+incsp7                    001B0C RLA    ldaidx                    001B11 RLA    
+ldaxi                     001B1D RLA    ldaxidx                   001B1F RLA    
+ldax0sp                   001B2A RLA    ldaxysp                   001B2C RLA    
+ldeax0sp                  001B33 RLA    tosumuleax                001B4C RLA    
+pusheax                   001BAB RLA    booleq                    001BC9 RLA    
+mulax3                    001BEF RLA    negax                     001C04 RLA    
+popptr1                   001C12 RLA    pusha                     001C24 RLA    
+pusha0                    001C38 RLA    pushax                    001C3A RLA    
+pushw                     001C50 RLA    pushw0sp                  001C5F RLA    
+pushwysp                  001C61 RLA    aslaxy                    001C82 RLA    
+shrax2                    001CAE RLA    shreax2                   001CB9 RLA    
+staspidx                  001CCC RLA    stax0sp                   001CE2 RLA    
+staxysp                   001CE4 RLA    tossuba0                  001CED RLA    
+tossubax                  001CEF RLA    tosudiva0                 001D02 RLA    
+udiv16                    001D13 RLA    tosumoda0                 001D51 RLA    
+zerobss                   001D62 RLA    __DESTRUCTOR_TABLE__      00245E RLA    
+initlib                   0024A3 RLA    __CONSTRUCTOR_TABLE__     0024CF RLA    
+__BSS_RUN__               0024CF RLA    __MAIN_LAST__             0024CF RLA    
+__MAIN_SIZE__             009000 REA    __RAMEND__                009800 REA    
+
+
+
+Imports list:
+-------------
+__BSS_RUN__ ([linker generated]):
+    zerobss.o                 common/zerobss.s(8)
+__BSS_SIZE__ ([linker generated]):
+    zerobss.o                 common/zerobss.s(8)
+__CONSTRUCTOR_COUNT__ ([linker generated]):
+    condes.o                  runtime/condes.s(18)
+__CONSTRUCTOR_TABLE__ ([linker generated]):
+    condes.o                  runtime/condes.s(18)
+__DESTRUCTOR_COUNT__ ([linker generated]):
+    condes.o                  runtime/condes.s(19)
+__DESTRUCTOR_TABLE__ ([linker generated]):
+    condes.o                  runtime/condes.s(19)
+__MAIN_LAST__ ([linker generated]):
+    [linker generated]        clavier-midi.cfg(15)
+    [linker generated]        clavier-midi.cfg(15)
+__MAIN_SIZE__ ([linker generated]):
+    crt0.o                    atmos/crt0.s(13)
+__MAIN_START__ ([linker generated]):
+    crt0.o                    atmos/crt0.s(13)
+__RAMEND__ ([linker generated]):
+    [linker generated]        clavier-midi.cfg(15)
+    [linker generated]        clavier-midi.cfg(14)
+__STACKSIZE__ ([linker generated]):
+    [linker generated]        clavier-midi.cfg(15)
+__STARTUP__ (crt0.o):
+    clavier-midi.o            clavier-midi.s(13)
+_main (clavier-midi.o):
+    callmain.o                runtime/callmain.s(11)
+addeq0sp (addeqsp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+addysp (addysp.o):
+    incsp7.o                  runtime/incsp7.s(8)
+    incsp6.o                  runtime/incsp6.s(8)
+    incsp5.o                  runtime/incsp5.s(8)
+    incsp4.o                  runtime/incsp4.s(8)
+    incsp3.o                  runtime/incsp3.s(8)
+addysp1 (addysp.o):
+    sub.o                     runtime/sub.s(8)
+    lmul.o                    runtime/lmul.s(9)
+aslax4 (aslax4.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+aslaxy (shl.o):
+    clavier-midi.o            clavier-midi.s(3730)
+asrax3 (asrax3.o):
+    clavier-midi.o            clavier-midi.s(3730)
+axulong (axlong.o):
+    clavier-midi.o            clavier-midi.s(3730)
+booleq (makebool.o):
+    clavier-midi.o            clavier-midi.s(3730)
+callmain (callmain.o):
+    crt0.o                    atmos/crt0.s(12)
+decaxy (decaxy.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+decsp1 (decsp1.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+decsp2 (decsp2.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+decsp3 (decsp3.o):
+    clavier-midi.o            clavier-midi.s(3730)
+decsp4 (decsp4.o):
+    lpush.o                   runtime/lpush.s(12)
+    clavier-midi.o            clavier-midi.s(3730)
+decsp5 (decsp5.o):
+    clavier-midi.o            clavier-midi.s(3730)
+donelib (condes.o):
+    crt0.o                    atmos/crt0.s(11)
+incax1 (incax1.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+incax2 (incax2.o):
+    clavier-midi.o            clavier-midi.s(3730)
+incax3 (incax3.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+incax6 (incax6.o):
+    clavier-midi.o            clavier-midi.s(3730)
+incax7 (incax7.o):
+    clavier-midi.o            clavier-midi.s(3730)
+incax8 (incax8.o):
+    clavier-midi.o            clavier-midi.s(3730)
+incaxy (incaxy.o):
+    incax8.o                  runtime/incax8.s(8)
+    incax7.o                  runtime/incax7.s(8)
+    incax6.o                  runtime/incax6.s(8)
+    incax3.o                  runtime/incax3.s(8)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+incsp1 (incsp1.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+incsp2 (incsp2.o):
+    popptr1.o                 runtime/popptr1.s(8)
+    staspidx.o                runtime/staspidx.s(8)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+incsp3 (incsp3.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+incsp4 (incsp4.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+incsp5 (incsp5.o):
+    clavier-midi.o            clavier-midi.s(3730)
+incsp6 (incsp6.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+incsp7 (incsp7.o):
+    clavier-midi.o            clavier-midi.s(3730)
+initlib (condes.o):
+    crt0.o                    atmos/crt0.s(11)
+ldaidx (ldai.o):
+    clavier-midi.o            clavier-midi.s(3730)
+ldax0sp (ldaxsp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+ldaxi (ldaxi.o):
+    clavier-midi.o            clavier-midi.s(3730)
+ldaxidx (ldaxi.o):
+    clavier-midi.o            clavier-midi.s(3730)
+ldaxysp (ldaxsp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+ldeax0sp (ldeaxysp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+mulax3 (mulax3.o):
+    clavier-midi.o            clavier-midi.s(3730)
+negax (negabs.o):
+    clavier-midi.o            clavier-midi.s(3730)
+popax (incsp2.o):
+    shl.o                     runtime/shl.s(15)
+popptr1 (popptr1.o):
+    umod.o                    runtime/umod.s(8)
+    udiv.o                    runtime/udiv.s(9)
+ptr1 (zeropage.o):
+    popptr1.o                 runtime/popptr1.s(9)
+    zerobss.o                 common/zerobss.s(9)
+    udiv.o                    runtime/udiv.s(10)
+    staspidx.o                runtime/staspidx.s(9)
+    pushw.o                   runtime/pushw.s(9)
+    mulax3.o                  runtime/mulax3.s(9)
+    lmul.o                    runtime/lmul.s(10)
+    ldaxi.o                   runtime/ldaxi.s(8)
+    ldai.o                    runtime/ldai.s(8)
+    clavier-midi.o            clavier-midi.s(11)
+ptr3 (zeropage.o):
+    lmul.o                    runtime/lmul.s(10)
+ptr4 (zeropage.o):
+    umod.o                    runtime/umod.s(9)
+    udiv.o                    runtime/udiv.s(10)
+    lmul.o                    runtime/lmul.s(10)
+pusha (pusha.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+pusha0 (pushax.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+pushax (pushax.o):
+    callmain.o                runtime/callmain.s(11)
+    pushw.o                   runtime/pushw.s(8)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+pusheax (lpush.o):
+    clavier-midi.o            clavier-midi.s(3730)
+pushw (pushw.o):
+    clavier-midi.o            clavier-midi.s(3730)
+pushw0sp (pushwsp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+pushwysp (pushwsp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+regsave (zeropage.o):
+    clavier-midi.o            clavier-midi.s(10)
+shrax2 (shrax2.o):
+    clavier-midi.o            clavier-midi.s(3730)
+shreax2 (shreax2.o):
+    clavier-midi.o            clavier-midi.s(3730)
+sp (zeropage.o):
+    popptr1.o                 runtime/popptr1.s(9)
+    addysp.o                  runtime/addysp.s(8)
+    sub.o                     runtime/sub.s(9)
+    staxsp.o                  runtime/staxsp.s(8)
+    staspidx.o                runtime/staspidx.s(9)
+    pushwsp.o                 runtime/pushwsp.s(8)
+    pushax.o                  runtime/pushax.s(8)
+    pusha.o                   runtime/pusha.s(8)
+    lpush.o                   runtime/lpush.s(13)
+    lmul.o                    runtime/lmul.s(10)
+    ldeaxysp.o                runtime/ldeaxysp.s(12)
+    ldaxsp.o                  runtime/ldaxsp.s(8)
+    incsp2.o                  runtime/incsp2.s(8)
+    incsp1.o                  runtime/incsp1.s(8)
+    icmp.o                    runtime/icmp.s(9)
+    decsp5.o                  runtime/decsp5.s(8)
+    decsp4.o                  runtime/decsp4.s(8)
+    decsp3.o                  runtime/decsp3.s(8)
+    decsp2.o                  runtime/decsp2.s(8)
+    decsp1.o                  runtime/decsp1.s(8)
+    crt0.o                    /private/tmp/cc65-20240910-4532-ld4hii/cc65-2.19/asminc/zeropage.inc(11)
+    addeqsp.o                 runtime/addeqsp.s(8)
+    clavier-midi.o            clavier-midi.s(10)
+sreg (zeropage.o):
+    umod.o                    runtime/umod.s(9)
+    udiv.o                    runtime/udiv.s(10)
+    shreax2.o                 runtime/shreax2.s(8)
+    lpush.o                   runtime/lpush.s(13)
+    lmul.o                    runtime/lmul.s(10)
+    ldeaxysp.o                runtime/ldeaxysp.s(12)
+    icmp.o                    runtime/icmp.s(9)
+    axlong.o                  runtime/axlong.s(9)
+    clavier-midi.o            clavier-midi.s(10)
+staspidx (staspidx.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+stax0sp (staxsp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+staxysp (staxsp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+tmp1 (zeropage.o):
+    staspidx.o                runtime/staspidx.s(9)
+    shreax2.o                 runtime/shreax2.s(8)
+    shrax2.o                  runtime/shrax2.s(8)
+    shl.o                     runtime/shl.s(16)
+    incaxy.o                  runtime/incaxy.s(8)
+    decaxy.o                  runtime/decaxy.s(8)
+    asrax3.o                  runtime/asrax3.s(9)
+    aslax4.o                  runtime/aslax4.s(8)
+tmp2 (zeropage.o):
+    lmul.o                    runtime/lmul.s(10)
+tmp3 (zeropage.o):
+    lmul.o                    runtime/lmul.s(10)
+tmp4 (zeropage.o):
+    lmul.o                    runtime/lmul.s(10)
+tosicmp0 (icmp.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+tossuba0 (sub.o):
+    clavier-midi.o            clavier-midi.s(3730)
+tossubax (sub.o):
+    clavier-midi.o            clavier-midi.s(3730)
+tosudiva0 (udiv.o):
+    clavier-midi.o            clavier-midi.s(3730)
+tosumoda0 (umod.o):
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+    clavier-midi.o            clavier-midi.s(3730)
+tosumuleax (lmul.o):
+    clavier-midi.o            clavier-midi.s(3730)
+udiv16 (udiv.o):
+    umod.o                    runtime/umod.s(8)
+zerobss (zerobss.o):
+    crt0.o                    atmos/crt0.s(12)
+
