@@ -152,7 +152,9 @@ Tested on a real Oric on 2026-12-08 with LOCI and the Akai LPK25 Wireless:
 `AKAI LPK25 WIRELESS` is displayed (with the first version of the message,
 `NOM`, renamed `NAME` on 2026-12-09). The `NAME` message was tested on
 2026-12-09 in Oricutron (assembly and C versions) with a virtual MIDI
-keyboard.
+keyboard, then the same day on a real Oric with LOCI: the name is
+displayed. Note: a tape built before 2026-12-09 (expecting `NOM`) only
+shows the hexadecimal codes with this firmware.
 
 ## Unplugging, changing keyboards
 

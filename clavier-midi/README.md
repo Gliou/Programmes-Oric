@@ -217,7 +217,11 @@ le Mac. La version assembleur comme la version C affichent
 Essayé aussi le 2026-12-08 sur le vrai Oric, avec la LOCI et le firmware
 `loci-firmware-0.3.1-midi-nom-20261207.uf2` (message `NOM`) : l'Akai LPK25
 Wireless s'affiche bien. Le message `NAME` a été essayé le 2026-12-09 dans
-Oricutron (asm et C) avec un clavier MIDI virtuel : `CLAVIER ESSAI 25`.
+Oricutron (asm et C) avec un clavier MIDI virtuel : `CLAVIER ESSAI 25`,
+puis le même jour sur le vrai Oric avec la LOCI et le firmware
+`loci-firmware-0.3.1-midi-name-20261209.uf2` : le nom s'affiche. Attention :
+une cassette d'avant le 2026-12-09 (qui attend `NOM`) n'affiche que les codes
+en hexa avec ce firmware.
 
 ## Ce que comprend le programme
 
