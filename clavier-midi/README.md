@@ -96,6 +96,50 @@ l'ACIA que la **LOCI** imite déjà sur le bus d'extension de l'Oric.
 
 Il faut `python3` et l'assembleur `xa` (`brew install xa`).
 
+## Jouer sur un vrai Oric avec la LOCI
+
+*Ajouté le 2026-12-09 by GliouCNR©70*
+
+Il faut la LOCI avec le firmware MIDI (voir « La LOCI » plus bas). La
+méthode sûre, sans hub USB :
+
+1. Copier `clavier-midi.tap` (ou `clavier-midi-c.tap`, la version C) sur
+   une clé USB.
+2. Brancher la clé sur le port USB-C de la LOCI (avec un adaptateur si la
+   clé est en USB-A), sans clavier ni hub.
+3. Allumer l'Oric, choisir la cassette dans le menu de la LOCI et la charger
+   comme d'habitude. Le programme démarre tout seul.
+4. Une fois le programme à l'écran, **retirer la clé**. Ne pas la retirer
+   pendant le chargement.
+5. **Brancher le clavier USB-MIDI** sur le même port de la LOCI. Son nom
+   s'affiche en quelques secondes.
+6. Jouer. ESC rend la main au BASIC ; `CALL#800` relance le programme, sans
+   rien recharger.
+
+### Pourquoi retirer la clé plutôt que prendre un hub
+
+- **Le courant vient de l'Oric.** Le port USB-C de la LOCI n'a pas
+  d'alimentation à lui : son 5 V vient de l'alimentation de l'Oric, par le
+  port d'extension et la LOCI. Ce courant est limité.
+- **Avec un hub non alimenté**, la clé, le hub et le clavier se partagent ce
+  même courant. Un clavier gourmand (beaucoup de LED, un écran, une batterie
+  à recharger…) en demande trop : la tension baisse, et les appareils USB se
+  déconnectent ou ne sont pas reconnus. C'est ce qui est arrivé aux essais :
+  avec un vieux hub, ça n'a marché qu'une fois, et la clé n'était pas
+  toujours vue.
+- **La clé ne sert qu'au chargement.** Une fois la cassette chargée, tout le
+  programme est dans la mémoire de l'Oric : on peut retirer la clé et
+  laisser tout le courant au clavier.
+- **Le changement se fait sans rien relancer.** La LOCI voit un clavier
+  branché ou retiré à tout moment, et le signale au programme (ligne DSR de
+  l'ACIA) : son nom s'affiche dès qu'il est monté.
+- **Pour garder clé et clavier ensemble** (par exemple pour la disquette
+  `.dsk`), il faut un **hub alimenté** par son propre bloc secteur : c'est
+  lui qui fournit le courant. Les hubs simples marchent mieux avec la LOCI
+  que les hubs récents à beaucoup de ports.
+- **Un clavier qui a sa propre alimentation** (bloc secteur ou piles, comme
+  le reface DX) soulage aussi la LOCI.
+
 ## Jouer dans Oricutron
 
 1. Branche le KeyStep sur le Mac (USB). Il n'y a pas de pilote à installer.

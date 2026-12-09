@@ -80,6 +80,47 @@ bus.
 
 You need `python3` and the `xa` assembler (`brew install xa`).
 
+## Playing on a real Oric with LOCI
+
+You need LOCI with the MIDI firmware (see "LOCI" below). The safe method,
+with no USB hub:
+
+1. Copy `clavier-midi.tap` (or `clavier-midi-c.tap`, the C version) onto a
+   USB stick.
+2. Plug the stick into LOCI's USB-C port (with an adapter if the stick is
+   USB-A), with no keyboard and no hub.
+3. Switch the Oric on, choose the tape in the LOCI menu and load it as
+   usual. The program starts by itself.
+4. Once the program is on screen, **remove the stick**. Do not remove it
+   while loading.
+5. **Plug the USB-MIDI keyboard** into the same LOCI port. Its name appears
+   within a few seconds.
+6. Play. ESC returns to BASIC; `CALL#800` restarts the program without
+   reloading anything.
+
+### Why remove the stick instead of using a hub
+
+- **The power comes from the Oric.** LOCI's USB-C port has no power supply
+  of its own: its 5 V comes from the Oric's power supply, through the
+  expansion port and LOCI. This current is limited.
+- **With an unpowered hub**, the stick, the hub and the keyboard share that
+  same current. A power-hungry keyboard (many LEDs, a display, a battery to
+  charge…) asks for too much: the voltage drops, and the USB devices
+  disconnect or are not recognised. This is what happened during the tests:
+  with an old hub, it only worked once, and the stick was not always seen.
+- **The stick is only needed for loading.** Once the tape is loaded, the
+  whole program is in the Oric's memory: the stick can be removed, leaving
+  all the current to the keyboard.
+- **The swap needs no restart.** LOCI sees a keyboard plugged in or removed
+  at any time and tells the program (the ACIA's DSR line): the name is
+  displayed as soon as the keyboard is mounted.
+- **To keep stick and keyboard together** (for example for the `.dsk`
+  disk), you need a **powered hub** with its own mains adapter: it supplies
+  the current itself. Simple hubs work better with LOCI than recent
+  many-port hubs.
+- **A keyboard with its own power** (mains adapter or batteries, like the
+  reface DX) also eases the load on LOCI.
+
 ## Playing in Oricutron
 
 1. Plug the keyboard into the Mac (USB). No driver to install.
