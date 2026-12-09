@@ -21,6 +21,7 @@
 *Modifié le 2026-12-07 by GliouCNR©70 — vrai nom du clavier, donné par la LOCI ou Oricutron*
 *Modifié le 2026-12-07 by GliouCNR©70 — tables des fabricants et des modèles retirées*
 *Modifié le 2026-12-09 by GliouCNR©70 — message NAME au lieu de NOM ; version anglaise README.en.md*
+*Modifié le 2026-12-09 by GliouCNR©70 — section « Développement en cours » (idées pour la suite)*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -29,6 +30,10 @@ USB-MIDI), la puce son AY-3-8912 de l'Oric joue les notes. L'écran montre le
 dernier message MIDI reçu.
 
 ![Clavier MIDI dans Oricutron avec le KeyStep 32](captures/clavier-midi.png)
+
+> **Développement en cours.** Le programme marche, mais d'autres options
+> sont prévues : voir [Développement en cours](#développement-en-cours) à la
+> fin. Les idées des musiciens Oric sont les bienvenues !
 
 ## La vidéo
 
@@ -437,3 +442,46 @@ Sur le vrai Oric, la méthode sûre : charger `clavier-midi.tap` depuis la clé,
 retirer la clé, brancher le clavier sur la LOCI. Clé et clavier ensemble (la
 disquette) demandent un hub USB alimenté : un vieux hub non alimenté ne
 marchait qu'une fois sur deux.
+
+## Développement en cours
+
+*Ajouté le 2026-12-09 by GliouCNR©70*
+
+Le programme est toujours en développement. Voici les idées pour la suite.
+**Aucune n'est encore faite.** Toutes sont possibles sur l'Oric, dans les
+limites de la puce AY et d'un 6502 à 1 MHz.
+
+**Enregistrer et sauver**
+
+- Sauver les pistes en boucle sur disquette (Sedoric) et les recharger.
+- Enregistrer « en direct » tout ce qu'on joue, avec le rythme exact (heure
+  de chaque note, au top de 10 ms), puis le rejouer, le sauver et le
+  recharger. L'enregistrement se fait en mémoire : écrire sur la disquette
+  pendant qu'on joue ferait des trous dans le son. On sauve à la fin.
+
+**Régler le son de chaque voix**
+
+- Enveloppe ADSR (attaque, déclin, maintien, relâchement) faite par le
+  programme, différente pour chaque voix.
+- Bruit mélangé au son, pour des percussions ou du souffle. Le mélange se
+  règle voix par voix, mais la hauteur du bruit est commune aux 3 voix.
+- Transposition (octave) et léger désaccord, voix par voix.
+- Vibrato propre à chaque voix.
+- Arpèges : un accord joué très vite sur une seule voix, le son typique des
+  musiques de jeux.
+- Sons préréglés, à sauver et recharger.
+
+**MIDI**
+
+- Un canal MIDI par voix : jouer les 3 voix depuis 3 claviers ou un
+  séquenceur.
+- Partager le clavier MIDI en deux zones (basse et mélodie).
+
+**Limites à connaître**
+
+- L'enveloppe matérielle de l'AY est unique pour les 3 voix : les
+  enveloppes par voix doivent donc être faites par le programme.
+- La mémoire et la vitesse du 6502 limitent ce qu'on peut faire en même
+  temps. Les ajouts lourds iront plutôt dans la version assembleur, plus
+  rapide et plus petite que la version C.
+- Chaque option demande des touches et de la place à l'écran.

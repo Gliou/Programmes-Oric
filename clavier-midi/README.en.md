@@ -12,6 +12,10 @@ The program's screen texts are in French: `CLAVIER` = keyboard,
 `AUCUN CLAVIER` = no keyboard, `PAS DE REPONSE` = no answer, `VOIX` = voice,
 `VELOCITE` = velocity, `OUI` / `NON` = yes / no, `SORTIR` = quit.
 
+> **Work in progress.** The program works, but more options are planned:
+> see [Work in progress](#work-in-progress) at the end. Ideas from Oric
+> musicians are very welcome!
+
 ![Clavier MIDI in Oricutron with the KeyStep 32](captures/clavier-midi.png)
 
 ## The video
@@ -331,3 +335,44 @@ On a real Oric, the safe method: load `clavier-midi.tap` from the USB
 stick, remove the stick, plug the keyboard into LOCI. Stick and keyboard
 together (for the disk) need a powered USB hub: an old unpowered hub only
 worked one time out of two.
+
+## Work in progress
+
+The program is still being developed. Here are the ideas for what comes
+next. **None of them is done yet.** All are possible on the Oric, within the
+limits of the AY chip and a 1 MHz 6502.
+
+**Recording and saving**
+
+- Save the looping tracks to disk (Sedoric) and load them back.
+- Record everything you play "live", with the exact timing (time of each
+  note, on the 10 ms tick), then replay it, save it and load it back.
+  Recording goes to memory: writing to disk while playing would cause gaps
+  in the sound. Saving happens at the end.
+
+**Per-voice sound settings**
+
+- ADSR envelope (attack, decay, sustain, release) done in software,
+  different for each voice.
+- Noise mixed with the tone, for percussion or breath. The mix is set per
+  voice, but the noise pitch is shared by the 3 voices.
+- Transposition (octave) and slight detune, per voice.
+- Per-voice vibrato.
+- Arpeggios: a chord played very fast on a single voice, the typical sound
+  of game music.
+- Sound presets, to save and load.
+
+**MIDI**
+
+- One MIDI channel per voice: play the 3 voices from 3 keyboards or a
+  sequencer.
+- Split the MIDI keyboard into two zones (bass and melody).
+
+**Limits to keep in mind**
+
+- The AY's hardware envelope is shared by the 3 voices, so per-voice
+  envelopes must be done in software.
+- The 6502's memory and speed limit what can run at the same time. Heavy
+  additions will rather go into the assembly version, which is faster and
+  smaller than the C version.
+- Each option needs keys and room on the screen.
