@@ -3,6 +3,10 @@
 # Oric BASIC.sublime-syntax - couleurs du BASIC de l'Oric Atmos (BASIC 1.1)
 # Créé le 2026-12-06 by GliouCNR©70
 # Mots-clés : ceux de outils/oric_tap.py (table de la ROM, $C0EA).
+# 2026-12-13 by GliouCNR©70 : mots-clés reconnus aussi en minuscules (le
+# programme est mis en majuscules à l'envoi), et toutes les instructions
+# sous un même nom, keyword.command.oric, qui a sa propre couleur
+# (voir Mariana.sublime-color-scheme dans ce dossier).
 name: Oric BASIC
 file_extensions: [bas]
 scope: source.basic.oric
@@ -12,33 +16,39 @@ contexts:
     # nos commentaires : ligne qui commence par #, retirée à la conversion
     - match: '^\s*#.*$'
       scope: comment.line.number-sign.oric
+    # étiquettes de la numérotation automatique (2026-12-13 by GliouCNR©70) :
+    # « @nom » seul sur sa ligne, puis GOTO @nom, GOSUB @nom...
+    - match: '^\s*@[A-Za-z_][A-Za-z0-9_]*\s*$'
+      scope: entity.name.label.oric
+    - match: '@[A-Za-z_][A-Za-z0-9_]*'
+      scope: variable.other.label.oric
     - match: '^\s*\d+'
       scope: constant.numeric.line-number.oric
-    - match: '\bREM\b|'''
-      scope: keyword.other.rem.oric
+    - match: '(?i)\bREM\b|'''
+      scope: keyword.command.rem.oric
       push: commentaire
     - match: '"'
       scope: punctuation.definition.string.begin.oric
       push: chaine
-    - match: '\bDATA\b'
-      scope: keyword.other.data.oric
+    - match: '(?i)\bDATA\b'
+      scope: keyword.command.data.oric
       push: donnees
     # nombres hexadécimaux de l'Oric : #BB80
     - match: '#[0-9A-Fa-f]+'
       scope: constant.numeric.hex.oric
     - match: '\b\d+(\.\d*)?(E[+-]?\d+)?\b|\.\d+'
       scope: constant.numeric.oric
-    - match: '\b(GOTO|GOSUB|RETURN|IF|THEN|ELSE|FOR|TO|STEP|NEXT|REPEAT|UNTIL|ON|END|STOP|RUN|CONT|POP|PULL|CALL|DEF|FN)\b'
-      scope: keyword.control.oric
-    - match: '\b(AND|OR|NOT)\b'
+    - match: '(?i)\b(GOTO|GOSUB|RETURN|IF|THEN|ELSE|FOR|TO|STEP|NEXT|REPEAT|UNTIL|ON|END|STOP|RUN|CONT|POP|PULL|CALL|DEF|FN)\b'
+      scope: keyword.command.control.oric
+    - match: '(?i)\b(AND|OR|NOT)\b'
       scope: keyword.operator.logical.oric
-    - match: '\b(SGN|INT|ABS|USR|FRE|POS|HEX\$|SQR|RND|LN|EXP|COS|SIN|TAN|ATN|PEEK|DEEK|LOG|LEN|STR\$|VAL|ASC|CHR\$|PI|TRUE|FALSE|KEY\$|SCRN|POINT|LEFT\$|RIGHT\$|MID\$|TAB\(|SPC\()'
+    - match: '(?i)\b(SGN|INT|ABS|USR|FRE|POS|HEX\$|SQR|RND|LN|EXP|COS|SIN|TAN|ATN|PEEK|DEEK|LOG|LEN|STR\$|VAL|ASC|CHR\$|PI|TRUE|FALSE|KEY\$|SCRN|POINT|LEFT\$|RIGHT\$|MID\$)(?![A-Za-z0-9])|\b(TAB|SPC)\('
       scope: support.function.oric
-    - match: '\b(EDIT|STORE|RECALL|TRON|TROFF|PLOT|LORES|DOKE|LLIST|LPRINT|INPUT|DIM|CLS|READ|LET|RESTORE|HIMEM|GRAB|RELEASE|TEXT|HIRES|SHOOT|EXPLODE|ZAP|PING|SOUND|MUSIC|PLAY|CURSET|CURMOV|DRAW|CIRCLE|PATTERN|FILL|CHAR|PAPER|INK|WAIT|CLOAD|CSAVE|POKE|PRINT|LIST|CLEAR|GET|NEW|AUTO)\b'
-      scope: keyword.other.oric
+    - match: '(?i)\b(EDIT|STORE|RECALL|TRON|TROFF|PLOT|LORES|DOKE|LLIST|LPRINT|INPUT|DIM|CLS|READ|LET|RESTORE|HIMEM|GRAB|RELEASE|TEXT|HIRES|SHOOT|EXPLODE|ZAP|PING|SOUND|MUSIC|PLAY|CURSET|CURMOV|DRAW|CIRCLE|PATTERN|FILL|CHAR|PAPER|INK|WAIT|CLOAD|CSAVE|POKE|PRINT|LIST|CLEAR|GET|NEW|AUTO)\b'
+      scope: keyword.command.oric
     - match: '\?'
-      scope: keyword.other.oric
-    - match: '[A-Z][A-Z0-9]*[$%]?'
+      scope: keyword.command.oric
+    - match: '(?i)[A-Z][A-Z0-9]*[$%]?'
       scope: variable.other.oric
     - match: ':'
       scope: punctuation.separator.oric

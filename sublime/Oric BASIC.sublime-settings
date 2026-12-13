@@ -1,0 +1,13 @@
+// Oric BASIC.sublime-settings - réglages de Sublime Text pour les fichiers .bas
+// Créé le 2026-12-13 by GliouCNR©70
+{
+	// la liste des étiquettes s'ouvre dès qu'on tape @ (GOTO @...)
+	"auto_complete_triggers":
+	[
+		{"selector": "source.basic.oric", "characters": "@"},
+	],
+
+	// numéros de ligne Oric (0, 10, 20...) affichés en gris devant les
+	// lignes d'un programme écrit sans numéros (oric_numeros.py)
+	"oric_numeros": true,
+}

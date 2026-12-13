@@ -1,0 +1,31 @@
+{
+	// Mariana.sublime-color-scheme - couleurs propres au BASIC de l'Oric,
+	// ajoutées au thème de couleurs Mariana (celui de Sublime Text par défaut).
+	// Créé le 2026-12-13 by GliouCNR©70
+	//
+	// Sublime Text ajoute ces règles à Mariana sans le remplacer. Elles ne
+	// touchent que les fichiers .bas (source.basic.oric). Pour changer une
+	// couleur, modifier sa valeur « foreground » et enregistrer : c'est pris
+	// en compte tout de suite. Avec un autre thème de couleurs, copier ce
+	// fichier sous le nom de ce thème (ex. Monokai.sublime-color-scheme).
+	"rules":
+	[
+		{
+			"name": "Oric BASIC - instructions (PRINT, CLS, INK, GOTO, FOR...)",
+			"scope": "source.basic.oric keyword.command",
+			"foreground": "#3FE0D0",
+			"font_style": "bold"
+		},
+		{
+			"name": "Oric BASIC - fonctions (PEEK, CHR$, LEFT$...)",
+			"scope": "source.basic.oric support.function",
+			"foreground": "#6699CC"
+		},
+		{
+			"name": "Oric BASIC - étiquettes (@menu)",
+			"scope": "source.basic.oric entity.name.label, source.basic.oric variable.other.label",
+			"foreground": "#F9AE58",
+			"font_style": "italic"
+		}
+	]
+}

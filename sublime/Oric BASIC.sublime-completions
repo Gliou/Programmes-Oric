@@ -1,0 +1,771 @@
+// Oric BASIC.sublime-completions - autocomplétion des mots-clés du BASIC
+// de l'Oric Atmos (dans les fichiers .bas). Tab passe au champ suivant.
+// Créé le 2026-12-13 by GliouCNR©70
+{
+ "scope": "source.basic.oric - string - comment",
+ "completions": [
+  {
+   "trigger": "PRINT",
+   "contents": "PRINT ${1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Affiche du texte ou des valeurs (? s'écrit aussi)"
+  },
+  {
+   "trigger": "INPUT",
+   "contents": "INPUT \"${1:QUESTION}\";${2:A}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Demande une valeur au clavier"
+  },
+  {
+   "trigger": "GET",
+   "contents": "GET ${1:K\\$}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Attend une touche et la met dans une variable"
+  },
+  {
+   "trigger": "CLS",
+   "contents": "CLS",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Efface l'écran"
+  },
+  {
+   "trigger": "INK",
+   "contents": "INK ${1:7}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Couleur de l'encre 0-7 (0 noir 1 rouge 2 vert 3 jaune 4 bleu 5 magenta 6 cyan 7 blanc)"
+  },
+  {
+   "trigger": "PAPER",
+   "contents": "PAPER ${1:0}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Couleur du fond 0-7"
+  },
+  {
+   "trigger": "PLOT",
+   "contents": "PLOT ${1:X},${2:Y},${3:\"TEXTE\"}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Écrit à la colonne X, ligne Y de l'écran texte"
+  },
+  {
+   "trigger": "TEXT",
+   "contents": "TEXT",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Revient au mode texte"
+  },
+  {
+   "trigger": "HIRES",
+   "contents": "HIRES",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Passe en haute résolution 240x200"
+  },
+  {
+   "trigger": "LORES",
+   "contents": "LORES ${1:0}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Mode basse résolution (0 normal, 1 semi-graphique)"
+  },
+  {
+   "trigger": "CURSET",
+   "contents": "CURSET ${1:X},${2:Y},${3:1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Place le curseur HIRES (dernier nombre 0 efface 1 trace 2 inverse 3 rien)"
+  },
+  {
+   "trigger": "CURMOV",
+   "contents": "CURMOV ${1:DX},${2:DY},${3:1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Déplace le curseur HIRES"
+  },
+  {
+   "trigger": "DRAW",
+   "contents": "DRAW ${1:DX},${2:DY},${3:1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Trace un trait HIRES depuis le curseur"
+  },
+  {
+   "trigger": "CIRCLE",
+   "contents": "CIRCLE ${1:R},${2:1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Trace un cercle HIRES autour du curseur"
+  },
+  {
+   "trigger": "PATTERN",
+   "contents": "PATTERN ${1:255}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Motif des traits HIRES"
+  },
+  {
+   "trigger": "FILL",
+   "contents": "FILL ${1:LIGNES},${2:OCTETS},${3:VALEUR}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Remplit une zone HIRES"
+  },
+  {
+   "trigger": "CHAR",
+   "contents": "CHAR ${1:CODE},${2:0},${3:1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Dessine un caractère en HIRES"
+  },
+  {
+   "trigger": "POINT",
+   "contents": "POINT(${1:X},${2:Y})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "-1 si le point HIRES est allumé, 0 sinon"
+  },
+  {
+   "trigger": "SCRN",
+   "contents": "SCRN(${1:X},${2:Y})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Code du caractère à l'écran texte"
+  },
+  {
+   "trigger": "PING",
+   "contents": "PING",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Son : ping"
+  },
+  {
+   "trigger": "SHOOT",
+   "contents": "SHOOT",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Son : tir"
+  },
+  {
+   "trigger": "EXPLODE",
+   "contents": "EXPLODE",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Son : explosion"
+  },
+  {
+   "trigger": "ZAP",
+   "contents": "ZAP",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Son : zap"
+  },
+  {
+   "trigger": "SOUND",
+   "contents": "SOUND ${1:1},${2:PERIODE},${3:VOLUME}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Son sur un canal 1-3 (4-6 bruit), volume 0-15"
+  },
+  {
+   "trigger": "MUSIC",
+   "contents": "MUSIC ${1:1},${2:OCTAVE},${3:NOTE},${4:VOLUME}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Joue une note : canal 1-3, octave 0-6, note 1-12"
+  },
+  {
+   "trigger": "PLAY",
+   "contents": "PLAY ${1:TONS},${2:BRUIT},${3:ENVELOPPE},${4:DUREE}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Règle les canaux et l'enveloppe du son"
+  },
+  {
+   "trigger": "WAIT",
+   "contents": "WAIT ${1:100}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Attend, en centièmes de seconde"
+  },
+  {
+   "trigger": "FOR",
+   "contents": "FOR ${1:I}=${2:1} TO ${3:10}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Boucle : FOR I=1 TO 10 ... NEXT"
+  },
+  {
+   "trigger": "FOR … NEXT",
+   "contents": "FOR ${1:I}=${2:1} TO ${3:10}\n${4}\nNEXT",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Boucle complète, sur trois lignes"
+  },
+  {
+   "trigger": "TO",
+   "contents": "TO ${1}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Fin de boucle FOR"
+  },
+  {
+   "trigger": "STEP",
+   "contents": "STEP ${1:1}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Pas de la boucle FOR"
+  },
+  {
+   "trigger": "NEXT",
+   "contents": "NEXT",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Fin du corps de la boucle FOR"
+  },
+  {
+   "trigger": "REPEAT",
+   "contents": "REPEAT",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Boucle : REPEAT ... UNTIL condition"
+  },
+  {
+   "trigger": "UNTIL",
+   "contents": "UNTIL ${1:CONDITION}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Fin de boucle REPEAT"
+  },
+  {
+   "trigger": "IF",
+   "contents": "IF ${1:CONDITION} THEN ${2}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Condition"
+  },
+  {
+   "trigger": "THEN",
+   "contents": "THEN ${1}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Suite d'un IF"
+  },
+  {
+   "trigger": "ELSE",
+   "contents": "ELSE ${1}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Sinon (IF ... THEN ... ELSE ...)"
+  },
+  {
+   "trigger": "GOTO",
+   "contents": "GOTO @${1:etiquette}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Saute à une ligne (@étiquette ou numéro)"
+  },
+  {
+   "trigger": "GOSUB",
+   "contents": "GOSUB @${1:etiquette}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Appelle un sous-programme, revient par RETURN"
+  },
+  {
+   "trigger": "RETURN",
+   "contents": "RETURN",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Retour de GOSUB"
+  },
+  {
+   "trigger": "ON",
+   "contents": "ON ${1:N} GOTO @${2:a},@${3:b}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Saut selon N : 1re étiquette si N=1..."
+  },
+  {
+   "trigger": "POP",
+   "contents": "POP",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Oublie le dernier GOSUB"
+  },
+  {
+   "trigger": "PULL",
+   "contents": "PULL",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Oublie le dernier REPEAT"
+  },
+  {
+   "trigger": "END",
+   "contents": "END",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Fin du programme"
+  },
+  {
+   "trigger": "STOP",
+   "contents": "STOP",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Arrête le programme (CONT pour reprendre)"
+  },
+  {
+   "trigger": "CONT",
+   "contents": "CONT",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Reprend après STOP"
+  },
+  {
+   "trigger": "RUN",
+   "contents": "RUN",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Lance le programme"
+  },
+  {
+   "trigger": "DEF FN",
+   "contents": "DEF FN ${1:A}(${2:X})=${3:X*X}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Définit une fonction FN A(X)"
+  },
+  {
+   "trigger": "FN",
+   "contents": "FN ${1:A}(${2:X})",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Appelle une fonction DEF FN"
+  },
+  {
+   "trigger": "CALL",
+   "contents": "CALL ${1:#400}",
+   "annotation": "contrôle",
+   "kind": "keyword",
+   "details": "Appelle du code machine"
+  },
+  {
+   "trigger": "LET",
+   "contents": "LET ${1:A}=${2}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Affectation (facultatif)"
+  },
+  {
+   "trigger": "DIM",
+   "contents": "DIM ${1:T}(${2:10})",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Déclare un tableau"
+  },
+  {
+   "trigger": "READ",
+   "contents": "READ ${1:A}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Lit la valeur suivante des DATA"
+  },
+  {
+   "trigger": "DATA",
+   "contents": "DATA ${1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Valeurs lues par READ"
+  },
+  {
+   "trigger": "RESTORE",
+   "contents": "RESTORE",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Recommence la lecture des DATA"
+  },
+  {
+   "trigger": "REM",
+   "contents": "REM ${1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Commentaire"
+  },
+  {
+   "trigger": "POKE",
+   "contents": "POKE ${1:ADRESSE},${2:VALEUR}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Écrit un octet en mémoire"
+  },
+  {
+   "trigger": "DOKE",
+   "contents": "DOKE ${1:ADRESSE},${2:VALEUR}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Écrit deux octets en mémoire"
+  },
+  {
+   "trigger": "PEEK",
+   "contents": "PEEK(${1:ADRESSE})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Lit un octet en mémoire"
+  },
+  {
+   "trigger": "DEEK",
+   "contents": "DEEK(${1:ADRESSE})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Lit deux octets en mémoire"
+  },
+  {
+   "trigger": "HIMEM",
+   "contents": "HIMEM ${1:#9800}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Haut de la mémoire du BASIC"
+  },
+  {
+   "trigger": "GRAB",
+   "contents": "GRAB",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Prend la mémoire HIRES pour le BASIC"
+  },
+  {
+   "trigger": "RELEASE",
+   "contents": "RELEASE",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Rend la mémoire HIRES"
+  },
+  {
+   "trigger": "CLEAR",
+   "contents": "CLEAR",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Efface toutes les variables"
+  },
+  {
+   "trigger": "NEW",
+   "contents": "NEW",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Efface le programme"
+  },
+  {
+   "trigger": "LIST",
+   "contents": "LIST",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Affiche le programme"
+  },
+  {
+   "trigger": "LLIST",
+   "contents": "LLIST",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Liste sur l'imprimante"
+  },
+  {
+   "trigger": "LPRINT",
+   "contents": "LPRINT ${1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Imprime sur l'imprimante"
+  },
+  {
+   "trigger": "CLOAD",
+   "contents": "CLOAD\"${1}\"",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Charge depuis la cassette"
+  },
+  {
+   "trigger": "CSAVE",
+   "contents": "CSAVE\"${1}\"",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Sauve sur la cassette"
+  },
+  {
+   "trigger": "STORE",
+   "contents": "STORE ${1:T},\"${2:NOM}\"",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Sauve un tableau sur cassette"
+  },
+  {
+   "trigger": "RECALL",
+   "contents": "RECALL ${1:T},\"${2:NOM}\"",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Charge un tableau depuis la cassette"
+  },
+  {
+   "trigger": "TRON",
+   "contents": "TRON",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Affiche les numéros de ligne exécutés"
+  },
+  {
+   "trigger": "TROFF",
+   "contents": "TROFF",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Arrête TRON"
+  },
+  {
+   "trigger": "EDIT",
+   "contents": "EDIT ${1}",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Édite une ligne"
+  },
+  {
+   "trigger": "AUTO",
+   "contents": "AUTO",
+   "annotation": "instruction",
+   "kind": "keyword",
+   "details": "Numérotation automatique au clavier"
+  },
+  {
+   "trigger": "AND",
+   "contents": "AND",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Et logique"
+  },
+  {
+   "trigger": "OR",
+   "contents": "OR",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Ou logique"
+  },
+  {
+   "trigger": "NOT",
+   "contents": "NOT",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Non logique"
+  },
+  {
+   "trigger": "SGN",
+   "contents": "SGN(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Signe : -1, 0 ou 1"
+  },
+  {
+   "trigger": "INT",
+   "contents": "INT(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Partie entière"
+  },
+  {
+   "trigger": "ABS",
+   "contents": "ABS(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Valeur absolue"
+  },
+  {
+   "trigger": "USR",
+   "contents": "USR(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Appelle du code machine avec une valeur"
+  },
+  {
+   "trigger": "FRE",
+   "contents": "FRE(0)",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Mémoire libre"
+  },
+  {
+   "trigger": "POS",
+   "contents": "POS(0)",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Colonne du curseur"
+  },
+  {
+   "trigger": "HEX$",
+   "contents": "HEX\\$(${1:N})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Nombre en hexadécimal (#..)"
+  },
+  {
+   "trigger": "SQR",
+   "contents": "SQR(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Racine carrée"
+  },
+  {
+   "trigger": "RND",
+   "contents": "RND(1)",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Nombre au hasard entre 0 et 1"
+  },
+  {
+   "trigger": "LN",
+   "contents": "LN(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Logarithme népérien"
+  },
+  {
+   "trigger": "LOG",
+   "contents": "LOG(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Logarithme décimal"
+  },
+  {
+   "trigger": "EXP",
+   "contents": "EXP(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Exponentielle"
+  },
+  {
+   "trigger": "COS",
+   "contents": "COS(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Cosinus (radians)"
+  },
+  {
+   "trigger": "SIN",
+   "contents": "SIN(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Sinus (radians)"
+  },
+  {
+   "trigger": "TAN",
+   "contents": "TAN(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Tangente (radians)"
+  },
+  {
+   "trigger": "ATN",
+   "contents": "ATN(${1:X})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Arc tangente"
+  },
+  {
+   "trigger": "PI",
+   "contents": "PI",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "3.14159..."
+  },
+  {
+   "trigger": "TRUE",
+   "contents": "TRUE",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Vrai (-1)"
+  },
+  {
+   "trigger": "FALSE",
+   "contents": "FALSE",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Faux (0)"
+  },
+  {
+   "trigger": "LEN",
+   "contents": "LEN(${1:A\\$})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Longueur d'une chaîne"
+  },
+  {
+   "trigger": "STR$",
+   "contents": "STR\\$(${1:N})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Nombre en chaîne"
+  },
+  {
+   "trigger": "VAL",
+   "contents": "VAL(${1:A\\$})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Chaîne en nombre"
+  },
+  {
+   "trigger": "ASC",
+   "contents": "ASC(${1:A\\$})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Code ASCII du 1er caractère"
+  },
+  {
+   "trigger": "CHR$",
+   "contents": "CHR\\$(${1:65})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Caractère d'un code ASCII"
+  },
+  {
+   "trigger": "KEY$",
+   "contents": "KEY\\$",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Touche enfoncée, sans attendre (\"\" si aucune)"
+  },
+  {
+   "trigger": "LEFT$",
+   "contents": "LEFT\\$(${1:A\\$},${2:N})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "N caractères à gauche"
+  },
+  {
+   "trigger": "RIGHT$",
+   "contents": "RIGHT\\$(${1:A\\$},${2:N})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "N caractères à droite"
+  },
+  {
+   "trigger": "MID$",
+   "contents": "MID\\$(${1:A\\$},${2:DEBUT},${3:N})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "N caractères à partir de DEBUT"
+  },
+  {
+   "trigger": "TAB(",
+   "contents": "TAB(${1:10})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Va à la colonne (dans PRINT)"
+  },
+  {
+   "trigger": "SPC(",
+   "contents": "SPC(${1:5})",
+   "annotation": "fonction",
+   "kind": "function",
+   "details": "Espaces (dans PRINT)"
+  }
+ ]
+}

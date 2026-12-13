@@ -58,6 +58,15 @@ touches F1, F2, etc. comme des touches de fonction standard » (Réglages
 Système › Clavier › Raccourcis clavier › Touches de fonction). Ctrl+Option+R
 et Ctrl+Option+P marchent sans rien régler.
 
+Les touches ne marchent que dans un fichier reconnu comme Oric : la
+coloration, en bas à droite de la fenêtre, doit être « Oric BASIC »,
+« 6502 (xa) » ou « C ». Le paquet Kick Assembler (C64) réclame aussi les
+`.s` et les `.asm` ; pour les fichiers rangés **dans ce dépôt**,
+`oric_syntaxe.py` les remet en « 6502 (xa) » à l'ouverture (ajouté le
+2026-12-13 by GliouCNR©70). Ailleurs, Kick Assembler garde ses fichiers
+C64. Un fichier assembleur Oric rangé hors du dépôt : cliquer sur le nom de
+la coloration en bas à droite et choisir « 6502 (xa) ».
+
 Le curseur doit être **dans le texte du programme** : après un clic dans le
 panneau du bas, les touches font autre chose (F5 lance la construction d'un
 autre paquet, comme Kick Assembler, F6 la vérification orthographique).
@@ -88,6 +97,12 @@ python3 outils/oric.py lancer exemples/bonjour-c/bonjour.c
 | `Oric.sublime-build` | le système de construction de Sublime Text et ses variantes |
 | `Oric BASIC.sublime-syntax` | couleurs du BASIC Atmos (`.bas`) |
 | `6502 xa.sublime-syntax` | couleurs de l'assembleur 6502 de xa (`.s`, `.asm`, `.a65`) |
+| `oric_syntaxe.py` | dans le dépôt, ouvre les `.s`, `.asm` et `.a65` en « 6502 (xa) » plutôt qu'en Kick Assembler (C64) |
+| `Oric BASIC.sublime-completions` | autocomplétion des mots-clés du BASIC, avec leurs paramètres |
+| `Oric BASIC.sublime-settings` | en BASIC, la liste des étiquettes s'ouvre dès qu'on tape `@` |
+| `oric_numeros.py` | en BASIC sans numéros, affiche en gris le numéro Oric de chaque ligne |
+| `.python-version` | les modules Python du paquet tournent en Python 3.8 |
+| `Mariana.sublime-color-scheme` | couleurs propres au BASIC : instructions, fonctions, étiquettes |
 | `installer.sh` | branche le dossier dans Sublime Text |
 | `../exemples/` | un « bonjour » dans chaque langage, pour essayer |
 
@@ -131,6 +146,60 @@ aussi sur une disquette Sedoric 4.11 vierge (copiée dans `compil/`).
 Un programme texte, une ligne = un numéro + des instructions. Les lignes qui
 commencent par `#` sont des commentaires, retirés à la conversion.
 
+**Couleurs et autocomplétion** (ajoutées le 2026-12-13 by GliouCNR©70) :
+
+- les **instructions** (`PRINT`, `CLS`, `INK`, `GOTO`, `FOR`…) sont en
+  turquoise gras, les **fonctions** (`PEEK`, `CHR$`…) en bleu, les
+  **étiquettes** `@nom` en orange italique ; en minuscules aussi. Pour
+  changer une couleur : `sublime/Mariana.sublime-color-scheme`, valeur
+  `foreground` (pris en compte à l'enregistrement). Ces couleurs ne valent
+  que pour le thème Mariana, celui de Sublime Text par défaut ;
+- en tapant le début d'un mot-clé (`pri`, `ink`, `chr`…), Sublime propose la
+  liste avec une explication en français ; Tab ou Entrée l'écrit avec ses
+  paramètres (`INK 7`, `PLOT X,Y,"TEXTE"`, `FOR I=1 TO 10`…), et Tab passe
+  d'un paramètre au suivant. `FOR … NEXT` écrit la boucle entière ;
+- après `@`, la liste des étiquettes du fichier s'ouvre (`GOTO @me` →
+  `@menu`).
+
+**Sans numéros de ligne** (ajouté le 2026-12-13 by GliouCNR©70) : on peut
+écrire le programme sans aucun numéro. À la construction (F5,
+Ctrl+Option+R, Cmd+B, collage), les lignes sont numérotées **0, 10, 20…**
+Pour sauter à une ligne, on pose une **étiquette** `@nom`, seule sur la
+ligne juste avant, et on l'appelle par son nom :
+
+```
+@menu                                   0 CLS
+cls                                     10 INPUT "CHOIX";C
+input "CHOIX";c              devient    20 ON C GOTO 40,50
+on c goto @un,@deux                     30 GOTO 0
+goto @menu                              40 PRINT "UN":GOTO 0
+@un                                     50 END
+? "UN":goto @menu
+@deux
+end
+```
+
+- les étiquettes sont remplacées après `GOTO`, `GOSUB`, `THEN`, `ELSE`,
+  `RESTORE` et dans la liste d'un `ON … GOTO` / `GOSUB` ; pas entre
+  guillemets ni après `REM` ;
+- les lignes vides et les commentaires `#` ne prennent pas de numéro ;
+- un programme qui a déjà ses numéros les garde, tel quel ; mélanger lignes
+  avec et sans numéro est une **erreur** ;
+- **erreur** aussi : étiquette inconnue, définie deux fois, ou placée à la
+  fin sans ligne après elle ;
+- la mise au propre (Ctrl+Option+P, F6) laisse le fichier sans numéros et
+  garde les `@étiquettes` ;
+- `@` sans `GOTO` devant n'est pas touché : `PRINT @5,5;"X"` reste tel quel.
+
+Exemple : `exemples/etiquettes-basic/etiquettes.bas`.
+
+**Les numéros Oric dans Sublime** : dans un programme sans numéros, Sublime
+affiche en gris, devant chaque ligne, le numéro qu'elle aura sur l'Oric, et
+au bout de chaque étiquette le numéro qu'elle vaut (`@menu  = 0`). Ils
+suivent la frappe et ne sont pas écrits dans le fichier. Quand l'Oric dit
+`?SYNTAX ERROR IN 40`, on trouve la ligne d'un coup d'œil. Pour les cacher :
+`"oric_numeros": false` dans `sublime/Oric BASIC.sublime-settings`.
+
 **Mise au propre avant l'envoi** (`outils/oric_basic.py`) : on peut écrire
 comme on veut sur le Mac, le programme envoyé à l'Oric est corrigé :
 
@@ -143,7 +212,12 @@ comme on veut sur le Mac, le programme envoyé à l'Oric est corrigé :
 
 Il signale aussi dans le panneau du bas (F4 va à la ligne) :
 
-- **erreur**, rien n'est envoyé : ligne sans numéro, numéro plus grand que 63999 ;
+- **erreur**, rien n'est envoyé : lignes avec et sans numéro mélangées,
+  numéro plus grand que 63999, étiquette inconnue ou en double ;
+- **attention** : deux noms de variable qui sont la même pour l'Oric ;
+  seules les 2 premières lettres comptent, donc `SCORE` et `SCALE` sont
+  toutes deux `SC`, `COMPTE` et `COMPTEUR` toutes deux `CO` (`NOM$` et
+  `NOMBRE` restent différentes : l'une est une chaîne) ;
 - **attention** : mot-clé caché dans un nom de variable (`SCORE` est lu
   `SC OR E`, `COLOR` est lu `COL OR`), guillemet non fermé, ligne en double ;
   en collage seulement, ligne de plus de 78 caractères (trop longue pour
