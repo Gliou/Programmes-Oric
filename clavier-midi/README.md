@@ -433,8 +433,12 @@ USB-MIDI. Tout est expliqué dans `MIDI.fr.md` (en français) et `MIDI.md`
 (en anglais) de cette branche : flasher, revenir au firmware d'origine,
 recompiler.
 
-- `ORIC/LOCI/loci-firmware-0.3.1-midi-name-20261209.uf2` : le firmware MIDI,
-  avec le nom du clavier (sur le Mac, pas encore publié) ;
+- `ORIC/LOCI/loci-firmware-0.3.1-midi-name-sansdiag-20261214.uf2` : le
+  firmware MIDI à distribuer, avec le nom du clavier, sans la ROM de
+  diagnostic de Mike Brown (Sodiumlightbaby est d'accord pour la
+  distribution, ROM LOCI comprise ; modifié le 2026-12-14 by GliouCNR©70) ;
+- `ORIC/LOCI/loci-firmware-0.3.1-midi-name-20261209.uf2` : le même, avec la
+  ROM de diagnostic, pour soi ;
 - `ORIC/LOCI/loci-firmware-0.3.1-0.3.0-20250427.uf2` : celui d'origine, pour
   remettre la LOCI comme avant à tout moment.
 

@@ -329,7 +329,9 @@ adds the https://github.com/rppicomidi/usb_midi_host driver (MIT): when no
 USB modem is plugged in, the ACIA emulated at `$0380` attaches to the first
 USB-MIDI keyboard. Everything is explained in `MIDI.md` (English) and
 `MIDI.fr.md` (French) in that branch: flashing, going back to the official
-firmware, building.
+firmware, building. Sodiumlightbaby, author of LOCI, agreed to the
+distribution of builds; the distributed `.uf2` is built without Mike
+Brown's diagnostic ROM.
 
 On a real Oric, the safe method: load `clavier-midi.tap` from the USB
 stick, remove the stick, plug the keyboard into LOCI. Stick and keyboard
