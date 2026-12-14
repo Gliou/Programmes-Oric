@@ -22,6 +22,7 @@
 *Modifié le 2026-12-07 by GliouCNR©70 — tables des fabricants et des modèles retirées*
 *Modifié le 2026-12-09 by GliouCNR©70 — message NAME au lieu de NOM ; version anglaise README.en.md*
 *Modifié le 2026-12-09 by GliouCNR©70 — section « Développement en cours » (idées pour la suite)*
+*Modifié le 2026-12-14 by GliouCNR©70 — sur quel ordinateur (Mac, Windows, Linux)*
 
 Programme en assembleur 6502 qui transforme l'Oric Atmos en synthétiseur à
 **3 voix** : on joue sur un clavier MIDI (Arturia KeyStep, ou tout clavier
@@ -34,6 +35,33 @@ dernier message MIDI reçu.
 > **Développement en cours.** Le programme marche, mais d'autres options
 > sont prévues : voir [Développement en cours](#développement-en-cours) à la
 > fin. Les idées des musiciens Oric sont les bienvenues !
+
+## Sur quel ordinateur ? (Mac, Windows, Linux)
+
+*Ajouté le 2026-12-14 by GliouCNR©70*
+
+| | Mac | Windows | Linux |
+|---|---|---|---|
+| **Vrai Oric + LOCI** (firmware MIDI) | oui | oui | oui |
+| **Oricutron avec le MIDI** (émulateur) | oui (Apple Silicon) | pas encore | pas encore |
+
+- **Sur un vrai Oric avec la LOCI, l'ordinateur ne sert presque à rien.**
+  Le clavier MIDI se branche directement sur la LOCI. L'ordinateur sert
+  seulement deux fois :
+  - pour **flasher la LOCI** : on copie le fichier `.uf2` sur le disque
+    `RPI-RP2` qui apparaît, comme sur une clé USB. Ça marche pareil avec un
+    Mac, un PC Windows ou un PC Linux ;
+  - pour **copier `clavier-midi.tap`** (ou le `.dsk`) sur la clé USB de la
+    LOCI : n'importe quel ordinateur convient.
+- **Dans un émulateur, seul Oricutron pour Mac a le MIDI pour l'instant.**
+  Il passe par CoreMIDI, le MIDI de macOS. Les Oricutron pour Windows et
+  Linux ne le savent pas encore : il faudrait écrire la même partie avec le
+  MIDI de Windows (WinMM) ou de Linux (ALSA). C'est faisable, et c'est dans
+  la liste [Développement en cours](#développement-en-cours). Une aide d'un
+  développeur Windows ou Linux serait la bienvenue.
+- Les autres émulateurs qui imitent une carte MIDI (Phosphoric, avec la
+  carte Mageco ou l'Oric-Con) imitent une autre puce, à une autre adresse :
+  clavier-midi, qui parle à une ACIA 6551 en `$0380`, n'y marche pas.
 
 ## La vidéo
 
@@ -479,6 +507,8 @@ limites de la puce AY et d'un 6502 à 1 MHz.
 - Un canal MIDI par voix : jouer les 3 voix depuis 3 claviers ou un
   séquenceur.
 - Partager le clavier MIDI en deux zones (basse et mélodie).
+- Le MIDI dans Oricutron pour Windows (WinMM) et Linux (ALSA) : pour
+  l'instant, seul Oricutron pour Mac l'a.
 
 **Limites à connaître**
 

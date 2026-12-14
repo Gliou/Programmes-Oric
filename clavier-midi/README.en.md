@@ -16,6 +16,30 @@ The program's screen texts are in French: `CLAVIER` = keyboard,
 > see [Work in progress](#work-in-progress) at the end. Ideas from Oric
 > musicians are very welcome!
 
+## Which computer? (Mac, Windows, Linux)
+
+| | Mac | Windows | Linux |
+|---|---|---|---|
+| **Real Oric + LOCI** (MIDI firmware) | yes | yes | yes |
+| **Oricutron with MIDI** (emulator) | yes (Apple Silicon) | not yet | not yet |
+
+- **On a real Oric with LOCI, the computer is hardly needed.** The MIDI
+  keyboard plugs straight into LOCI. The computer is only used twice:
+  - to **flash LOCI**: copy the `.uf2` file onto the `RPI-RP2` drive that
+    appears, like a USB stick. It works the same from a Mac, a Windows PC
+    or a Linux PC;
+  - to **copy `clavier-midi.tap`** (or the `.dsk`) onto LOCI's USB stick:
+    any computer will do.
+- **In an emulator, only Oricutron for Mac has MIDI for now.** It uses
+  CoreMIDI, macOS's MIDI. Oricutron for Windows and Linux can't do it yet:
+  the same part would have to be written with Windows MIDI (WinMM) or Linux
+  MIDI (ALSA). It is doable, and it is in the
+  [Work in progress](#work-in-progress) list. Help from a Windows or Linux
+  developer would be very welcome.
+- Other emulators that emulate a MIDI card (Phosphoric, with the Mageco
+  card or the Oric-Con) emulate another chip at another address:
+  clavier-midi, which talks to a 6551 ACIA at `$0380`, does not work there.
+
 ![Clavier MIDI in Oricutron with the KeyStep 32](captures/clavier-midi.png)
 
 ## The video
@@ -369,6 +393,8 @@ limits of the AY chip and a 1 MHz 6502.
 - One MIDI channel per voice: play the 3 voices from 3 keyboards or a
   sequencer.
 - Split the MIDI keyboard into two zones (bass and melody).
+- MIDI in Oricutron for Windows (WinMM) and Linux (ALSA): for now, only
+  Oricutron for Mac has it.
 
 **Limits to keep in mind**
 
