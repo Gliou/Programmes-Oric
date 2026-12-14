@@ -151,6 +151,11 @@ with no USB hub:
 
 ## Playing in Oricutron
 
+**Download Oricutron with MIDI** (Apple Silicon Mac):
+https://github.com/Gliou/Oricutron-1.2-macOS-Silicon/releases/tag/v1.2.0-midi-20261214
+(unzip, drag Oricutron to Applications, then right-click > Open the first
+time). In `oricutron.cfg`: `serial = 'midi'` and `serial_address = $380`.
+
 1. Plug the keyboard into the Mac (USB). No driver to install.
 2. Start the MIDI build of Oricutron with the ACIA at `$0380`, on the
    **disk** (Sedoric 4.11 boots and starts `CLAVIER` by itself):

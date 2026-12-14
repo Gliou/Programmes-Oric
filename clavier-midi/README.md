@@ -175,6 +175,12 @@ méthode sûre, sans hub USB :
 
 ## Jouer dans Oricutron
 
+**Télécharger Oricutron avec le MIDI** (Mac Apple Silicon) :
+https://github.com/Gliou/Oricutron-1.2-macOS-Silicon/releases/tag/v1.2.0-midi-20261214
+(dézipper, glisser Oricutron dans Applications, puis clic droit > Ouvrir
+la première fois ; ajouté le 2026-12-14 by GliouCNR©70). Dans
+`oricutron.cfg` : `serial = 'midi'` et `serial_address = $380`.
+
 1. Branche le KeyStep sur le Mac (USB). Il n'y a pas de pilote à installer.
 2. Lance la version MIDI d'Oricutron avec l'ACIA en `$0380`, sur la
    **disquette** (Sedoric 4.11 démarre et lance `CLAVIER` tout seul) :
